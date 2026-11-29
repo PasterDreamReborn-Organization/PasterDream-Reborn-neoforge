@@ -87,6 +87,7 @@ public class WindEquipmentGameTests {
                 new AABB(player.blockPosition()).inflate(8), arrow -> arrow.getOwner() == player);
         helper.assertTrue(arrows.size() == 1 && arrows.getFirst().getType() == ModEntities.FLUFFY_WIND_ARROW.get()
                 && arrows.getFirst().isNoGravity(), "萦风弓应射出无重力强化箭");
+        helper.assertTrue(arrows.getFirst().isCritArrow(), "满蓄力强化箭应保留原版暴击标记");
         energy.setMeltDreamEnergy(0.0);
         bow.getItem().releaseUsing(bow, helper.getLevel(), player, bow.getUseDuration(player) - 20);
         var allArrows = helper.getLevel().getEntitiesOfClass(Arrow.class,

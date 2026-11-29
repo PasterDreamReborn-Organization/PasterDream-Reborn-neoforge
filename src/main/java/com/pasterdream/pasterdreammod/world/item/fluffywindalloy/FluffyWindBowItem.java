@@ -40,6 +40,10 @@ public class FluffyWindBowItem extends BowItem {
         // 强化射击统一使用萦风箭；光灵箭的命中发光与特殊箭矢行为由 TrailArrowEntity 保留
         FluffyWindArrowEntity arrow = new FluffyWindArrowEntity(level, shooter, ammo, weapon);
         ArrowBehaviors.applyBaseStats(arrow, ammo);
+        // 原版 createProjectile 只把满蓄力暴击标记打在 super 返回的普通箭上，替换实体后必须补回
+        if (isCrit) {
+            arrow.setCritArrow(true);
+        }
         if (normal instanceof AbstractArrow base) {
             arrow.pickup = base.pickup;
         }
