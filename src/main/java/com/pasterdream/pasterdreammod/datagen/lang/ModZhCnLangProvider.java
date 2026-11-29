@@ -1168,7 +1168,7 @@ public class ModZhCnLangProvider extends LanguageProvider {
         add("effect.pasterdream.deadwind", "逆风");
         add("effect.pasterdream.deadwind.description", "在风之旅途逆风时获得，降低瞬身术移动距离和移动速度，并增加瞬身术冷却时间。");
         add("effect.pasterdream.misty_dream", "迷梦");
-        add("effect.pasterdream.misty_dream.description", "食用迷梦炖菜获得，携带该效果在主世界Y>310时可以将玩家传送至风之旅途世界。");
+        add("effect.pasterdream.misty_dream.description", "食用奇异炖菜获得，携带该效果在主世界Y>310时可以将玩家传送至风之旅途世界。");
         add("effect.pasterdream.cloud_mist", "云雾");
         add("effect.pasterdream.windproof", "防风");
         add("effect.pasterdream.windproof.description", "效果期间免疫顺风和逆风效果。");
