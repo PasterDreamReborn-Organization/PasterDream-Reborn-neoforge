@@ -120,7 +120,7 @@ public class DebugToolItemEditorMenu extends AbstractContainerMenuWithFluidSlot 
         ItemStack stack = slot.getItem();
         ItemStack copy = stack.copy();
 
-        if ((index == 36 || index == 45))
+        if ((index == 36 || index == 37))
         {   //从机器移出到背包
             if (!this.moveItemStackTo(stack, 0, 36, false))
             {
@@ -130,7 +130,7 @@ public class DebugToolItemEditorMenu extends AbstractContainerMenuWithFluidSlot 
         else
             if((index >= 0 && index <= 35))
             {   //从背包移入输入槽
-                if (!(this.moveItemStackTo(stack, 36, 37, false) || this.moveItemStackTo(stack, 45, 46, false)))
+                if (!(this.moveItemStackTo(stack, 36, 38, false)))
                 {
                     return ItemStack.EMPTY;
                 }

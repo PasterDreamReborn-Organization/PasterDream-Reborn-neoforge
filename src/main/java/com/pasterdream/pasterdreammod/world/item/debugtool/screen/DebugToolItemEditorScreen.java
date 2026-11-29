@@ -74,17 +74,11 @@ public class DebugToolItemEditorScreen extends AbstractContainerScreenWithFluidS
                         slot.y = height / 8 - 18;
                     }
                     else
-                        if(index >= 37 && index <= 44)
+                        if(index == 37)
                         {
-                            slot.x = width / 2 - 71 + 18 * (index - 37);
-                            slot.y = height * 5 / 8 - 61;
+                            slot.x = width / 2 - 8;
+                            slot.y = height * 7 / 8 - 82;
                         }
-                        else
-                            if(index == 45)
-                            {
-                                slot.x = width / 2 - 8;
-                                slot.y = height * 7 / 8 - 82;
-                            }
         }
 
         for (FluidSlot fluidSlot : menu.getFluidSlots())
