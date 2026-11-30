@@ -75,17 +75,17 @@ public class WeaponWorkshopCoolerPotMenu extends AbstractContainerMenuWithFluidS
         ItemStack copy = stack.copy();
 
         //移出到背包
-        if (index >= 1 && index <= 2)
+        if (index >= 0 && index <= 1)
         {
-            if (!this.moveItemStackTo(stack, 3, 39, false))
+            if (!this.moveItemStackTo(stack, 2, 38, false))
             {
                 return ItemStack.EMPTY;
             }
         }
         else    //背包移入输入槽
-            if (index >= 3 && index <= 38)
+            if (index >= 2 && index <= 37)
             {
-                if (!this.moveItemStackTo(stack, 1, 2, false))
+                if (!this.moveItemStackTo(stack, 0, 1, false))
                 {
                     return ItemStack.EMPTY;
                 }

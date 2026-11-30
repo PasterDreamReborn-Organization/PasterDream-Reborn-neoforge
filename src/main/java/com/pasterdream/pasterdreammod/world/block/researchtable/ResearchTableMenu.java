@@ -90,17 +90,17 @@ public class ResearchTableMenu extends AbstractContainerMenuWithFluidSlot
         ItemStack copy = stack.copy();
 
         //移出到背包
-        if (index >= 1 && index <= 6)
+        if (index >= 0 && index <= 5)
         {
-            if (!this.moveItemStackTo(stack, 7, 43, false))
+            if (!this.moveItemStackTo(stack, 6, 42, false))
             {
                 return ItemStack.EMPTY;
             }
         }
         else    //背包移入输入槽
-            if (index >= 7 && index <= 42)
+            if (index >= 6 && index <= 41)
             {
-                if (!this.moveItemStackTo(stack, 1, 4, false) || !this.moveItemStackTo(stack, 5, 6, false))
+                if (!this.moveItemStackTo(stack, 0, 3, false) || !this.moveItemStackTo(stack, 4, 5, false))
                 {
                     return ItemStack.EMPTY;
                 }
