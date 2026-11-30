@@ -22,7 +22,7 @@ public class DreamAccumulatorJEIRecipe
         this.time = recipe.getTime();
         this.catalystIngredients = recipe.getCatalyst();
         this.catalystMultiplier = recipe.getCatalystMultiplier();
-        this.output = recipe.getOutput() != null ? recipe.getOutput() : ItemStack.EMPTY;
+        this.output = recipe.getOutput() == null || recipe.getOutput().isEmpty() ? ItemStack.EMPTY : recipe.getOutput().copy();
     }
 
     public List<TagKey<Biome>> getBiomeTags()

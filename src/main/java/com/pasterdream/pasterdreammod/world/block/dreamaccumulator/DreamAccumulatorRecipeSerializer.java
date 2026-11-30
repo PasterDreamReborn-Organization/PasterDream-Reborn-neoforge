@@ -38,7 +38,7 @@ public class DreamAccumulatorRecipeSerializer implements RecipeSerializer<DreamA
                 buf.writeVarInt(recipe.getTime());
                 recipe.getCatalyst().toNetwork(buf);
                 buf.writeDouble(recipe.getCatalystMultiplier());
-                ItemStack.STREAM_CODEC.encode(buf, recipe.getOutput());
+                ItemStack.OPTIONAL_STREAM_CODEC.encode(buf, recipe.getOutput());
             },
             buffer ->
             {
@@ -52,7 +52,7 @@ public class DreamAccumulatorRecipeSerializer implements RecipeSerializer<DreamA
                 int time = buffer.readVarInt();
                 ItemIngredient catalyst = ItemIngredient.fromNetwork(buffer);
                 double catalystMultiplier = buffer.readDouble();
-                ItemStack output = ItemStack.STREAM_CODEC.decode(buffer);
+                ItemStack output = ItemStack.OPTIONAL_STREAM_CODEC.decode(buffer);
                 return new DreamAccumulatorRecipe(biomeTags, time, catalyst, catalystMultiplier, output);
             });
 

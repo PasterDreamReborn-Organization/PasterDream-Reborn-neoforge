@@ -83,7 +83,7 @@ public class DreamAccumulatorMenu extends AbstractContainerMenu
         else    //背包移入输入槽
             if (index >= 2 && index <= 37)
             {
-                if (!this.moveItemStackTo(stack, 1, 2, false) || !this.moveItemStackTo(stack, 5, 6, false))
+                if (!this.moveItemStackTo(stack, 1, 2, false))
                 {
                     return ItemStack.EMPTY;
                 }

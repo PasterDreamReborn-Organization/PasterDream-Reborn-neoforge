@@ -128,7 +128,7 @@ public class DreamAccumulatorBlockEntity extends BlockEntity implements MenuProv
             DreamAccumulatorRecipeMatchedData matchedRecipe = DreamAccumulatorRecipeMatch.matches(new DreamAccumulatorRecipeMatchedData(level.getBiome(worldPosition), 0, itemHandler.getStackInSlot(1), 0, itemHandler.getStackInSlot(0)), level.getRecipeManager().getAllRecipesFor(ModRecipes.DREAM_ACCUMULATOR.get()).stream().map(RecipeHolder::value).toList());
             if(matchedRecipe != null)
             {
-                output = matchedRecipe.output();
+                output = matchedRecipe.output().copy();
                 if(DreamAccumulatorRecipeProcessor.processor(output.copy(), itemHandler.getStackInSlot(0).copy()) != null)
                 {
                     maxProgress = matchedRecipe.time();
@@ -170,7 +170,7 @@ public class DreamAccumulatorBlockEntity extends BlockEntity implements MenuProv
                     }
                         else
                         {
-                            output = matchedRecipe.output();
+                            output = matchedRecipe.output().copy();
                             if(DreamAccumulatorRecipeProcessor.processor(output.copy(), itemHandler.getStackInSlot(0).copy()) != null)
                             {
                                 maxProgress = matchedRecipe.time();
@@ -185,7 +185,7 @@ public class DreamAccumulatorBlockEntity extends BlockEntity implements MenuProv
                 }
             }
 
-            if(catalyst != null && itemHandler.getStackInSlot(1) != ItemStack.EMPTY && ItemStack.isSameItem(catalyst, itemHandler.getStackInSlot(1)))
+            if(catalyst != null && !itemHandler.getStackInSlot(1).isEmpty() && ItemStack.isSameItem(catalyst, itemHandler.getStackInSlot(1)))
             {
                 progress += catalystMultiplier;
                 legacyCatalyst = itemHandler.getStackInSlot(1);
@@ -202,7 +202,7 @@ public class DreamAccumulatorBlockEntity extends BlockEntity implements MenuProv
             setChanged();
             if (progress >= maxProgress)
             {
-                ItemStack result = DreamAccumulatorRecipeProcessor.processor(output, itemHandler.getStackInSlot(0));
+                ItemStack result = DreamAccumulatorRecipeProcessor.processor(output.copy(), itemHandler.getStackInSlot(0).copy());
                 if (result != null)
                 {
                     itemHandler.setStackInSlot(0, result);

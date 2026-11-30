@@ -12,7 +12,7 @@ public class DreamAccumulatorRecipeMatch
 {
     public static DreamAccumulatorRecipeMatchedData matches(DreamAccumulatorRecipeMatchedData inventory, Collection<DreamAccumulatorRecipe> recipes)
     {
-        boolean isHaveCatalyst = inventory.catalyst() != ItemStack.EMPTY;
+        boolean isHaveCatalyst = !inventory.catalyst().isEmpty();
         for(DreamAccumulatorRecipe recipe : recipes)
         {
             Holder<Biome> biome = MatchSingleBiome.Match(recipe.getBiomeTags(), inventory.biome());
@@ -28,7 +28,7 @@ public class DreamAccumulatorRecipeMatch
             }
 
             ItemStack output;
-            if(recipe.getOutput() != null)
+            if(recipe.getOutput() != null && !recipe.getOutput().isEmpty())
             {
                 output = recipe.getOutput();
             }

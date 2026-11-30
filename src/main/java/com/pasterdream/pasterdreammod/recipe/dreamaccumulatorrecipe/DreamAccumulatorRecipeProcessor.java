@@ -6,6 +6,11 @@ public class DreamAccumulatorRecipeProcessor
 {
     public static ItemStack processor(ItemStack recipeOutput, ItemStack inventoryOutput)
     {
+        if(recipeOutput.isEmpty())
+        {
+            return null;
+        }
+
         if(ItemStack.isSameItemSameComponents(recipeOutput, inventoryOutput) && recipeOutput.getCount() + inventoryOutput.getCount() <= recipeOutput.getMaxStackSize())
         {
             ItemStack output = inventoryOutput.copy();
@@ -14,9 +19,9 @@ public class DreamAccumulatorRecipeProcessor
         }
             else
             {
-                if(inventoryOutput == ItemStack.EMPTY)
+                if(inventoryOutput.isEmpty())
                 {
-                    return recipeOutput;
+                    return recipeOutput.copy();
                 }
                     else
                     {
