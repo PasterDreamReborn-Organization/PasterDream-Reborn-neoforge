@@ -78,17 +78,17 @@ public class WeaponWorkshopBlastFurnaceMenu extends AbstractContainerMenuWithFlu
         ItemStack copy = stack.copy();
 
         //移出到背包
-        if (index >= 1 && index <= 3)
+        if (index >= 0 && index <= 2)
         {
-            if (!this.moveItemStackTo(stack, 4, 40, false))
+            if (!this.moveItemStackTo(stack, 3, 39, false))
             {
                 return ItemStack.EMPTY;
             }
         }
         else    //背包移入输入槽
-            if (index >= 4 && index <= 39)
+            if (index >= 3 && index <= 38)
             {
-                if (!this.moveItemStackTo(stack, 1, 3, false))
+                if (!this.moveItemStackTo(stack, 0, 3, false))
                 {
                     return ItemStack.EMPTY;
                 }
