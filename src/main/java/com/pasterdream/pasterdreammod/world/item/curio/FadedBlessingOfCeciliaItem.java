@@ -62,7 +62,11 @@ public class FadedBlessingOfCeciliaItem extends Item implements ICurioItem {
             var pos = hitResult.getBlockPos();
             if (level.getBlockState(pos).is(ModBlocks.MELTDREAM_LIQUID.get())) {
                 if (!level.isClientSide()) {
-                    player.addItem(new ItemStack(ModItems.BLESSING_OF_CECILIA.get()));
+                    ItemStack blessing = new ItemStack(ModItems.BLESSING_OF_CECILIA.get());
+                    // 1.21 的 Player#addItem 只尝试放入背包且失败时不掉落，需手动补掉落，避免满背包时产物消失
+                    if (!player.addItem(blessing)) {
+                        player.drop(blessing, false);
+                    }
                     if (!player.getAbilities().instabuild) {
                         stack.shrink(1);
                     }
