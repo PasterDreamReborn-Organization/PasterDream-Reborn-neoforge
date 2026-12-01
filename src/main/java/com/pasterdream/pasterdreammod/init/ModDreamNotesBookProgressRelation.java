@@ -36,7 +36,6 @@ public class ModDreamNotesBookProgressRelation
         DreamNotesBookProgressRegistry.notesDimensionRegister("染梦游记 其三", DYEDREAM_WORLD);
         DreamNotesBookProgressRegistry.notesDimensionRegister("染梦教堂 其一", DYEDREAM_WORLD);
         DreamNotesBookProgressRegistry.notesDimensionRegister("染梦教堂 其二", DYEDREAM_WORLD);
-        DreamNotesBookProgressRegistry.notesDimensionRegister("染梦教堂 其三", DYEDREAM_WORLD);
         DreamNotesBookProgressRegistry.notesDimensionRegister("染梦水晶球", DYEDREAM_WORLD);
         DreamNotesBookProgressRegistry.notesDimensionRegister("祈愿树", DYEDREAM_WORLD);
         DreamNotesBookProgressRegistry.notesDimensionRegister("温暖的“寒风”", DYEDREAM_WORLD);
@@ -53,7 +52,7 @@ public class ModDreamNotesBookProgressRelation
         DreamNotesBookProgressRegistry.notesDimensionRegister("融梦釜与融梦炼金术", DYEDREAM_WORLD);
         DreamNotesBookProgressRegistry.notesDimensionRegister("魔法使的记录 其一", DYEDREAM_WORLD);
         DreamNotesBookProgressRegistry.notesDimensionRegister("关于美梦世界的研究", DYEDREAM_WORLD);
-        DreamNotesBookProgressRegistry.notesDimensionRegister("染梦世界跃迁石", DYEDREAM_WORLD);
+        //DreamNotesBookProgressRegistry.notesDimensionRegister("染梦世界跃迁石", DYEDREAM_WORLD);  //TODO:构建好相关结构后启用此任务
         DreamNotesBookProgressRegistry.notesDimensionRegister("梦境世界的本质", DYEDREAM_WORLD);
         DreamNotesBookProgressRegistry.notesDimensionRegister("苍白雪莲与苍白骨针", DYEDREAM_WORLD);
         DreamNotesBookProgressRegistry.notesDimensionRegister("逐梦列车", DYEDREAM_WORLD);
