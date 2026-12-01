@@ -18,6 +18,7 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.crafting.RecipeHolder;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
+import net.neoforged.neoforge.capabilities.Capabilities;
 import net.neoforged.neoforge.fluids.FluidStack;
 import net.neoforged.neoforge.fluids.capability.IFluidHandler;
 import net.neoforged.neoforge.fluids.capability.templates.FluidTank;
@@ -169,12 +170,12 @@ public class ShadowBlastFurnaceBlockEntity extends BlockEntity implements MenuPr
             {
                 for(int i = 0; i < processedResult.inputItemStacks().size(); i++)
                 {
-                    itemHandler.setStackInSlot(i, processedResult.inputItemStacks().get(i));
+                    itemHandler.extractItem(i, processedResult.inputItemStacks().get(i).getCount(), false);
                 }
 
                 for(int i = 0; i < processedResult.inputFluidStacks().size(); i++)
                 {
-                    fluidTanks[i].setFluid(processedResult.inputFluidStacks().get(i));
+                    fluidTanks[i].drain(processedResult.inputFluidStacks().get(i), IFluidHandler.FluidAction.EXECUTE);
                 }
 
                 currentRecipeOutput = processedResult.outputItemStacks();
@@ -187,8 +188,19 @@ public class ShadowBlastFurnaceBlockEntity extends BlockEntity implements MenuPr
 
     private void generateProduct()
     {
-        itemHandler.setStackInSlot(2, currentRecipeOutput.get(0));
-        itemHandler.setStackInSlot(3, currentRecipeOutput.get(1));
+        for(int i = 0; i < 2; i++)
+        {
+            if(itemHandler.getStackInSlot(i + 2).isEmpty())
+            {
+                itemHandler.setStackInSlot(i + 2, currentRecipeOutput.get(i));
+            }
+                else
+                {
+                    ItemStack buffer = new ItemStack(itemHandler.getStackInSlot(i + 2).getItem(), itemHandler.getStackInSlot(i + 2).getCount() + currentRecipeOutput.get(i).getCount());
+                    buffer.applyComponents(itemHandler.getStackInSlot(i + 2).getComponents());
+                    itemHandler.setStackInSlot(i + 2, buffer);
+                }
+        }
 
         progress = 0;
         maxProgress = 0;
@@ -228,10 +240,7 @@ public class ShadowBlastFurnaceBlockEntity extends BlockEntity implements MenuPr
         ListTag outputList = new ListTag();
         for (ItemStack itemStack : currentRecipeOutput)
         {
-            if (!itemStack.isEmpty())
-            {
-                outputList.add(itemStack.save(registries, new CompoundTag()));
-            }
+            outputList.add(itemStack.saveOptional(registries));
         }
         tag.put("CurrentOutputs", outputList);
         tag.putInt("Progress", progress);
@@ -249,11 +258,14 @@ public class ShadowBlastFurnaceBlockEntity extends BlockEntity implements MenuPr
         for (int i = 0; i < outputList.size(); i++)
         {
             ItemStack itemStack = ItemStack.parseOptional(registries, outputList.getCompound(i));
-            if (!itemStack.isEmpty())
-            {
-                currentRecipeOutput.add(itemStack);
-            }
+            currentRecipeOutput.add(itemStack);
         }
+
+        while(currentRecipeOutput.size() < 2)
+        {
+            currentRecipeOutput.add(ItemStack.EMPTY);
+        }
+
         progress = tag.getInt("Progress");
         maxProgress = tag.getInt("MaxProgress");
     }

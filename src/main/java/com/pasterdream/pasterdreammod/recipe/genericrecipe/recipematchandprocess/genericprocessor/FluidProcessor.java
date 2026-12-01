@@ -1,42 +1,90 @@
 package com.pasterdream.pasterdreammod.recipe.genericrecipe.recipematchandprocess.genericprocessor;
 
+import com.pasterdream.pasterdreammod.helper.pasterdreamingredient.FluidIngredient;
 import net.neoforged.neoforge.fluids.FluidStack;
 
 import java.util.ArrayList;
+import java.util.Collections;
 import java.util.List;
 
 public class FluidProcessor
 {
-    public static List<FluidStack> processor(List<FluidStack> required, List<FluidStack> inventory, Boolean isAdd, int maxOutputTankCapacity)
+    public static List<FluidStack> processor(List<FluidStack> matchedFluidStacks, List<FluidStack> machineFluidStacks, Boolean isAdd, int maxOutputTankCapacity)
     {
-        List<FluidStack> result = new ArrayList<>(inventory.size());
-        for (FluidStack stack : inventory) result.add(stack.copy());
-        for (FluidStack requirement : required)
+        List<FluidStack> remainingFluidStacks = new ArrayList<>(matchedFluidStacks);
+        List<FluidStack> processedFluidStacks = new ArrayList<>(Collections.nCopies(machineFluidStacks.size(), FluidStack.EMPTY));
+
+        for(int i = 0; i < matchedFluidStacks.size(); i++)
         {
-            if (requirement.isEmpty()) return null;
-            int remaining = requirement.getAmount();
-            for (int i = 0; i < result.size() && remaining > 0; i++)
+            for(int j = 0; j < machineFluidStacks.size(); j++)
             {
-                FluidStack stack = result.get(i);
-                if (stack.isEmpty() || !FluidStack.isSameFluidSameComponents(stack, requirement)) continue;
-                int amount = Math.min(remaining, isAdd ? maxOutputTankCapacity - stack.getAmount() : stack.getAmount());
-                if (amount <= 0) continue;
-                if (isAdd) stack.grow(amount);
-                else stack.shrink(amount);
-                remaining -= amount;
-            }
-            if (isAdd)
-            {
-                for (int i = 0; i < result.size() && remaining > 0; i++)
+                FluidStack matchedFluidStack = remainingFluidStacks.get(i);
+                int matchedFluidAmount = matchedFluidStack.getAmount();
+
+                FluidStack machineFluidStack = machineFluidStacks.get(j);
+                int machineFluidAmount = machineFluidStack.getAmount();
+
+                if(isAdd)
                 {
-                    if (!result.get(i).isEmpty()) continue;
-                    int amount = Math.min(remaining, maxOutputTankCapacity);
-                    result.set(i, requirement.copyWithAmount(amount));
-                    remaining -= amount;
+                    if(FluidIngredient.isSameFluidSameTags(matchedFluidStack, machineFluidStack))
+                    {
+                        if(machineFluidAmount + matchedFluidAmount <= maxOutputTankCapacity)
+                        {
+                            processedFluidStacks.set(j, matchedFluidStack.copy());
+                            remainingFluidStacks.set(i, FluidStack.EMPTY);
+                            break;
+                        }
+                            else
+                            {
+                                FluidStack buffer = new FluidStack(matchedFluidStack.getFluid(), maxOutputTankCapacity - machineFluidAmount);
+                                buffer.applyComponents(matchedFluidStack.getComponents());
+                                processedFluidStacks.set(j, buffer);
+                                matchedFluidStack.shrink(maxOutputTankCapacity - machineFluidAmount);
+                            }
+                    }
+                    else
+                        if(machineFluidStack.isEmpty())
+                        {
+                            if(matchedFluidAmount <= maxOutputTankCapacity)
+                            {
+                                processedFluidStacks.set(j, matchedFluidStack.copy());
+                                remainingFluidStacks.set(i, FluidStack.EMPTY);
+                                break;
+                            }
+                                else
+                                {
+                                    FluidStack buffer = new FluidStack(matchedFluidStack.getFluid(), maxOutputTankCapacity - machineFluidAmount);
+                                    buffer.applyComponents(matchedFluidStack.getComponents());
+                                    processedFluidStacks.set(j, buffer);
+                                    matchedFluidStack.shrink(maxOutputTankCapacity);
+                                }
+                        }
                 }
+                    else
+                    {
+                        if(FluidIngredient.isSameFluidSameTags(matchedFluidStack, machineFluidStack))
+                        {
+                            if(machineFluidAmount >= matchedFluidAmount)
+                            {
+                                processedFluidStacks.set(j, matchedFluidStack.copy());
+                                remainingFluidStacks.set(i, FluidStack.EMPTY);
+                                break;
+                            }
+                                else
+                                {
+                                    processedFluidStacks.set(j, machineFluidStack.copy());
+                                    matchedFluidStack.shrink(machineFluidAmount);
+                                }
+                        }
+                    }
             }
-            if (remaining > 0) return null;
+
+            if (!remainingFluidStacks.get(i).isEmpty())
+            {
+                return null;
+            }
         }
-        return result;
+
+        return processedFluidStacks;
     }
 }

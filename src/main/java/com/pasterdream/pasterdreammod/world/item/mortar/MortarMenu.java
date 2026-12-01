@@ -16,6 +16,7 @@ import net.minecraft.world.inventory.Slot;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.crafting.RecipeHolder;
 import net.neoforged.neoforge.fluids.FluidStack;
+import net.neoforged.neoforge.fluids.capability.IFluidHandler;
 import net.neoforged.neoforge.items.SlotItemHandler;
 
 import java.util.ArrayList;
@@ -185,10 +186,44 @@ public class MortarMenu extends AbstractContainerMenuWithFluidSlot
         GenericRecipeInventory result = GenericRecipeProcesser.processing(required, current);
         if (result == null) return;
 
-        for (int i = 0; i < 8; i++) mortarInventory.setStackInSlot(i, result.inputItemStacks().get(i));
-        for (int i = 0; i < 4; i++) mortarInventory.setStackInSlot(i + 8, result.outputItemStacks().get(i));
-        for (int i = 0; i < 4; i++) mortarInventory.setFluid(i, result.inputFluidStacks().get(i));
-        for (int i = 0; i < 2; i++) mortarInventory.setFluid(i + 4, result.outputFluidStacks().get(i));
+        for(int i = 0; i < result.inputItemStacks().size(); i++)
+        {
+            mortarInventory.extractItem(i, result.inputItemStacks().get(i).getCount(), false);
+        }
+
+        for(int i = 0; i < result.inputFluidStacks().size(); i++)
+        {
+            mortarInventory.getFluidTanks()[i].drain(result.inputFluidStacks().get(i).getAmount(), IFluidHandler.FluidAction.EXECUTE);
+        }
+
+        for(int i = 0; i < result.outputItemStacks().size(); i++)
+        {
+            if(mortarInventory.getStackInSlot(i + 8).isEmpty())
+            {
+                mortarInventory.setStackInSlot(i + 8, result.outputItemStacks().get(i));
+            }
+                else
+                {
+                    ItemStack buffer = new ItemStack(mortarInventory.getStackInSlot(i + 8).getItem(), mortarInventory.getStackInSlot(i + 8).getCount() + result.outputItemStacks().get(i).getCount());
+                    buffer.applyComponents(mortarInventory.getStackInSlot(i + 8).getComponents());
+                    mortarInventory.setStackInSlot(i + 8, buffer);
+                }
+        }
+
+        for(int i = 0; i < result.outputFluidStacks().size(); i++)
+        {
+            if( mortarInventory.getFluidTanks()[i + 4].getFluid().isEmpty())
+            {
+                mortarInventory.getFluidTanks()[i + 4].setFluid(result.outputFluidStacks().get(i));
+            }
+                else
+                {
+                    FluidStack buffer = new FluidStack( mortarInventory.getFluidTanks()[i + 4].getFluid().getFluid(),  mortarInventory.getFluidTanks()[i + 4].getFluid().getAmount() + result.outputFluidStacks().get(i).getAmount());
+                    buffer.applyComponents( mortarInventory.getFluidTanks()[i + 4].getFluid().getComponents());
+                    mortarInventory.getFluidTanks()[i + 4].setFluid(buffer);
+                }
+        }
+
         broadcastChanges();
     }
 }
