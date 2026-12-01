@@ -145,4 +145,30 @@ public class WeaponWorkshopGameTests {
                 "冷却锅应有两个物品槽");
         helper.succeed();
     }
+
+    @GameTest(template = "empty", timeoutTicks = 100)
+    public static void craftedProductHasNoEnchantmentRemovalPatch(GameTestHelper helper) {
+        BlockPos pos = new BlockPos(1, 1, 1);
+        helper.setBlock(pos, ModBlocks.WEAPON_WORKSHOP_CRAFTING_TABLE.get());
+        WeaponWorkshopCraftingTableBlockEntity blockEntity = helper.getBlockEntity(pos);
+
+        ItemStack damagedSword = new ItemStack(Items.IRON_SWORD);
+        damagedSword.setDamageValue(50);
+        blockEntity.getItemHandler().setStackInSlot(0, damagedSword);
+        blockEntity.getItemHandler().setStackInSlot(1, new ItemStack(ModItems.BLACK_METAL_INGOT.get(), 2));
+        blockEntity.getItemHandler().setStackInSlot(2, new ItemStack(ModItems.NIGHTMARE_FUEL.get()));
+        blockEntity.getItemHandler().setStackInSlot(3, new ItemStack(Items.CRYING_OBSIDIAN, 3));
+        blockEntity.getItemHandler().setStackInSlot(4, new ItemStack(ModItems.BLACK_STICK.get()));
+        blockEntity.getItemHandler().setStackInSlot(5, new ItemStack(ModItems.ATTACK_ENHANCE_STONE.get()));
+
+        blockEntity.craft(null);
+
+        ItemStack output = blockEntity.getItemHandler().getStackInSlot(6);
+        helper.assertTrue(output.is(ModItems.SHADOW_EROSION_DAGGER.get()), "影蚀匕首产物错误: " + output);
+        helper.assertTrue(output.getDamageValue() == 0, "产物不应继承输入耐久损伤: " + output.getDamageValue());
+        helper.assertTrue(output.getComponentsPatch().entrySet().stream()
+                        .noneMatch(entry -> entry.getKey() == DataComponents.ENCHANTMENTS && entry.getValue().isEmpty()),
+                "产物不应残留 !minecraft:enchantments 组件移除标记");
+        helper.succeed();
+    }
 }
