@@ -100,9 +100,11 @@ public class WeaponWorkshopCraftingTableRecipeProcessor
                 matchedOutputItemStack.set(DataComponents.CUSTOM_DATA, CustomData.of(calculatedNBT));
             }
 
+        // 1.21 物品原型自带 minecraft:enchantments=EMPTY，remove() 会写入“移除组件”补丁（!minecraft:enchantments）；
+        // 改以 set(EMPTY) 与原型相等，等价于来源中“产物不写入 Enchantments 键”。
         if(calculatedEnchantments == null)
         {
-            matchedOutputItemStack.remove(DataComponents.ENCHANTMENTS);
+            matchedOutputItemStack.set(DataComponents.ENCHANTMENTS, ItemEnchantments.EMPTY);
         }
             else
             {
