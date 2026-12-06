@@ -55,7 +55,9 @@ import com.pasterdream.pasterdreammod.world.dimension.AaroncosArenaWorldDimensio
 import com.pasterdream.pasterdreammod.world.wind.WindDirectionHandler;
 import com.pasterdream.pasterdreammod.world.item.ModArmorMaterials;
 import com.pasterdream.pasterdreammod.world.item.ModToolTiers;
+import com.pasterdream.pasterdreammod.world.item.PebbleItem;
 import com.pasterdream.pasterdreammod.world.item.PotionBottleRegistry;
+import com.pasterdream.pasterdreammod.world.item.SnowballPebbleItem;
 import com.pasterdream.pasterdreammod.world.item.prophecycard.ProphecyCardItem;
 import com.pasterdream.pasterdreammod.world.item.armoritem.MeltDreamCrystalArmorHandler;
 import com.pasterdream.pasterdreammod.capability.meltdreamenergy.MeltDreamAuraHandler;
@@ -196,6 +198,12 @@ public class PasterDreamMod {
             PotionBottleRegistry.registerDispenserBehavior();
             PotionBottleRegistry.registerAllEffects();
             com.pasterdream.pasterdreammod.world.item.arrows.ArrowDispenserBehaviors.register();
+
+            // 雪球（塞了石头）：发射器行为
+            SnowballPebbleItem.registerDispenserBehavior();
+
+            // 小石子：发射器行为
+            PebbleItem.registerDispenserBehavior();
             ProphecyCardItem.registerAllCardEffects();
         });
     }

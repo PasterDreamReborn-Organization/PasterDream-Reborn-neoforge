@@ -51,9 +51,10 @@ public class ClaypanGameTests
                 new GenericRecipeInventory(List.of(), List.of(new FluidStack(Fluids.WATER, 125)),
                         List.of(ItemStack.EMPTY), List.of(), 0, 0));
         helper.assertTrue(processed != null
-                && processed.inputFluidStacks().get(0).isEmpty()
+                && processed.inputFluidStacks().get(0).getFluid() == Fluids.WATER
+                && processed.inputFluidStacks().get(0).getAmount() == 125
                 && processed.outputItemStacks().get(0).is(ModItems.COARSE_SALT.get()),
-                "陶盆加工应消耗水并产出粗盐");
+                "陶盆加工应扣下 125 mB 水并产出粗盐");
         GenericRecipeInventory matchedTooLittle = GenericRecipeMatcher.match(List.of(),
                 List.of(new FluidStack(Fluids.WATER, 124)), List.of(recipe));
         helper.assertTrue(matchedTooLittle != null && GenericRecipeProcesser.processing(matchedTooLittle,

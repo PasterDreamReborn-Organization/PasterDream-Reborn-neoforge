@@ -81,15 +81,16 @@ public class MortarGameTests
         GenericRecipeInventory available = new GenericRecipeInventory(items, fluids,
                 List.of(ItemStack.EMPTY), List.of(new FluidStack(Fluids.WATER, 400)), 0, 1000);
         GenericRecipeInventory result = GenericRecipeProcesser.processing(required, available);
-        helper.assertTrue(result != null && result.inputItemStacks().getFirst().isEmpty()
-                && result.inputFluidStacks().getFirst().isEmpty(), "混合加工应消耗两类输入");
+        helper.assertTrue(result != null && result.inputItemStacks().getFirst().is(Items.APPLE)
+                && result.inputItemStacks().getFirst().getCount() == 1
+                && result.inputFluidStacks().getFirst().getAmount() == 250, "混合加工应扣下一份苹果与 250 mB 水");
         helper.assertTrue(result.outputItemStacks().getFirst().is(Items.SUGAR)
-                && result.outputFluidStacks().getFirst().getAmount() == 1000,
+                && result.outputFluidStacks().getFirst().getAmount() == 600,
                 "混合加工输出或容量处理错误");
         GenericRecipeInventory split = GenericRecipeProcesser.processing(required,
                 new GenericRecipeInventory(items, fluids, List.of(ItemStack.EMPTY),
                         List.of(new FluidStack(Fluids.WATER, 700), FluidStack.EMPTY), 0, 1000));
-        helper.assertTrue(split != null && split.outputFluidStacks().get(0).getAmount() == 1000
+        helper.assertTrue(split != null && split.outputFluidStacks().get(0).getAmount() == 300
                 && split.outputFluidStacks().get(1).getAmount() == 300,
                 "流体产物应跨输出槽分配且不丢液");
         helper.succeed();
