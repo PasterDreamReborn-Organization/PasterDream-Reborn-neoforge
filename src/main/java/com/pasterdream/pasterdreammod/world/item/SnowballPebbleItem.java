@@ -1,18 +1,36 @@
 package com.pasterdream.pasterdreammod.world.item;
 
+import com.pasterdream.pasterdreammod.init.ModItems;
 import com.pasterdream.pasterdreammod.world.entity.PebbleProjectile;
+import net.minecraft.core.Direction;
+import net.minecraft.core.Position;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResultHolder;
 import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.entity.projectile.Projectile;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.ProjectileItem;
 import net.minecraft.world.level.Level;
+import net.minecraft.world.level.block.DispenserBlock;
 
-public class SnowballPebbleItem extends Item {
+public class SnowballPebbleItem extends Item implements ProjectileItem {
     public SnowballPebbleItem(Properties properties) {
         super(properties);
+    }
+
+    /** 注册发射器行为：让发射器把雪球（塞了石头）当作投射物发射 */
+    public static void registerDispenserBehavior() {
+        DispenserBlock.registerProjectileBehavior(ModItems.SNOWBALL_PEBBLE.get());
+    }
+
+    @Override
+    public Projectile asProjectile(Level level, Position pos, ItemStack stack, Direction direction) {
+        PebbleProjectile projectile = new PebbleProjectile(level, pos.x(), pos.y(), pos.z());
+        projectile.setItem(stack);
+        return projectile;
     }
 
     @Override

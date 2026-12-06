@@ -49,10 +49,12 @@ public class ShadowBlastFurnaceGameTests
                 new GenericRecipeInventory(List.of(new ItemStack(Items.STONE)), List.of(new FluidStack(ModFluids.SHADOW_LIQUID.get(), 125)),
                         List.of(ItemStack.EMPTY, ItemStack.EMPTY), List.of(), 0, 0));
         helper.assertTrue(processed != null
-                && processed.inputItemStacks().get(0).isEmpty()
-                && processed.inputFluidStacks().get(0).isEmpty()
+                && processed.inputItemStacks().get(0).is(Items.STONE)
+                && processed.inputItemStacks().get(0).getCount() == 1
+                && processed.inputFluidStacks().get(0).getFluid() == ModFluids.SHADOW_LIQUID.get()
+                && processed.inputFluidStacks().get(0).getAmount() == 125
                 && processed.outputItemStacks().get(0).is(ModItems.SHADOW_STONE.get()),
-                "暗影高炉加工应消耗石头与暗影流体并产出暗影石");
+                "暗影高炉加工应扣下石头与 125 mB 暗影流体并产出暗影石");
 
         GenericRecipeInventory matchedTooLittle = GenericRecipeMatcher.match(List.of(new ItemStack(Items.STONE)),
                 List.of(new FluidStack(ModFluids.SHADOW_LIQUID.get(), 124)), List.of(recipe));

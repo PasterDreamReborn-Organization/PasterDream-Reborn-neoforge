@@ -1,6 +1,9 @@
 package com.pasterdream.pasterdreammod.world.item;
 
+import com.pasterdream.pasterdreammod.init.ModItems;
 import com.pasterdream.pasterdreammod.world.entity.PebbleProjectile;
+import net.minecraft.core.Direction;
+import net.minecraft.core.Position;
 import net.minecraft.network.chat.Component;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
@@ -9,18 +12,33 @@ import net.minecraft.world.InteractionResult;
 import net.minecraft.world.InteractionResultHolder;
 import net.minecraft.world.item.context.UseOnContext;
 import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.entity.projectile.Projectile;
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.ProjectileItem;
 import net.minecraft.world.item.TooltipFlag;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.DispenserBlock;
 
 import java.util.List;
 
-public class PebbleItem extends BlockItem {
+public class PebbleItem extends BlockItem implements ProjectileItem {
     public PebbleItem(Block block, Properties properties) {
         super(block, properties);
+    }
+
+    /** 注册发射器行为：让发射器把小石子当作投射物发射（否则默认会尝试放置方块） */
+    public static void registerDispenserBehavior() {
+        DispenserBlock.registerProjectileBehavior(ModItems.PEBBLE.get());
+    }
+
+    @Override
+    public Projectile asProjectile(Level level, Position pos, ItemStack stack, Direction direction) {
+        PebbleProjectile projectile = new PebbleProjectile(level, pos.x(), pos.y(), pos.z());
+        projectile.setItem(stack);
+        return projectile;
     }
 
     @Override

@@ -926,6 +926,22 @@ public class ModBlockTagsProvider extends BlockTagsProvider {
                 .add(ModBlocks.BIG_BUBBLE.get())
                 .add(ModBlocks.SHADOW_VORTEX.get());
 
+        tag(BlockTags.DAMPENS_VIBRATIONS)
+                .add(ModBlocks.CLOUD.get())
+                .add(ModBlocks.THICK_CLOUD.get())
+                .add(ModBlocks.DARK_CLOUD.get())
+                .add(ModBlocks.CONGEAL_WIND_ORE.get())
+                .add(ModBlocks.SHADOW.get())
+                .add(ModBlocks.THICK_SHADOW.get());
+
+        tag(BlockTags.OCCLUDES_VIBRATION_SIGNALS)
+                .add(ModBlocks.CLOUD.get())
+                .add(ModBlocks.THICK_CLOUD.get())
+                .add(ModBlocks.DARK_CLOUD.get())
+                .add(ModBlocks.CONGEAL_WIND_ORE.get())
+                .add(ModBlocks.SHADOW.get())
+                .add(ModBlocks.THICK_SHADOW.get());
+
         // 矿石/深层方块不在对属性敏感的地表替代链中，未加入 ANIMALS_SPAWNABLE_ON。
     }
 }
