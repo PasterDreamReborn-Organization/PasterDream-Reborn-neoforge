@@ -163,6 +163,7 @@ public class PasterDreamMod {
         NeoForge.EVENT_BUS.addListener((net.neoforged.neoforge.event.tick.ServerTickEvent.Post event) ->
                 AaroncosArenaTeleporter.tickEntryCooldowns());
         NeoForge.EVENT_BUS.addListener(PlayerEvents::onPlayerTick);
+        NeoForge.EVENT_BUS.addListener(PlayerEvents::onAdvancementEarned);
         NeoForge.EVENT_BUS.addListener(PlayerEvents::onLivingHurt);
         NeoForge.EVENT_BUS.addListener(PlayerEvents::onLivingDamage);
         NeoForge.EVENT_BUS.addListener(PasterDreamMod::onLivingHurt);
