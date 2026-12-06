@@ -31,6 +31,7 @@ import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
 import net.neoforged.neoforge.event.entity.living.LivingDamageEvent;
 import net.neoforged.neoforge.event.entity.living.LivingIncomingDamageEvent;
+import net.neoforged.neoforge.event.entity.player.AdvancementEvent;
 import net.neoforged.neoforge.event.entity.player.CanPlayerSleepEvent;
 import net.neoforged.neoforge.event.entity.player.PlayerEvent;
 import net.neoforged.neoforge.event.tick.PlayerTickEvent;
@@ -64,6 +65,14 @@ public class PlayerEvents {
             ResourceLocation.fromNamespaceAndPath("pasterdream", "story/shadow_blast_furnace_core");
     private static final ResourceLocation CHOCOLATE_000_ADV =
             ResourceLocation.fromNamespaceAndPath("pasterdream", "story/chocolate_000");
+    private static final ResourceLocation WIND_TAILWIND_FLIGHT_ADV =
+            ResourceLocation.fromNamespaceAndPath("pasterdream", "story/wind_tailwind_flight");
+    private static final ResourceLocation WIND_DEADWIND_FLIGHT_ADV =
+            ResourceLocation.fromNamespaceAndPath("pasterdream", "story/wind_deadwind_flight");
+    private static final ResourceLocation BREAK_WIND_CURTAIN_HUNDRED_ADV =
+            ResourceLocation.fromNamespaceAndPath("pasterdream", "story/break_wind_curtain_hundred");
+    private static final ResourceLocation ANGEL_BEATS_ADV =
+            ResourceLocation.fromNamespaceAndPath("pasterdream", "story/angel_beats");
     private static final String NOTE_DELAY_TAG = "pasterdream:dream_note_delay";
     /** 已领取过《旧梦归引》的玩家标签，与 1.20.1 来源一致，不带命名空间。 */
     private static final String PATCHOULI_BOOK_TAG = "pasterdream_received_book";
@@ -133,6 +142,55 @@ public class PlayerEvents {
                     && serverPlayer.getInventory().hasAnyOf(java.util.Set.of(ModItems.BLACK_METAL_NUGGET.get()))) {
                 ModCriteriaTriggers.HAS_ADVANCEMENT.get().trigger(serverPlayer);
             }
+        }
+
+        // 飞行挑战进度兜底：任一挑战完成后同步 Angel Beats! 的子条件进度
+        if (event.getEntity() instanceof ServerPlayer serverPlayer
+                && serverPlayer.tickCount % 20 == 0
+                && !isAdvancementDone(serverPlayer, ANGEL_BEATS_ADV)
+                && (isAdvancementDone(serverPlayer, WIND_TAILWIND_FLIGHT_ADV)
+                || isAdvancementDone(serverPlayer, WIND_DEADWIND_FLIGHT_ADV)
+                || isAdvancementDone(serverPlayer, BREAK_WIND_CURTAIN_HUNDRED_ADV))) {
+            ModCriteriaTriggers.HAS_ADVANCEMENT.get().trigger(serverPlayer);
+        }
+    }
+
+    /** 玩家获得指定进度时，处理进度联动。 */
+    public static void onAdvancementEarned(AdvancementEvent.AdvancementEarnEvent event) {
+        if (!(event.getEntity() instanceof ServerPlayer serverPlayer)) {
+            return;
+        }
+
+        AdvancementHolder advancement = event.getAdvancement();
+        if (advancement == null) {
+            return;
+        }
+
+        // 获得灯影之下根进度后，立即检查依赖该进度的进度（浸影回忆/于影研读）
+        if (advancement.id().equals(ENTER_LAMP_SHADOW_WORLD_ADV)) {
+            ModCriteriaTriggers.HAS_ADVANCEMENT.get().trigger(serverPlayer);
+        }
+
+        // 首次进入染梦世界后，立即检查依赖该进度的进度（染梦笔记碎片）
+        if (advancement.id().equals(DYEDREAM_WORLD_ADV)) {
+            ModCriteriaTriggers.HAS_ADVANCEMENT.get().trigger(serverPlayer);
+        }
+
+        // 完成 Angel Beats! → 发放天使之翼
+        if (advancement.id().equals(ANGEL_BEATS_ADV)) {
+            ItemStack angelWing = new ItemStack(ModItems.ANGEL_WING.get());
+            if (!serverPlayer.getInventory().add(angelWing)) {
+                serverPlayer.drop(angelWing, false);
+            }
+            return;
+        }
+
+        // 完成任一飞行挑战 → 同步 Angel Beats! 的子条件进度（1/3、2/3、3/3）
+        ResourceLocation id = advancement.id();
+        if (id.equals(WIND_TAILWIND_FLIGHT_ADV)
+                || id.equals(WIND_DEADWIND_FLIGHT_ADV)
+                || id.equals(BREAK_WIND_CURTAIN_HUNDRED_ADV)) {
+            ModCriteriaTriggers.HAS_ADVANCEMENT.get().trigger(serverPlayer);
         }
     }
 
