@@ -557,9 +557,9 @@ public class ModItemModelsProvider extends ItemModelProvider {
                 .texture("layer0", modLoc("block/shadow_fungus"));
 
         withExistingParent(ModItems.PINK_MUSHROOM.getId().getPath(), mcLoc("item/generated"))
-                .texture("layer0", modLoc("block/pink_mushroom"));
+                .texture("layer0", modLoc("item/pink_mushroom"));
         withExistingParent(ModItems.TALL_PINK_MUSHROOM.getId().getPath(), mcLoc("item/generated"))
-                .texture("layer0", modLoc("block/pink_mushroom"));
+                .texture("layer0", modLoc("item/tall_pink_mushroom"));
 
         withExistingParent(ModItems.SLUMBER_PALM_SAPLING.getId().getPath(), mcLoc("item/generated"))
                 .texture("layer0", modLoc("block/slumber_palm_sapling"));
