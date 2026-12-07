@@ -238,7 +238,7 @@ public class DebugToolBlockEditorMenu extends AbstractContainerMenu implements I
             CompoundTag nbt = blockEntity.saveWithId(level.registryAccess());
             if (!nbt.isEmpty())
             {
-                WrappedNBTBlockItem.wrapper(itemStack, nbt);
+                WrappedNBTBlockItem.wrapper(itemStack, blockEntity, level.registryAccess());
             }
         }
         return itemStack;
