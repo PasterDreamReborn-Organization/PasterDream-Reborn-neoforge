@@ -942,6 +942,19 @@ public class ModBlockTagsProvider extends BlockTagsProvider {
                 .add(ModBlocks.SHADOW.get())
                 .add(ModBlocks.THICK_SHADOW.get());
 
+        //去皮木
+        tag(ModBlockTags.STRIPPED_LOGS)
+            .add(ModBlocks.DYEDREAM_LOG.get())
+            .add(ModBlocks.STRIPPED_SHADOW_STEM.get())
+            .add(ModBlocks.STRIPPED_SLUMBER_PALM_LOG.get())
+            .add(ModBlocks.STRIPPED_WIND_MOOR_LOG.get());
+
+        tag(ModBlockTags.STRIPPED_WOODS)
+            .add(ModBlocks.DYEDREAM_WOOD.get())
+            .add(ModBlocks.STRIPPED_SHADOW_HYPHAE.get())
+            .add(ModBlocks.STRIPPED_SLUMBER_PALM_WOOD.get())
+            .add(ModBlocks.STRIPPED_WIND_MOOR_WOOD.get());
+
         // 矿石/深层方块不在对属性敏感的地表替代链中，未加入 ANIMALS_SPAWNABLE_ON。
     }
 }

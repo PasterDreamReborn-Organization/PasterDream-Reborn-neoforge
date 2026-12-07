@@ -35,6 +35,8 @@ public final class ModBlockTags {
     public static final TagKey<Block> STORAGE_BLOCKS_FLUFFY_WIND_ALLOY = common("storage_blocks/fluffy_wind_alloy");
     public static final TagKey<Block> STORAGE_BLOCKS_CONGEAL_WIND = common("storage_blocks/congeal_wind");
     public static final TagKey<Block> STORAGE_BLOCKS_WIND_RUNNER_CRYSTAL = common("storage_blocks/wind_runner_crystal");
+    public static final TagKey<Block> STRIPPED_LOGS = common("stripped_logs");
+    public static final TagKey<Block> STRIPPED_WOODS = common("stripped_woods");
 
     public static final TagKey<Block> SHADOW_EROSION_TOOL_CAN_BOOST = TagKey.create(Registries.BLOCK, ResourceLocation.parse("pasterdream:shadow_erosion_tool_can_boost"));
     public static final TagKey<Block> DYEDREAM_DIRT = TagKey.create(Registries.BLOCK, ResourceLocation.fromNamespaceAndPath("pasterdream", "dyedream_dirt"));
