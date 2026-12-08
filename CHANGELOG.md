@@ -39,3 +39,7 @@
 > 需要从 #189 开始记录；需要手动翻阅 git 历史确认后续变更范围，并核对合并与回退
 > 本仓库为 [`PasterDream-Reborn-forge1.20.1`](https://github.com/PasterDreamReborn-Organization/PasterDream-Reborn-forge1.20.1) 的 NeoForge 1.21.1 移植版。上游同步只推进 [上游同步记录](document/reference/上游同步记录.md) 中的 PR 游标，不在此记录同步内容。
 > 本段只记发布时玩家可见的改动。已发布与迁移期日志见 `changelog/`，仅作历史查证。
+
+### 修复
+- 修复萤火虫被击杀后不掉落荧石粉与发光器官的问题
+- 修复小石精被击杀后不掉落苍青岩与风行者水晶的问题

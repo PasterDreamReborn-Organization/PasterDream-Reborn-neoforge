@@ -182,6 +182,19 @@ public class ModEntityLootTablesProvider implements LootTableSubProvider {
         );
 
         consumer.accept(
+                ModEntities.FIREFLY.get().getDefaultLootTable(),
+                LootTable.lootTable()
+                        .withPool(LootPool.lootPool()
+                                .setRolls(ConstantValue.exactly(1))
+                                .add(LootItem.lootTableItem(Items.GLOWSTONE_DUST)
+                                        .setWeight(1)
+                                        .apply(SetItemCountFunction.setCount(UniformGenerator.between(1, 2))))
+                                .add(LootItem.lootTableItem(ModItems.LIGHT_ORGAN.get())
+                                        .setWeight(1)
+                                        .apply(SetItemCountFunction.setCount(ConstantValue.exactly(1)))))
+        );
+
+        consumer.accept(
                 ModEntities.GOLDEN_FOX.get().getDefaultLootTable(),
                 LootTable.lootTable()
         );
@@ -212,6 +225,22 @@ public class ModEntityLootTablesProvider implements LootTableSubProvider {
                                 .add(LootItem.lootTableItem(ModItems.CONGEAL_WIND.get())
                                         .apply(SetItemCountFunction.setCount(UniformGenerator.between(0, 2)))
                                         .apply(new ApplyEntityLootingFunction.Builder(looting, 1))))
+        );
+
+        consumer.accept(
+                ModEntities.SMALL_STONE_SPIRIT.get().getDefaultLootTable(),
+                LootTable.lootTable()
+                        .withPool(LootPool.lootPool()
+                                .setRolls(ConstantValue.exactly(1))
+                                .add(LootItem.lootTableItem(ModItems.CYAN_STONE.get())
+                                        .apply(SetItemCountFunction.setCount(ConstantValue.exactly(1)))))
+                        .withPool(LootPool.lootPool()
+                                .setRolls(ConstantValue.exactly(1))
+                                .add(LootItem.lootTableItem(ModItems.WIND_RUNNER_CRYSTAL.get())
+                                        .setWeight(1)
+                                        .apply(SetItemCountFunction.setCount(ConstantValue.exactly(1)))
+                                        .apply(new ApplyEntityLootingFunction.Builder(looting, 1)))
+                                .add(EmptyLootItem.emptyItem().setWeight(4)))
         );
 
         //雷云
