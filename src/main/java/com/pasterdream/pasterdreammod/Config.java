@@ -213,7 +213,8 @@ public class Config {
                             "minecraft:chicken", "minecraft:slime", "minecraft:silverfish",
                             "minecraft:vex", "minecraft:endermite", "minecraft:frog",
                             "minecraft:tadpole", "minecraft:tropical_fish", "minecraft:pufferfish",
-                            "minecraft:salmon", "minecraft:cod", "minecraft:wolf", "minecraft:parrot"),
+                            "minecraft:salmon", "minecraft:cod", "minecraft:wolf", "minecraft:parrot",
+                            "minecraft:allay"),
                     obj -> obj instanceof String);
 
     // === 卡莱的调料瓶 ===

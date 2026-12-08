@@ -11,6 +11,7 @@ import com.pasterdream.pasterdreammod.world.item.ModRarities;
 import com.pasterdream.pasterdreammod.world.item.curio.RedDewRingItem;
 import com.pasterdream.pasterdreammod.world.item.curio.MagnifyingGlassOfSherryHandler;
 import com.pasterdream.pasterdreammod.world.item.curio.StrikeRingItem;
+import com.pasterdream.pasterdreammod.world.skill.BlinkSkill;
 import com.mojang.authlib.GameProfile;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.core.BlockPos;
@@ -212,11 +213,12 @@ public class CurioGameTests {
         helper.assertTrue(player.hasEffect(net.minecraft.world.effect.MobEffects.NIGHT_VISION),
                 "光明飞蝶应提供夜视");
 
-        inventory.setEquippedCurio("necklace", 0, ModItems.CROSS_NECKLACE.toStack());
-        player.addEffect(new MobEffectInstance(ModEffects.EVASION, 6));
-        var cross = (top.theillusivec4.curios.api.type.capability.ICurioItem) ModItems.CROSS_NECKLACE.get();
-        cross.curioTick(new SlotContext("necklace", player, 0, false, true), ModItems.CROSS_NECKLACE.toStack());
-        helper.assertTrue(player.getEffect(ModEffects.EVASION).getDuration() == 10,
+        FakePlayer necklacePlayer = new FakePlayer(helper.getLevel(), new GameProfile(UUID.randomUUID(), "cross-necklace"));
+        necklacePlayer.getFoodData().setFoodLevel(20);
+        CuriosApi.getCuriosInventory(necklacePlayer).orElseThrow()
+                .setEquippedCurio("necklace", 0, ModItems.CROSS_NECKLACE.toStack());
+        BlinkSkill.execute(necklacePlayer);
+        helper.assertTrue(necklacePlayer.getEffect(ModEffects.EVASION).getDuration() == 10,
                 "十字章项链应把回避延长到 10 tick");
 
         inventory.setEquippedCurio("necklace", 0, ModItems.FEATHER_NECKLACE.toStack());

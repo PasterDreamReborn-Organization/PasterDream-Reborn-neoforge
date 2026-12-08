@@ -32,6 +32,7 @@ public class ModPaintingVariantTagsProvider extends TagsProvider<PaintingVariant
                 .add(ModPaintings.PASTERDREAM_TELESCOPE)
                 .add(ModPaintings.PASTERDREAM_DYEDREAM_FLOWER)
                 .add(ModPaintings.PASTERDREAM_DYEDREAM_STATION)
-                .add(ModPaintings.PASTERDREAM_PINK_YELLOW_HOUSE);
+                .add(ModPaintings.PASTERDREAM_PINK_YELLOW_HOUSE)
+                .add(ModPaintings.SLEEPING_FOX_IN_THE_DYEDREAM_WORLD);
     }
 }

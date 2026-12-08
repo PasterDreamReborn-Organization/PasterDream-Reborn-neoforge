@@ -17,6 +17,7 @@ public class ModPaintings {
     public static final ResourceKey<PaintingVariant> PASTERDREAM_DYEDREAM_FLOWER = key("pasterdream_dyedream_flower");
     public static final ResourceKey<PaintingVariant> PASTERDREAM_DYEDREAM_STATION = key("pasterdream_dyedream_station");
     public static final ResourceKey<PaintingVariant> PASTERDREAM_PINK_YELLOW_HOUSE = key("pasterdream_pink_yellow_house");
+    public static final ResourceKey<PaintingVariant> SLEEPING_FOX_IN_THE_DYEDREAM_WORLD = key("sleeping_fox_in_the_dyedream_world");
 
     private static ResourceKey<PaintingVariant> key(String name) {
         return ResourceKey.create(Registries.PAINTING_VARIANT,
@@ -32,6 +33,7 @@ public class ModPaintings {
         register(context, PASTERDREAM_DYEDREAM_FLOWER, 16, 16);
         register(context, PASTERDREAM_DYEDREAM_STATION, 32, 32);
         register(context, PASTERDREAM_PINK_YELLOW_HOUSE, 32, 16);
+        register(context, SLEEPING_FOX_IN_THE_DYEDREAM_WORLD, 32, 16);
     }
 
     private static void register(BootstrapContext<PaintingVariant> context, ResourceKey<PaintingVariant> key,

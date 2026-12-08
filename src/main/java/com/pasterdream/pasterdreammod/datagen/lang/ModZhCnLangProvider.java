@@ -2480,6 +2480,8 @@ public class ModZhCnLangProvider extends LanguageProvider {
         add("painting.pasterdream.pasterdream_dyedream_station.author", "煮饭婆");
         add("painting.pasterdream.pasterdream_pink_yellow_house.title", "粉房子，黄房子");
         add("painting.pasterdream.pasterdream_pink_yellow_house.author", "煮饭婆");
+        add("painting.pasterdream.sleeping_fox_in_the_dyedream_world.title", "染梦睡狐");
+        add("painting.pasterdream.sleeping_fox_in_the_dyedream_world.author", "Garam");
 
         // 帕秋莉宝典
         add(ModItems.SENIORS_DREAM_BOOK.get(), "旧梦归引");
