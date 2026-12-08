@@ -77,13 +77,12 @@ public class StoreBlockToInventoryPacket implements CustomPacketPayload
                     return;
                 }
 
-                ItemStack stack = new ItemStack(blockItem);
+                ItemStack itemStack = new ItemStack(blockItem);
                 BlockEntity blockEntity = level.getBlockEntity(packet.blockPosition);
                 CompoundTag nbt = blockEntity == null ? null : blockEntity.saveWithId(level.registryAccess());
                 if (nbt != null)
                 {
-                    WrappedNBTBlockItem.wrapper(stack, nbt);
-                    // The captured item already owns the contents. Prevent onRemove from spilling them.
+                    WrappedNBTBlockItem.wrapper(itemStack, blockEntity, level.registryAccess());
                     level.removeBlockEntity(packet.blockPosition);
                 }
 
@@ -95,9 +94,9 @@ public class StoreBlockToInventoryPacket implements CustomPacketPayload
                     }
                     return;
                 }
-                if (!player.getInventory().add(stack))
+                if (!player.getInventory().add(itemStack))
                 {
-                    player.drop(stack, false);
+                    player.drop(itemStack, false);
                 }
                 player.closeContainer();
             }
