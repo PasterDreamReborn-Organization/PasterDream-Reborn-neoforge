@@ -11,6 +11,7 @@ import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.tags.EntityTypeTags;
 import net.minecraft.world.entity.MobCategory;
+import net.minecraft.world.level.storage.loot.LootTable;
 import net.neoforged.neoforge.gametest.GameTestHolder;
 import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 
@@ -77,6 +78,16 @@ public class WindCreatureGameTests {
                 "风泊群岛应登记高压雷云生成");
         helper.assertTrue(creatures.unwrap().stream().anyMatch(data -> data.type == ModEntities.JELLYFISH.get()),
                 "风泊群岛应登记水母生成");
+        helper.succeed();
+    }
+
+    @GameTest(template = "empty")
+    public static void windCreatureLootTablesLoad(GameTestHelper helper) {
+        var tables = helper.getLevel().getServer().reloadableRegistries();
+        for (var type : List.of(ModEntities.FIREFLY.get(), ModEntities.SMALL_STONE_SPIRIT.get())) {
+            helper.assertTrue(tables.getLootTable(type.getDefaultLootTable()) != LootTable.EMPTY,
+                    "风之旅途生物战利品表应可加载: " + type.getDefaultLootTable().location());
+        }
         helper.succeed();
     }
 
