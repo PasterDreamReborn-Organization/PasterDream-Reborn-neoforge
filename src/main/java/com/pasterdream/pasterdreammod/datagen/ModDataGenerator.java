@@ -46,6 +46,7 @@ public final class ModDataGenerator {
                 new ModBlockTagsProvider(output, lookup, existing));
         generator.addProvider(event.includeServer(),
                 new ModItemTagsProvider(output, lookup, blockTags.contentsGetter(), existing));
+        generator.addProvider(event.includeServer(), new ModCompostablesProvider(output, lookup));
         generator.addProvider(event.includeServer(), new ModRecipesProvider(output, lookup));
         generator.addProvider(event.includeServer(), new ModAdvancementProvider(output, lookup, existing));
         generator.addProvider(event.includeServer(), new ModChannelingEnchantmentProvider(output));

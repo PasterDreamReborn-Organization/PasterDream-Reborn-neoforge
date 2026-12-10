@@ -19,6 +19,14 @@ public final class ModItemTags {
             ResourceLocation.fromNamespaceAndPath("pasterdream", "enchantable/repair"));
     public static final TagKey<Item> STAR_FISHING_RODS = TagKey.create(Registries.ITEM,
             ResourceLocation.fromNamespaceAndPath("pasterdream", "star_fishing_rods"));
+    public static final TagKey<Item> COMPOSTABLE = TagKey.create(Registries.ITEM,
+            ResourceLocation.fromNamespaceAndPath("pasterdream", "compostable"));
+    public static final TagKey<Item> GLASS = TagKey.create(Registries.ITEM,
+            ResourceLocation.fromNamespaceAndPath("pasterdream", "glass"));
+    public static final TagKey<Item> GLASS_PANES = TagKey.create(Registries.ITEM,
+            ResourceLocation.fromNamespaceAndPath("pasterdream", "glass_panes"));
+    public static final TagKey<Item> WHITE_COROLLA_CAN_PLACE_ON = TagKey.create(Registries.ITEM,
+            ResourceLocation.fromNamespaceAndPath("pasterdream", "white_corolla_can_place_on"));
     public static final TagKey<Item> ORES_DYEDREAM_QUARTZ = common("ores/dyedream_quartz");
     public static final TagKey<Item> ORES_DYEDREAM_DUST = common("ores/dyedream_dust");
     public static final TagKey<Item> ORES_AMBER_CANDY = common("ores/amber_candy");

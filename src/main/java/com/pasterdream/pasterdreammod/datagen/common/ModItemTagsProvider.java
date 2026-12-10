@@ -80,6 +80,8 @@ public class ModItemTagsProvider extends ItemTagsProvider {
         copy(ModBlockTags.ORES_DYEDREAM_QUARTZ, ModItemTags.ORES_DYEDREAM_QUARTZ);
         copy(ModBlockTags.ORES_DYEDREAM_DUST, ModItemTags.ORES_DYEDREAM_DUST);
         copy(ModBlockTags.ORES_AMBER_CANDY, ModItemTags.ORES_AMBER_CANDY);
+        copy(Tags.Blocks.ORES_IN_GROUND_DEEPSLATE, Tags.Items.ORES_IN_GROUND_DEEPSLATE);
+        copy(Tags.Blocks.ORES_IN_GROUND_NETHERRACK, Tags.Items.ORES_IN_GROUND_NETHERRACK);
         copy(ModBlockTags.ORES_IN_GROUND_CALCITE, ModItemTags.ORES_IN_GROUND_CALCITE);
         copy(ModBlockTags.ORE_RATES_SINGULAR, ModItemTags.ORE_RATES_SINGULAR);
         copy(ModBlockTags.ORE_RATES_DENSE, ModItemTags.ORE_RATES_DENSE);
@@ -111,7 +113,11 @@ public class ModItemTagsProvider extends ItemTagsProvider {
         copy(Tags.Blocks.ORES_LAPIS, Tags.Items.ORES_LAPIS);
         copy(Tags.Blocks.ORES_DIAMOND, Tags.Items.ORES_DIAMOND);
         copy(Tags.Blocks.ORES_EMERALD, Tags.Items.ORES_EMERALD);
+        tag(Tags.Items.STORAGE_BLOCKS)
+                .addTag(ModItemTags.STORAGE_BLOCKS_BLACK_METAL);
         copy(Tags.Blocks.STORAGE_BLOCKS, Tags.Items.STORAGE_BLOCKS);
+        copy(ModBlockTags.GLASS, ModItemTags.GLASS);
+        copy(ModBlockTags.GLASS_PANES, ModItemTags.GLASS_PANES);
         copy(Tags.Blocks.GLASS_BLOCKS, Tags.Items.GLASS_BLOCKS);
         copy(Tags.Blocks.GLASS_PANES, Tags.Items.GLASS_PANES);
         copy(BlockTags.STAIRS, ItemTags.STAIRS);
@@ -122,7 +128,10 @@ public class ModItemTagsProvider extends ItemTagsProvider {
         copy(BlockTags.LOGS, ItemTags.LOGS);
         copy(BlockTags.LEAVES, ItemTags.LEAVES);
         copy(BlockTags.PLANKS, ItemTags.PLANKS);
-        tag(ItemTags.SAPLINGS).add(ModItems.SLUMBER_PALM_SAPLING.get());
+        copy(BlockTags.SAPLINGS, ItemTags.SAPLINGS);
+        copy(BlockTags.FLOWERS, ItemTags.FLOWERS);
+        copy(BlockTags.SMALL_FLOWERS, ItemTags.SMALL_FLOWERS);
+        copy(ModBlockTags.WHITE_COROLLA_CAN_PLACE_ON, ModItemTags.WHITE_COROLLA_CAN_PLACE_ON);
         copy(Tags.Blocks.STRIPPED_LOGS, Tags.Items.STRIPPED_LOGS);
         copy(Tags.Blocks.STRIPPED_WOODS, Tags.Items.STRIPPED_WOODS);
         copy(BlockTags.WOODEN_STAIRS, ItemTags.WOODEN_STAIRS);
@@ -133,6 +142,7 @@ public class ModItemTagsProvider extends ItemTagsProvider {
         copy(BlockTags.WOODEN_TRAPDOORS, ItemTags.WOODEN_TRAPDOORS);
         copy(BlockTags.WOODEN_PRESSURE_PLATES, ItemTags.WOODEN_PRESSURE_PLATES);
         copy(BlockTags.WOODEN_BUTTONS, ItemTags.WOODEN_BUTTONS);
+        copy(BlockTags.STONE_BUTTONS, ItemTags.STONE_BUTTONS);
 
         tag(ItemTags.FOX_FOOD)
                 .add(ModItems.DYEDREAM_FRUIT.get());
@@ -141,6 +151,68 @@ public class ModItemTagsProvider extends ItemTagsProvider {
                 .add(ModItems.DYEDREAM_FRUIT.get())
                 .add(ModItems.SLUMBER_PALM.get())
                 .add(ModItems.FIG.get());
+
+        tag(Tags.Items.MUSHROOMS)
+                .add(ModItems.PINK_MUSHROOM.get())
+                .add(ModItems.TALL_PINK_MUSHROOM.get())
+                .add(ModItems.SHADOW_FUNGUS.get());
+
+        // 音乐唱片
+        tag(Tags.Items.MUSIC_DISCS)
+                .add(ModItems.SWEET_DREAM_MUSIC_DISC.get())
+                .add(ModItems.SNOWFALL_DREAM_MUSIC_DISC.get())
+                .add(ModItems.AARONCOS_MUSIC_DISC.get())
+                .add(ModItems.WIND_JOURNEY_MUSIC_DISC.get());
+
+        tag(ModItemTags.COMPOSTABLE)
+                // 蘑菇建材
+                .add(ModItems.PINK_MUSHROOM_BLOCK.get())
+                .add(ModItems.PINK_MUSHROOM_STEM.get())
+                .add(ModItems.PINK_SHROOMLIGHT.get())
+                .add(ModItems.SHADOW_WART_BLOCK.get())
+                .add(ModItems.SHADOW_SHROOMLIGHT.get())
+                // 植物栏 —— 花
+                .add(ModItems.GOLDENROD.get())
+                .add(ModItems.FERRARIA_CRISPA.get())
+                .add(ModItems.EUSTOMA.get())
+                .add(ModItems.MALVA_SINENSIS_CAVAN.get())
+                .add(ModItems.LINHT_FLOWER.get())
+                .add(ModItems.DYEDREAM_LILY_OF_THE_VALLEY.get())
+                .add(ModItems.WHITE_ORCHID_FLOWER.get())
+                .add(ModItems.EDELWEISS.get())
+                .add(ModItems.NIPPY_EDELWEISS.get())
+                .add(ModItems.BLAZE_FLOWER.get())
+                .add(ModItems.FOURLEAF_CLOVER.get())
+                // 植物栏 —— 大型花
+                .add(ModItems.DREAMING_LOTUS.get())
+                .add(ModItems.MISTY_DREAMING_LOTUS.get())
+                .add(ModItems.DYEDREAM_LOTUS.get())
+                // 植物栏 —— 草/蕨/藤/苔/芦苇
+                .add(ModItems.STEM_GRASS.get())
+                .add(ModItems.TALL_STEM_GRASS.get())
+                .add(ModItems.DYEDREAM_MOSS.get())
+                .add(ModItems.SINGULARITY_FERN.get())
+                .add(ModItems.DYEDREAM_VINE.get())
+                .add(ModItems.DYEDREAM_SEAGRASS.get())
+                .add(ModItems.REED.get())
+                .add(ModItems.RYE.get())
+                .add(ModItems.OATS.get())
+                .add(ModItems.JUNGLE_SPORANGIUM.get())
+                .add(ModItems.CRIMSON_THORNS.get())
+                // 植物栏 —— 菌类
+                .add(ModItems.PINK_MUSHROOM.get())
+                .add(ModItems.TALL_PINK_MUSHROOM.get())
+                // 植物栏 —— 树苗/睡莲
+                .add(ModItems.DYEDREAM_SAPLING.get())
+                .add(ModItems.WIND_MOOR_SAPLING.get())
+                .add(ModItems.DYEDREAM_LILY_PAD.get())
+                // 植物栏 —— 阴影植物
+                .add(ModItems.SHADOW_SHORT_ROOTS.get())
+                .add(ModItems.SHADOW_ROOTS.get())
+                .add(ModItems.SHADOW_STEM_FERN.get())
+                .add(ModItems.SHADOW_SPROUTS.get())
+                .add(ModItems.SHADOW_FERN.get())
+                .add(ModItems.SHADOW_FUNGUS.get());
 
         // 工具标签
         tag(ItemTags.SWORDS)
@@ -335,8 +407,6 @@ public class ModItemTagsProvider extends ItemTagsProvider {
 
         tag(ModItemTags.STORAGE_BLOCKS_BLACK_METAL)
                 .add(ModItems.BLACK_METAL_BLOCK.get());
-        tag(Tags.Items.STORAGE_BLOCKS)
-                .addTag(ModItemTags.STORAGE_BLOCKS_BLACK_METAL);
 
         tag(ItemTags.NON_FLAMMABLE_WOOD)
                 .add(ModItems.SHADOW_STEM.get())

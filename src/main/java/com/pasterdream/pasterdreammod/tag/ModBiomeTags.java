@@ -40,6 +40,9 @@ public final class ModBiomeTags {
     public static final TagKey<Biome> DYEDREAM_WORLD_COLD_BIOME = create("dyedream_world_cold_biome");
     public static final TagKey<Biome> DYEDREAM_WORLD_FREEZE_BIOME = create("dyedream_world_freeze_biome");
     public static final TagKey<Biome> DYEDREAM_WORLD_SEA_PICKLE_BIOME = create("dyedream_world_sea_pickle_biome");
+    public static final TagKey<Biome> CAN_DYEDREAM_PLAINS_SPAWN_BIOME = create("can_dyedream_plains_spawn_biome");
+    public static final TagKey<Biome> CAN_SPAWN_IN_CRIMSON_FOREST = create("can_spawn_in_crimson_forest");
+    public static final TagKey<Biome> SHADOW_MOB_SPAWN_BIOME = create("shadow_mob_spawn_biome");
     public static final TagKey<Biome> DYEDREAM_WORLD_PLAINS_BIOME = create("dyedream_world_plains_biome");
     public static final TagKey<Biome> DYEDREAM_WORLD_FLOWER_FIELD_BIOME = create("dyedream_world_flower_field_biome");
     public static final TagKey<Biome> DYEDREAM_WORLD_STEM_BIOME = create("dyedream_world_stem_biome");
