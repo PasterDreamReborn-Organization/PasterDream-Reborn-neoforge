@@ -848,12 +848,19 @@ public class ModAdvancementProvider extends AdvancementProvider {
                     .save(saver, ResourceLocation.fromNamespaceAndPath(PasterDreamMod.MOD_ID,
                             "story/bargain"), existingFileHelper);
 
-            Advancement.Builder.advancement()
+            AdvancementHolder shattered = Advancement.Builder.advancement()
                     .parent(bargain)
                     .addCriterion("read_shattered_note",
                             ReadDreamNoteTrigger.TriggerInstance.forContent("破碎"))
                     .save(saver, ResourceLocation.fromNamespaceAndPath(PasterDreamMod.MOD_ID,
                             "story/shattered"), existingFileHelper);
+
+            Advancement.Builder.advancement()
+                    .parent(shattered)
+                    .addCriterion("read_mage_record_3_note",
+                            ReadDreamNoteTrigger.TriggerInstance.forContent("魔法使的记录 其三"))
+                    .save(saver, ResourceLocation.fromNamespaceAndPath(PasterDreamMod.MOD_ID,
+                            "story/mage_record_3"), existingFileHelper);
 
             // ========== 风之旅途 Tab 页根进度（独立 tab，CHALLENGE）==========
             // 首次进入 wind_journey_world 维度时触发
