@@ -21,6 +21,7 @@ public class ModBiomeTagsProvider extends BiomeTagsProvider {
     @Override
     protected void addTags(HolderLookup.Provider provider) {
         tag(ModBiomeTags.CAN_SOUL_ORE_SPAWN_BIOME).add(Biomes.SOUL_SAND_VALLEY);
+        tag(ModBiomeTags.CAN_SPAWN_IN_CRIMSON_FOREST).addOptional(Biomes.CRIMSON_FOREST.location());
 
         // ===== 主世界地物群系标签 =====
         tag(ModBiomeTags.CAN_WHITE_COROLLA_SPAWN_BIOME)
@@ -195,8 +196,10 @@ public class ModBiomeTagsProvider extends BiomeTagsProvider {
                 .add(ModBiomes.DYEDREAM_CAVES).add(ModBiomes.DYEDREAM_LUSH_CAVES)
                 .add(ModBiomes.DYEDREAM_DRIPSTONE_CAVES);
 
+        tag(ModBiomeTags.CAN_DYEDREAM_PLAINS_SPAWN_BIOME)
+                .addOptional(ModBiomes.DYEDREAM_PLAINS.location());
         tag(ModBiomeTags.DYEDREAM_WORLD_PLAINS_BIOME)
-                .add(ModBiomes.DYEDREAM_PLAINS);
+                .addTag(ModBiomeTags.CAN_DYEDREAM_PLAINS_SPAWN_BIOME);
 
         tag(ModBiomeTags.DYEDREAM_WORLD_FLOWER_FIELD_BIOME)
                 .add(ModBiomes.DYEDREAM_FLOWER_FIELD);
@@ -248,6 +251,11 @@ public class ModBiomeTagsProvider extends BiomeTagsProvider {
                 .add(ModBiomes.DYEDREAM_DRIPSTONE_CAVES);
 
         // ===== 灯影之下生成群系标签 =====
+        tag(ModBiomeTags.SHADOW_MOB_SPAWN_BIOME)
+                .addOptional(ModBiomes.SHADOW_NYLIUM_WASTES.location())
+                .addOptional(ModBiomes.SHADOW_RUINS.location())
+                .addOptional(ModBiomes.SHADOW_FOREST.location());
+
         tag(ModBiomeTags.SHADOW_NYLIUM_WASTES_SPAWN_BIOME)
                 .add(ModBiomes.SHADOW_NYLIUM_WASTES);
 

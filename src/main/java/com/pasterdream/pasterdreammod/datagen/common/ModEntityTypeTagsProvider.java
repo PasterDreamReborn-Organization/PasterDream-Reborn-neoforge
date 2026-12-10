@@ -39,14 +39,14 @@ public class ModEntityTypeTagsProvider extends EntityTypeTagsProvider {
                 .add(ModEntities.SHADOW_TUNE_TOTEM.get())
                 .add(ModEntities.AARONCOS_LEFT_HAND.get())
                 .add(ModEntities.AARONCOS_RIGHT_HAND.get())
+                .add(ModEntities.NAMELESS.get())
                 .add(EntityType.SILVERFISH);
 
         tag(TagKey.create(Registries.ENTITY_TYPE, ResourceLocation.fromNamespaceAndPath(PasterDreamMod.MOD_ID, "shadow_dungeon_mob")))
             .addTag(TagKey.create(Registries.ENTITY_TYPE, ResourceLocation.fromNamespaceAndPath(PasterDreamMod.MOD_ID, "shadow_mob")))
             .add(EntityType.SILVERFISH);
 
-        // 自定义箭矢加入原版箭矢实体标签，使力量 / 冲击 / 火矢等附魔按 1.21 数据驱动结算。
-        tag(EntityTypeTags.UNDEAD)
+        tag(EntityTypeTags.SKELETONS)
                 .add(ModEntities.BONE_WING.get())
                 .add(ModEntities.ASH_BONE_WING.get());
 
@@ -56,8 +56,10 @@ public class ModEntityTypeTagsProvider extends EntityTypeTagsProvider {
                 .add(ModEntities.SHADOW_TUNE_TOTEM.get())
                 .add(ModEntities.SHADOW_MAGICBALL.get());
 
+        // 自定义箭矢加入原版箭矢实体标签，使力量 / 冲击 / 火矢等附魔按 1.21 数据驱动结算。
         tag(EntityTypeTags.ARROWS)
                 .add(ModEntities.MELT_DREAM_ARROW.get())
+                .add(ModEntities.SHADOW_ALLOY_ARROW.get())
                 .add(ModEntities.FLUFFY_WIND_ARROW.get())
                 .add(ModEntities.TOXIC_SPORE_ARROW.get())
                 .add(ModEntities.FRAGDREAM_ARROW.get())
