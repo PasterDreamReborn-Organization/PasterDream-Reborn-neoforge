@@ -36,6 +36,6 @@
 
 ## 未发布 (基于 v1.0.0-neoforge-1.21.1-fix1)
 
-> 需要从 #199 开始记录；需要手动翻阅 git 历史确认后续变更范围，并核对合并与回退
+> 需要从 #201 开始记录；需要手动翻阅 git 历史确认后续变更范围，并核对合并与回退
 > 本仓库为 [`PasterDream-Reborn-forge1.20.1`](https://github.com/PasterDreamReborn-Organization/PasterDream-Reborn-forge1.20.1) 的 NeoForge 1.21.1 移植版。上游同步只推进 [上游同步记录](document/reference/上游同步记录.md) 中的 PR 游标，不在此记录同步内容。
 > 本段只记发布时玩家可见的改动。已发布与迁移期日志见 `changelog/`，仅作历史查证。
