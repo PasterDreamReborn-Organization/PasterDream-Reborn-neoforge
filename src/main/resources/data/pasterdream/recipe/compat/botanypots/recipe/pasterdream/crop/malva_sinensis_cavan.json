@@ -1,0 +1,24 @@
+{
+  "type":"botanypots:block_derived_crop",
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "botanypots"
+    }
+  ],
+  "block":"pasterdream:malva_sinensis_cavan",
+  "input":
+  {
+    "item":"pasterdream:malva_sinensis_cavan"
+  },
+  "soil":
+  {
+    "tag":"minecraft:dirt"
+  },
+  "grow_time":1200,
+  "drops":
+  {
+    "type":"botanypots:loot_table",
+    "table_id":"pasterdream:compat/botanypots/crop/malva_sinensis_cavan"
+  }
+}

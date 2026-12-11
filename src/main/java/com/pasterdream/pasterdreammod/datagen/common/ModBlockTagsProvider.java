@@ -955,6 +955,11 @@ public class ModBlockTagsProvider extends BlockTagsProvider {
             .add(ModBlocks.STRIPPED_SLUMBER_PALM_WOOD.get())
             .add(ModBlocks.STRIPPED_WIND_MOOR_WOOD.get());
 
+        //苍青岩
+        tag(ModBlockTags.CYAN_STONE)
+            .add(ModBlocks.CYAN_STONE.get())
+            .add(ModBlocks.CYAN_MOSS_STONE.get());
+
         // 矿石/深层方块不在对属性敏感的地表替代链中，未加入 ANIMALS_SPAWNABLE_ON。
     }
 }

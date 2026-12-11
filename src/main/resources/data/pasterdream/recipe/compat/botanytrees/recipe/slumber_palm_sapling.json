@@ -1,0 +1,16 @@
+{
+  "type":"botanypots:block_derived_crop",
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "botanypots"
+    }
+  ],
+  "block":"pasterdream:slumber_palm_sapling",
+  "grow_time":2400,
+  "drops":
+  {
+    "type":"botanypots:loot_table",
+    "table_id":"pasterdream:compat/botanytrees/tree_drops/slumber_palm_sapling"
+  }
+}
