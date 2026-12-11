@@ -16,8 +16,8 @@
               "count":
               {
                 "type":"minecraft:uniform",
-                "min":64,
-                "max":64
+                "min":2,
+                "max":4
               }
             }
           ]
@@ -35,8 +35,7 @@
           [
             {
               "condition":"minecraft:random_chance",
-              "min":64,
-              "max":64
+              "chance":0.05
             }
           ]
         }
@@ -53,8 +52,7 @@
           [
             {
               "condition":"minecraft:random_chance",
-              "min":64,
-              "max":64
+              "chance":0.15
             }
           ]
         }
@@ -66,13 +64,11 @@
       [
         {
           "type":"minecraft:item",
-          "name":"pasterdream:dyedream_worldtree_leaves",
+          "name":"pasterdream:dyedream_leaves",
           "conditions":
           [
             {
-              "condition":"minecraft:random_chance",
-              "min":64,
-              "max":64
+              "condition":"minecraft:random_chance"
             }
           ]
         }
