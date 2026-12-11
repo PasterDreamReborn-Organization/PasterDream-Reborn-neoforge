@@ -5,6 +5,7 @@ import com.pasterdream.pasterdreammod.init.ModAttributes;
 import com.pasterdream.pasterdreammod.init.ModEffects;
 import com.pasterdream.pasterdreammod.init.ModParticleTypes;
 import com.pasterdream.pasterdreammod.world.item.ModRarities;
+import com.pasterdream.pasterdreammod.world.skill.BlinkSkill;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
@@ -87,13 +88,14 @@ public class BobojiCurioItem extends Item implements ICurioItem {
         var entity = slotContext.entity();
         var evasion = entity.getEffect(ModEffects.EVASION);
 
-        // 识别刚触发的瞬身术：仅匹配 BlinkSkill 原始的 6 tick 回避
-        if (evasion != null && evasion.getDuration() == 6) {
-            long now = entity.level().getGameTime();
+        // 识别刚触发的瞬身术：BlinkSkill 记录了施法时间，回避时长是否被十字章项链延长不影响判断
+        if (evasion != null && level instanceof ServerLevel sl) {
+            long now = sl.getGameTime();
+            long blinkAt = BlinkSkill.getLastBlinkGameTime(entity);
             long lastBlink = stack.getOrDefault(DataComponents.CUSTOM_DATA, CustomData.EMPTY)
                     .copyTag().getLong(TAG_LAST_BLINK);
-            if (now - lastBlink > 10) {
-                CustomData.update(DataComponents.CUSTOM_DATA, stack, tag -> tag.putLong(TAG_LAST_BLINK, now));
+            if (blinkAt > 0 && now - blinkAt <= 2 && blinkAt > lastBlink) {
+                CustomData.update(DataComponents.CUSTOM_DATA, stack, tag -> tag.putLong(TAG_LAST_BLINK, blinkAt));
                 onBlink(level, entity);
             }
         }

@@ -3,21 +3,27 @@ package com.pasterdream.pasterdreammod.world.skill;
 import com.pasterdream.pasterdreammod.helper.cooldown.CooldownReductionHelper;
 import com.pasterdream.pasterdreammod.init.ModAttributes;
 import com.pasterdream.pasterdreammod.init.ModEffects;
+import com.pasterdream.pasterdreammod.init.ModItems;
+import com.pasterdream.pasterdreammod.world.item.curio.CrossNecklaceItem;
 import com.pasterdream.pasterdreammod.world.item.curio.FracturedAngelStatueHandler;
 import net.minecraft.core.Holder;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.effect.MobEffectInstance;
+import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.ai.attributes.AttributeInstance;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.phys.Vec3;
+import top.theillusivec4.curios.api.CuriosApi;
 
 public class BlinkSkill {
 
     /** 瞬身术回避时长（tick）：基础 0.3s；穿戴激活后的回避衣装时延长至 0.6s */
     private static final int EVASION_DURATION = 6;
     private static final int EVASION_CLOAK_DURATION = 12;
+    /** 最近一次瞬身术施放时间的持久化键，供饰品识别「刚触发」的回避 */
+    private static final String TAG_LAST_BLINK = "pasterdream:last_blink";
 
     public static void execute(ServerPlayer player) {
         if (player == null || player.level().isClientSide()) return;
@@ -37,8 +43,14 @@ public class BlinkSkill {
             doDisplacement(player);
         }
 
+        player.getPersistentData().putLong(TAG_LAST_BLINK, player.level().getGameTime());
         applyEvasionBuff(player);
         FracturedAngelStatueHandler.onBlink(player);
+    }
+
+    /** 最近一次瞬身术的施法时间（game time），未记录时为 0。 */
+    public static long getLastBlinkGameTime(Entity entity) {
+        return entity.getPersistentData().getLong(TAG_LAST_BLINK);
     }
 
     private static void doDisplacement(Player player) {
@@ -74,8 +86,17 @@ public class BlinkSkill {
     private static void applyEvasionBuff(Player player) {
         int duration = player.hasEffect(ModEffects.EVASION_CLOAK)
                 ? EVASION_CLOAK_DURATION : EVASION_DURATION;
+        if (hasCrossNecklace(player)) {
+            duration = Math.max(duration, CrossNecklaceItem.BLINK_EVASION_DURATION);
+        }
         player.addEffect(new MobEffectInstance(ModEffects.EVASION, duration, 0,
                 false, false));
+    }
+
+    private static boolean hasCrossNecklace(Player player) {
+        return CuriosApi.getCuriosInventory(player)
+                .map(handler -> handler.findFirstCurio(ModItems.CROSS_NECKLACE.get()).isPresent())
+                .orElse(false);
     }
 
     private static double getAttributeValue(Player player, Holder<net.minecraft.world.entity.ai.attributes.Attribute> attr, double fallback) {

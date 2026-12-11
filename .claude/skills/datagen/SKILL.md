@@ -22,6 +22,7 @@ description: 数据生成器（runData）。覆盖所有 Provider（方块状态
 | `ModEntityTypeTagsProvider` | 实体类型标签（走 datagen，**不手写 JSON**） |
 | `ModBiomeTagsProvider` | 群系标签 |
 | `ModFluidTagsProvider` | 流体标签 |
+| `ModCompostablesProvider` | 以 `pasterdream:compostable` 物品标签生成 NeoForge 堆肥数据映射 |
 | `ModRecipesProvider` | 配方 |
 | `ModAdvancementProvider` | 进度 |
 | `ModWorldGenProvider` | 世界生成、画作与自定义附魔定义（`DatapackBuiltinEntriesProvider`） |
