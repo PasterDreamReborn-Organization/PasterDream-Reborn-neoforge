@@ -49,6 +49,7 @@ public final class ModBlockTags {
     public static final TagKey<Block> BLAZE_FLOWER_CAN_PLACE_ON = TagKey.create(Registries.BLOCK, ResourceLocation.parse("pasterdream:blaze_flower_can_place_on"));
     public static final TagKey<Block> SHADOW_PLANTS_CAN_PLACE_ON = TagKey.create(Registries.BLOCK, ResourceLocation.parse("pasterdream:shadow_plants_can_place_on"));
     public static final TagKey<Block> PLIER_PLANTS = TagKey.create(Registries.BLOCK, ResourceLocation.parse("pasterdream:plier_plants"));
+    public static final TagKey<Block> CYAN_STONE = TagKey.create(Registries.BLOCK, ResourceLocation.fromNamespaceAndPath("pasterdream", "cyan_stone"));
 
     /** 染梦污染：匹配此标签的方块会被转换为染梦泥土。 */
     public static final TagKey<Block> DYEDREAM_CONTAMINATION_TO_DIRT = create("dyedream_contamination_to_dirt");
