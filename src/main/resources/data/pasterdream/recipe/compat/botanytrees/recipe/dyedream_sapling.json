@@ -11,7 +11,7 @@
     "item": "pasterdream:dyedream_sapling"
   },
   "soil": {
-    "tag": "pasterdream:botanypots/soil/dyedream_dirt"
+    "tag": "pasterdream:dyedream_dirt"
   },
   "grow_time": 2400,
   "drops": {

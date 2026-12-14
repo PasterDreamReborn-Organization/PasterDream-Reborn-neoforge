@@ -11,7 +11,7 @@
     "item": "pasterdream:wind_island_reed"
   },
   "soil": {
-    "tag": "pasterdream:botanypots/soil/cyan_stone"
+    "tag": "pasterdream:cyan_stone"
   },
   "grow_time": 1200,
   "drops": {

@@ -11,7 +11,7 @@
     "item": "pasterdream:wind_moor_sapling"
   },
   "soil": {
-    "tag": "pasterdream:botanypots/soil/cyan_stone"
+    "tag": "pasterdream:cyan_stone"
   },
   "grow_time": 2400,
   "drops": {

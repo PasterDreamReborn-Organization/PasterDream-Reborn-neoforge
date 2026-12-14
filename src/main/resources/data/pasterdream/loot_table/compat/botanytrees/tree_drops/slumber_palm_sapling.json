@@ -49,6 +49,15 @@
           ]
         }
       ]
+    },
+    {
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "pasterdream:slumber_palm_leaves"
+        }
+      ]
     }
   ]
 }

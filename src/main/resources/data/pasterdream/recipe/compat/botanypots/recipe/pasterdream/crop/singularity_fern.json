@@ -11,7 +11,7 @@
     "item": "pasterdream:singularity_fern"
   },
   "soil": {
-    "tag": "pasterdream:botanypots/soil/dyedream_dirt"
+    "tag": "pasterdream:dyedream_dirt"
   },
   "grow_time": 1200,
   "drops": {

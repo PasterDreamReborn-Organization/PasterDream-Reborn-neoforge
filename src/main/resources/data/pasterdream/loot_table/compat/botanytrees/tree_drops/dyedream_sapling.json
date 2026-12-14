@@ -57,6 +57,16 @@
           ]
         }
       ]
+    },
+    {
+      "rolls":1,
+      "entries":
+      [
+        {
+          "type":"minecraft:item",
+          "name":"pasterdream:dyedream_leaves"
+        }
+      ]
     }
   ]
 }

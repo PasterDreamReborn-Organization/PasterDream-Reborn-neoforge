@@ -124,6 +124,7 @@ public class ModItemTagsProvider extends ItemTagsProvider {
         copy(BlockTags.SLABS, ItemTags.SLABS);
         copy(BlockTags.WALLS, ItemTags.WALLS);
         copy(ModBlockTags.DYEDREAM_DIRT, ModItemTags.DYEDREAM_DIRT);
+        copy(ModBlockTags.CYAN_STONE, ModItemTags.CYAN_STONE);
         copy(BlockTags.LOGS_THAT_BURN, ItemTags.LOGS_THAT_BURN);
         copy(BlockTags.LOGS, ItemTags.LOGS);
         copy(BlockTags.LEAVES, ItemTags.LEAVES);
