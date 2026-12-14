@@ -164,6 +164,7 @@ public final class ModCapabilities
                 ModItems.SLUMBER_PALM.get(),
                 ModItems.GLASS_CUP_OF_SLUMBER_PALM_CLUB_SODA.get(),
                 ModItems.MARTINI_GLASS.get(),
-                ModItems.MARTINI_GLASS_OF_SEA_SALT_SLUMBER_PALM_BEVERAGE.get());
+                ModItems.MARTINI_GLASS_OF_SEA_SALT_SLUMBER_PALM_BEVERAGE.get(),
+                ModItems.GLASS_JAR_OF_DYEDREAM_PERFUME.get());
     }
 }
