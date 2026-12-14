@@ -15,7 +15,7 @@ description: 新增/修改饰品（Curios）。覆盖 ICurioItem 实现、ModRar
 - 品质用 `ModRarities`（COMMON/EXCELLENT/SUPERIOR 等），**不用**原版 `Rarity`
 - 已迁入内容的品质 tooltip 由批次 028 的统一处理器自动添加，饰品类不重复添加
 - 增加幸运值用 MC 原版 `LUCK` 属性
-- 插槽标签 JSON **手动维护** `data/curios/tags/item/<slot>.json`，不走 datagen，每个 slot 加 `"minecraft:air"` 允许空槽
+- 插槽标签 JSON **手动维护** `data/curios/tags/item/<slot>.json`，不走 datagen；槽位为空时无需在物品标签中登记 `"minecraft:air"`
 - `charm` / `head` 等类型由 Curios 9.5.1 内置，但必须在 `data/pasterdream/curios/entities/player.json` 分配给玩家；只加物品标签不会显示属性 tooltip，也不能佩戴。来源戒指槽数量 2 由 `data/pasterdream/curios/slots/ring.json` 覆盖
 
 ---

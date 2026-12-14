@@ -116,7 +116,6 @@ description: 从源模组搬运方块、物品、工具、护甲、实体到重�
 - **手动维护** `src/main/resources/data/curios/tags/item/<slot>.json`，**不走 datagen**
 - Curios 9.5.1 内置槽位类型不会自动分配给玩家；在 `src/main/resources/data/pasterdream/curios/entities/player.json` 列出来源槽位，戒指槽数量由 `curios/slots/ring.json` 设为 2。只验证物品标签不足以证明可佩戴或显示属性提示
 - 槽位类型：`charm`（护符）、`necklace`（项链）、`ring`（戒指）、`belt`（腰带）、`head`（头部）、`back`（背部）、`body`（身体）
-- 每个 slot JSON 中加上 `"minecraft:air"` 条目允许空槽
 
 **饰品被动效果：**
 - 全局 tick 处理放在 `CurioPassiveHandler.java`，通过 `@EventBusSubscriber` 订阅 `LivingTickEvent`

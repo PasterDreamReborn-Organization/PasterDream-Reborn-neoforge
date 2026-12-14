@@ -29,7 +29,7 @@ description: 数据生成器（runData）。覆盖所有 Provider（方块状态
 | `ModEnchantmentTagsProvider` | 自定义附魔的交易、战利品、附魔台与诅咒标签 |
 | `GenerateBucketItem` | 流体桶物品模型 |
 
-语言文件：`datagen/lang/ModEnUsLangProvider.java` / `ModZhCnLangProvider.java`。
+语言文件：`datagen/lang/ModEnUsLangProvider.java` / `ModZhCnLangProvider.java`。加载界面提示键 `tip.pasterdream.*` 参见 [client-rendering](../client-rendering/SKILL.md)。
 
 ---
 

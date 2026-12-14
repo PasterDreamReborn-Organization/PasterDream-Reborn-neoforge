@@ -1,16 +1,21 @@
 {
-  "type":"botanypots:block_derived_crop",
+  "type": "botanypots:block_derived_crop",
   "neoforge:conditions": [
     {
       "type": "neoforge:mod_loaded",
       "modid": "botanypots"
     }
   ],
-  "block":"pasterdream:dyedream_sapling",
-  "grow_time":2400,
-  "drops":
-  {
-    "type":"botanypots:loot_table",
-    "table_id":"pasterdream:compat/botanytrees/tree_drops/dyedream_sapling"
+  "block": "pasterdream:dyedream_sapling",
+  "input": {
+    "item": "pasterdream:dyedream_sapling"
+  },
+  "soil": {
+    "tag": "pasterdream:botanypots/soil/dyedream_dirt"
+  },
+  "grow_time": 2400,
+  "drops": {
+    "type": "botanypots:loot_table",
+    "table_id": "pasterdream:compat/botanytrees/tree_drops/dyedream_sapling"
   }
 }
