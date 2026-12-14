@@ -1,23 +1,19 @@
 {
-  "type":"minecraft:block",
-  "pools":
-  [
+  "type": "minecraft:block",
+  "pools": [
     {
-      "rolls":1,
-      "entries":
-      [
+      "rolls": 1,
+      "entries": [
         {
-          "type":"minecraft:item",
-          "name":"pasterdream:wind_moor_log",
-          "functions":
-          [
+          "type": "minecraft:item",
+          "name": "pasterdream:wind_moor_log",
+          "functions": [
             {
-              "function":"minecraft:set_count",
-              "count":
-              {
-                "type":"minecraft:uniform",
-                "min":2,
-                "max":4
+              "function": "minecraft:set_count",
+              "count": {
+                "type": "minecraft:uniform",
+                "min": 2,
+                "max": 4
               }
             }
           ]
@@ -25,68 +21,50 @@
       ]
     },
     {
-      "rolls":1,
-      "entries":
-      [
+      "rolls": 1,
+      "entries": [
         {
-          "type":"minecraft:item",
-          "name":"pasterdream:fig",
-          "conditions":
-          [
+          "type": "minecraft:item",
+          "name": "pasterdream:fig",
+          "conditions": [
             {
-              "condition":"minecraft:random_chance",
-              "chance":0.05
+              "condition": "minecraft:random_chance",
+              "chance": 0.05
             }
           ]
         }
       ]
     },
     {
-      "rolls":1,
-      "entries":
-      [
+      "rolls": 1,
+      "entries": [
         {
-          "type":"minecraft:item",
-          "name":"pasterdream:wind_moor_sapling",
-          "conditions":
-          [
+          "type": "minecraft:item",
+          "name": "pasterdream:wind_moor_sapling",
+          "conditions": [
             {
-              "condition":"minecraft:random_chance",
-              "chance":0.15
+              "condition": "minecraft:random_chance",
+              "chance": 0.15
             }
           ]
         }
       ]
     },
     {
-      "rolls":1,
-      "entries":
-      [
+      "rolls": 1,
+      "entries": [
         {
-          "type":"minecraft:item",
-          "name":"pasterdream:wind_moor_leaves_0",
-          "conditions":
-          [
-            {
-              "condition":"minecraft:random_chance"
-            }
-          ]
+          "type": "minecraft:item",
+          "name": "pasterdream:wind_moor_leaves_0"
         }
       ]
     },
     {
-      "rolls":1,
-      "entries":
-      [
+      "rolls": 1,
+      "entries": [
         {
-          "type":"minecraft:item",
-          "name":"pasterdream:wind_moor_leaves_1",
-          "conditions":
-          [
-            {
-              "condition":"minecraft:random_chance"
-            }
-          ]
+          "type": "minecraft:item",
+          "name": "pasterdream:wind_moor_leaves_1"
         }
       ]
     }

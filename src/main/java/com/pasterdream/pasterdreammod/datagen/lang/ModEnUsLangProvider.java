@@ -2168,7 +2168,7 @@ public class ModEnUsLangProvider extends LanguageProvider {
         add("book.pasterdream.content.魔法使的记录 其一", "    Pink, drifting petals, clouds, and all manner of buildings that exist only in fantasy — everything in this world is like the embodiment of a maiden's every dream.\r\n    That being so, this world truly is a dream — peaceful, cozy, simply the finest sweet dream...\r\n    However, even if this is a dream, my habits still led me to ask myself a few questions: Where did such a beautiful world come from? Who built those mysterious buildings? And... where does the wondrous feeling I sense come from?\r\n    If I figure these out, perhaps I can grasp more secrets and learn more magic.\r\n    What a marvelous world — so alluring. Every riddle of this world tempts me to seek the truth.\r\nBy Akizuki Ayane");
         add("book.pasterdream.title.关于美梦世界的研究", "Research on the Sweet Dream World");
         add("book.pasterdream.content.关于美梦世界的研究", "    According to Qianye's account, when she entered this place by drinking Dyedream Juice and sleeping, she saw my body vanish outright — just as when passing through the rift.\r\n    In other words, rather than a dream, this is better described as another world. Unlike ordinary dreams, where only the spirit — or rather the mind — can arrive, when one comes to this world, body and spirit \"cross over\" together.\r\n    But that doesn't explain why the pain and wakefulness brought by the Boneneedle let me wake up in bed again.\r\n    \"Unless that flower...\" Qianye speculated, \"itself also condensed the power of the dream.\"\r\n    \"Or else, we have already been influenced by the dream...\"\r\nBy Jixing");
-        add("book.pasterdream.title.染梦世界跃迁石", "The Dyedream World Leapstone (Temporarily Unobtainable)");
+        add("book.pasterdream.title.染梦世界跃迁石", "The Dyedream World Leapstone (Currently Unobtainable)");
         add("book.pasterdream.content.染梦世界跃迁石", "    Annoying, so annoying, extremely annoying!\r\n    Because of my research, I need to travel back and forth between the Dyedream World and the Overworld for long periods. But honestly, climbing up to the Dyedream sky islands every time is exhausting, and using Dream Juice requires gathering materials and brewing it each time — such a hassle. And leaving the dream requires stabbing myself with the Pale Boneneedle — it hurts so much!\r\n    Aaargh, this is maddening! I have to find a way to make a stable passage!\r\n    Drawing on the corruption of the Dyedream Rift, I hit upon the idea of using the Dyedream World's energy to create artificial corruption, thereby establishing a stable passage. Surrounding Dyedream Dust with eight blocks of Dyedream Crystal triggers a wondrous reaction; the new crystal block produced has the function of creating an artificial rift. Hmm, let's call it the Dyedream World Leapstone — sounds rather nice. This will put an end to that maddening daily stair-climbing to the sky islands.\r\n    But it still has an insurmountable problem: though it creates an artificial rift, it is still, after all, corruption. In the Overworld, it will gradually corrupt its surroundings into something like the Dyedream World.\r\n    In other words, where there is a passage, a connection, an intersection, there is bound to be corruption — it's unavoidable. Only the degree differs.\r\n    Mm-mm... I can't do anything about this point, really nothing. If anyone uses this technology later, do take note.\r\n    Er, if it could corrupt infinitely, I might try to turn it into a weapon? But clearly it can't...\r\n    No wait, why should I let others use my technology? No, no!\r\nBy Akizuki Ayane");
         add("book.pasterdream.title.梦境世界的本质", "The Essence of the Dream World");
         add("book.pasterdream.content.梦境世界的本质", "    While reviewing my earlier research on the Dyedream World Leapstone, I noticed a very strange problem: judging from the notes left by various predecessors, this place should be a dream. But if it is a dream, why can it establish a passage with the Overworld — reality itself — and even corrupt the Overworld?\r\n    Unless you claim the master of this dream has the power to make wishes come true in the Overworld... nonsense? Such power, even in magic, would be close to the Root, akin to a god — whoever proposes that theory is the one truly dreaming, surely?\r\n    Thinking this way, many problems emerge: spoils obtained exploring the dream world can be brought back to the Overworld; wounds or even near-death in the dream are reflected on one's body in the Overworld; and when I earlier returned from the Lamp Shadow on the verge of madness, shadow monsters actually appeared in the Overworld.\r\n    I contacted Qinglan via message magic and discussed the matter with him, and in the end we reached a conclusion:\r\n    The common essence of all dream worlds is that they are otherworlds bearing the nature of dreams — like the Nether and the End, otherworlds independent of the Overworld. This easily explains why dream worlds have passages to the Overworld, and why things from the dream can be taken out: because it merely has the nature of a dream, but is essentially an otherworld. The Dyedream Rift and my Leapstone thus serve a role similar to Nether portals — they construct passages between the two worlds.\r\n    Then why can we still enter the dream world by sleeping in a special way? Whoever asks this question is a bit foolish — because it has the nature of a dream, and having the nature of a dream means one can enter it through sleep.\r\n    But seen this way, it's entirely normal that falling, being wounded, or even nearing death in the dream world won't let us leave it. So what is the principle by which the Pale Boneneedle lets us swiftly return to the Overworld? On this question the two of us had no clue for the moment, but I suspect the Pale Snow Lotus is involved. So I asked Qinglan to research the Pale Snow Lotus; I'm too occupied for now.\r\n    With this, we're one step closer to finding the truth of the dream — how thrilling.\r\nBy Akizuki Ayane");
@@ -2859,6 +2859,103 @@ public class ModEnUsLangProvider extends LanguageProvider {
         add("travelerstitles.pasterdream.wind_journey_world.color", "7ce8ab");
         add("travelerstitles.pasterdream.aaroncos_arena_world", "Aaroncos Arena");
         add("travelerstitles.pasterdream.aaroncos_arena_world.color", "900a0a");
+
+        // Loading screen tips
+        add("tip.pasterdream.title", "PasterDream Tip:");
+        add("tip.pasterdream.blink_key", "The default key for Blink is [C]!");
+        add("tip.pasterdream.blink_dodge", "Blink makes you invulnerable for a split second. Time it well!");
+        add("tip.pasterdream.hud_positions", "You can move the Melt Dream Energy and SAN bars in the client config!");
+        add("tip.pasterdream.beetle_backflip", "Black Beetles can do backflips if you give them a special name!");
+        add("tip.pasterdream.luck", "Luck really does matter!");
+        add("tip.pasterdream.fisherman_huts", "Look for Fisherman Huts along the coast.");
+        add("tip.pasterdream.ocean_fishing", "Fish in the right ocean biomes and under the right conditions to reel in Deep Sea Treasure!");
+        add("tip.pasterdream.ruin_chests", "Chests in ruins aren't always out in the open... Look closely!");
+        add("tip.pasterdream.mcmod_wiki", "Stuck on something? Check the MCMod wiki!");
+        add("tip.pasterdream.keep_updating", "I'll keep updating this mod! Until...");
+        add("tip.pasterdream.bug_reports", "Include a crash report or game log when you report a bug!");
+        add("tip.pasterdream.cheer_up", "Chin up, friend. You're doing great!");
+        add("tip.pasterdream.cherish_loved_ones", "Cherish the people who love you!");
+        add("tip.pasterdream.try_manametal", "Give ManaMetal a try!");
+        add("tip.pasterdream.try_aurorian", "Give The Aurorian a try!");
+        add("tip.pasterdream.baa_wolf_tail", "How long is a Baa Wolf's tail?");
+        add("tip.pasterdream.join_development", "Want to help make PasterDream?");
+        add("tip.pasterdream.build_a_ruin", "Want to leave behind a ruin of your own in PasterDream? Give it a go!");
+        add("tip.pasterdream.qinyumeng_daughter", "Qinyumeng is my very own digital daughter!");
+        add("tip.pasterdream.qinyumeng_cute", "Qinyumeng is so cute!");
+        add("tip.pasterdream.youyouzi_cute", "幼幼紫 is so cute, too!");
+        add("tip.pasterdream.birthday", "Born on November 28, 2002!");
+
+        // Reborn
+        // 梦境探索
+        add("tip.pasterdream.dyedream_safety", "The Dyedream World is safe... unless you go looking for trouble.");
+        add("tip.pasterdream.entering_dreams", "Every dream has its own way in. Check the notes left by earlier Dreamseekers!");
+        add("tip.pasterdream.dream_traits", "Knowing what makes each dream unique will help you explore it.");
+        add("tip.pasterdream.seniors_dream", "The Seniors' Dream Guide can help you find your way!");
+
+        // 精神值与理智
+        add("tip.pasterdream.darkness_sanity", "Don't linger in the dark. Low light drains your SAN!");
+        add("tip.pasterdream.campfire_sanity", "Did you know you can restore SAN by standing near a campfire?");
+        add("tip.pasterdream.food_sanity", "Some foods give you a SAN-restoring buff.");
+        add("tip.pasterdream.face_the_dark", "If you choose to face the deep darkness, hold on to your sanity. Good luck...");
+
+        // 战斗、装备与瞬身术
+        add("tip.pasterdream.sheathed_sword", "Did you know you can keep your sword sheathed?");
+        add("tip.pasterdream.weapon_skills", "Some weapons have their own combat skills!");
+        add("tip.pasterdream.armor_sets", "Some armor sets grant unique bonuses.");
+        add("tip.pasterdream.blink_reach", "Blink can get you to places you couldn't reach before.");
+        add("tip.pasterdream.blink_directions", "Blink forward normally, back while sneaking, or toward your crosshair while swimming.");
+
+        // 道具与资源
+        add("tip.pasterdream.pliers_saplings", "Running short on saplings? Pliers can help!");
+        add("tip.pasterdream.pliers_crops", "Use Pliers to clip certain crops and harvest materials.");
+        add("tip.pasterdream.too_much_galaxy_jelly", "Go easy on the Galaxy Jelly, or the fall might turn you into dust.");
+        add("tip.pasterdream.crystal_chest_energy", "Ugh... all you ever eat is white Melt Dream Energy, you Melt Dream Crystal Chest!");
+
+        // 角色与生物彩蛋
+        add("tip.pasterdream.qinyumeng_doll", "Please be kind to the Qinyumeng Doll.");
+        add("tip.pasterdream.sherry_post", "Any Tachibana Sherry posts from bei_xu today?");
+        add("tip.pasterdream.bat_command", "/kill @e[type=minecraft:bat]");
+        add("tip.pasterdream.white_fox_pesticide", "White Fox Brand Pesticide wipes out fairies, seagulls, and all sorts of thousand-year-old pests!");
+        add("tip.pasterdream.pink_slime", "Look at this pink slime... Wait, do you see it? I don't.");
+        add("tip.pasterdream.pink_sheep", "Do blocky people dream of pink sheep?");
+
+        // 梦境短句
+        add("tip.pasterdream.fall_into_dreams", "Humanity falls into dreams.");
+        add("tip.pasterdream.reversed_name", "DreamPaster");
+        add("tip.pasterdream.shock_to_the_heart", "Give me this shock to the heart.");
+        add("tip.pasterdream.believe_in_my_dream", "I believe in my dream!");
+        add("tip.pasterdream.approaching_dream", "I am the dream that is approaching!");
+        add("tip.pasterdream.guiding_star", "My guiding star.");
+
+        // 项目与社区
+        add("tip.pasterdream.repository_birthday", "Did you know the PasterDream: Reborn repository was created on June 13, 2026?");
+        add("tip.pasterdream.artists_wanted", "Artists wanted ASAP!");
+        add("tip.pasterdream.aurorian_2", "The Aurorian 2: Who asked?");
+        add("tip.pasterdream.white_fox_code", "A white fox shouted some of this mod's code through a loudspeaker.");
+        add("tip.pasterdream.legacy_code", "This remake put the original mod's cursed MCR code out of its misery.");
+
+        // 代码与界面梗
+        add("tip.pasterdream.pink_chicken_overflow", "Look at that pink chicken! It's eaten 2147483647 Dyedream Fruit. Wait, how did that become -1?");
+        add("tip.pasterdream.floating_grass", "Floating grass? That's a feature. This mod has no bugs.");
+        add("tip.pasterdream.flower_and_grass_ids", "No... please, no flower_x. No grass_x either...");
+        add("tip.pasterdream.null_tip", "java.lang.NullPointerException:Tooltip for the mod is Null");
+        add("tip.pasterdream.repeated_title", "PasterDream Tip: PasterDream Tip: PasterDream Tip: PasterDream Tip:");
+        add("tip.pasterdream.click_to_enter_text", "Click to enter text");
+
+        // 人生哲理
+        add("tip.pasterdream.place_to_return", "Some things stay the same, and some change. Even so, there's still a place I want to return to.");
+        add("tip.pasterdream.keep_hope", "If anyone says it's wrong to hope, someone will keep telling them otherwise.");
+        add("tip.pasterdream.trust_yourself", "Your story won't end in despair. Believe in yourself until the very end.");
+        add("tip.pasterdream.world_changes_color", "It's easy to blame others for a dull life. Put your heart into it, and the world can change color in an instant!");
+        add("tip.pasterdream.rain_of_petals", "After a rain of petals, a rainbow spans the sky.");
+        add("tip.pasterdream.teary_sky", "When I was sad, every sky seemed to weep. Later I saw how those tears lit it up, bright enough to see myself.");
+        add("tip.pasterdream.overcoming_obstacles", "Happiness peaks just as you're about to clear a hurdle.");
+        add("tip.pasterdream.camera_story", "The camera loves the story in its frame. I love you, right there in that frame.");
+        add("tip.pasterdream.your_own_light", "Pay no mind to what others say. You're one of a kind. You're your own light.");
+        add("tip.pasterdream.love", "Love burns brighter than hope and runs deeper than despair.");
+        add("tip.pasterdream.one_of_a_kind_life", "Even if you're reborn, this life of yours is one of a kind.");
+        add("tip.pasterdream.happiness_will_come", "There's plenty of misfortune in this world, but happiness will find you someday.");
+        add("tip.pasterdream.glad_you_are_here", "I'm so glad you're in this world.");
 
     }
 }

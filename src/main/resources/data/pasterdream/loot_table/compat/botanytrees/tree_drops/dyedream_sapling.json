@@ -64,13 +64,7 @@
       [
         {
           "type":"minecraft:item",
-          "name":"pasterdream:dyedream_leaves",
-          "conditions":
-          [
-            {
-              "condition":"minecraft:random_chance"
-            }
-          ]
+          "name":"pasterdream:dyedream_leaves"
         }
       ]
     }

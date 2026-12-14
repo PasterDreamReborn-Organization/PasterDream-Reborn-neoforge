@@ -1,16 +1,21 @@
 {
-  "type":"botanypots:block_derived_crop",
+  "type": "botanypots:block_derived_crop",
   "neoforge:conditions": [
     {
       "type": "neoforge:mod_loaded",
       "modid": "botanypots"
     }
   ],
-  "block":"pasterdream:worldtree_seedpod",
-  "grow_time":2400,
-  "drops":
-  {
-    "type":"botanypots:loot_table",
-    "table_id":"pasterdream:compat/botanytrees/tree_drops/worldtree_seedpod"
+  "block": "pasterdream:dyedream_log",
+  "input": {
+    "item": "pasterdream:worldtree_seedpod"
+  },
+  "soil": {
+    "tag": "pasterdream:dyedream_dirt"
+  },
+  "grow_time": 2400,
+  "drops": {
+    "type": "botanypots:loot_table",
+    "table_id": "pasterdream:compat/botanytrees/tree_drops/worldtree_seedpod"
   }
 }

@@ -1,78 +1,61 @@
 {
-  "type":"minecraft:block",
-  "pools":
-  [
+  "type": "minecraft:block",
+  "pools": [
     {
-      "rolls":1,
-      "entries":
-      [
+      "rolls": 1,
+      "entries": [
         {
-          "type":"minecraft:item",
-          "name":"pasterdream:dyedream_log",
-          "functions":
-          [
+          "type": "minecraft:item",
+          "name": "pasterdream:dyedream_log",
+          "functions": [
             {
-              "function":"minecraft:set_count",
-              "count":
-              {
-                "type":"minecraft:uniform",
-                "min":64,
-                "max":64
-              }
+              "function": "minecraft:set_count",
+              "count": 64
             }
           ]
         }
       ]
     },
     {
-      "rolls":1,
-      "entries":
-      [
+      "rolls": 1,
+      "entries": [
         {
-          "type":"minecraft:item",
-          "name":"pasterdream:dyedream_fruit",
-          "conditions":
-          [
+          "type": "minecraft:item",
+          "name": "pasterdream:dyedream_fruit",
+          "functions": [
             {
-              "condition":"minecraft:random_chance",
-              "min":64,
-              "max":64
+              "function": "minecraft:set_count",
+              "count": 64
             }
           ]
         }
       ]
     },
     {
-      "rolls":1,
-      "entries":
-      [
+      "rolls": 1,
+      "entries": [
         {
-          "type":"minecraft:item",
-          "name":"pasterdream:dyedream_sapling",
-          "conditions":
-          [
+          "type": "minecraft:item",
+          "name": "pasterdream:dyedream_sapling",
+          "functions": [
             {
-              "condition":"minecraft:random_chance",
-              "min":64,
-              "max":64
+              "function": "minecraft:set_count",
+              "count": 64
             }
           ]
         }
       ]
     },
     {
-      "rolls":1,
-      "entries":
-      [
+      "rolls": 1,
+      "entries": [
         {
-          "type":"minecraft:item",
-          "name":"pasterdream:dyedream_worldtree_leaves",
-          "conditions":
-          [
+          "type": "minecraft:item",
+          "name": "pasterdream:dyedream_worldtree_leaves",
+          "functions": [
             {
-              "condition":"minecraft:random_chance",
-              "min":64,
-              "max":64
+              "function": "minecraft:set_count",
+              "count": 64
             }
           ]
         }

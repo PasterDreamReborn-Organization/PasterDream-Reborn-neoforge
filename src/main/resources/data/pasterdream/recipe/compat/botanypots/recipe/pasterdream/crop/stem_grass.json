@@ -1,24 +1,21 @@
 {
-  "type":"botanypots:block_derived_crop",
+  "type": "botanypots:block_derived_crop",
   "neoforge:conditions": [
     {
       "type": "neoforge:mod_loaded",
       "modid": "botanypots"
     }
   ],
-  "block":"pasterdream:stem_grass",
-  "input":
-  {
-    "item":"pasterdream:stem_grass"
+  "block": "pasterdream:stem_grass",
+  "input": {
+    "item": "pasterdream:stem_grass"
   },
-  "soil":
-  {
-    "tag":"pasterdream:dyedream_dirt"
+  "soil": {
+    "tag": "pasterdream:dyedream_dirt"
   },
-  "grow_time":1200,
-  "drops":
-  {
-    "type":"botanypots:loot_table",
-    "table_id":"pasterdream:compat/botanypots/crop/stem_grass"
+  "grow_time": 1200,
+  "drops": {
+    "type": "botanypots:loot_table",
+    "table_id": "pasterdream:compat/botanypots/crop/stem_grass"
   }
 }

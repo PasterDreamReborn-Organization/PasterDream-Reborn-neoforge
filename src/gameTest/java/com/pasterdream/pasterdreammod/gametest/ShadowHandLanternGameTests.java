@@ -5,6 +5,7 @@ import com.pasterdream.pasterdreammod.PasterDreamMod;
 import com.pasterdream.pasterdreammod.init.ModAttachments;
 import com.pasterdream.pasterdreammod.init.ModAttributes;
 import com.pasterdream.pasterdreammod.init.ModEffects;
+import com.pasterdream.pasterdreammod.init.ModEntities;
 import com.pasterdream.pasterdreammod.init.ModItems;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.component.DataComponents;
@@ -61,9 +62,12 @@ public class ShadowHandLanternGameTests {
         player.setPos(helper.absolutePos(new BlockPos(2, 1, 2)).getCenter());
         player.getData(ModAttachments.SAN).setSanValue(10.0);
         player.setItemInHand(InteractionHand.MAIN_HAND, lantern);
-        Silverfish shadowMob = EntityType.SILVERFISH.create(helper.getLevel());
+        var shadowMob = ModEntities.NAMELESS.get().create(helper.getLevel());
         shadowMob.moveTo(player.getX() + 2, player.getY(), player.getZ(), 0, 0);
         helper.getLevel().addFreshEntity(shadowMob);
+        Silverfish silverfish = EntityType.SILVERFISH.create(helper.getLevel());
+        silverfish.moveTo(player.getX() + 3, player.getY(), player.getZ(), 0, 0);
+        helper.getLevel().addFreshEntity(silverfish);
 
         lantern.getItem().use(helper.getLevel(), player, InteractionHand.MAIN_HAND);
 
@@ -72,7 +76,9 @@ public class ShadowHandLanternGameTests {
         helper.assertTrue(Math.abs(player.getData(ModAttachments.SAN).getSanValue() - 9.0) < 0.0001,
                 "使用应消耗 1 SAN");
         helper.assertTrue(shadowMob.hasEffect(ModEffects.VULNERABILITY),
-                "半径 15 格内暗影生物应获得易伤");
+                "半径 15 格内的无名应获得易伤");
+        helper.assertFalse(silverfish.hasEffect(ModEffects.VULNERABILITY),
+                "移出暗影生物标签的蠹虫不应获得易伤");
         helper.succeed();
     }
 }
