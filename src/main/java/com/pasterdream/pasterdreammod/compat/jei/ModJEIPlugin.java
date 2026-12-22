@@ -7,6 +7,7 @@ import com.pasterdream.pasterdreammod.compat.jei.researchtableresearch.ResearchT
 import com.pasterdream.pasterdreammod.compat.jei.researchtableresearch.ResearchTableResearchRecipeCategory;
 import com.pasterdream.pasterdreammod.config.PasterDreamClientConfig;
 import com.pasterdream.pasterdreammod.compat.jei.weaponworkshopcraftingtablerecipe.WeaponWorkshopCraftingTableJEIRecipe;
+import com.pasterdream.pasterdreammod.compat.jei.mortarrecipe.MortarJEIRecipe;
 import com.pasterdream.pasterdreammod.compat.jei.mortarrecipe.MortarRecipeCategory;
 import com.pasterdream.pasterdreammod.compat.jei.claypanrecipe.ClaypanJEIRecipe;
 import com.pasterdream.pasterdreammod.compat.jei.claypanrecipe.ClaypanRecipeCategory;
@@ -165,30 +166,27 @@ public class ModJEIPlugin implements IModPlugin
         ClientLevel level = Minecraft.getInstance().level;
         if (level != null)
         {
-            List<WeaponWorkshopCraftingTableRecipe> weaponWorkshopRecipes = level.getRecipeManager()
-                    .getAllRecipesFor(ModRecipes.WEAPON_WORKSHOP_CRAFTING_TABLE.get())
-                    .stream()
-                    .map(RecipeHolder::value)
-                    .toList();
-            registration.addRecipes(WeaponWorkshopCraftingTableRecipeCategory.WEAPON_WORKSHOP_CRAFTING_TABLE_RECIPE_TYPE, weaponWorkshopRecipes.stream().map(WeaponWorkshopCraftingTableJEIRecipe::new).toList());
-            List<MortarRecipe> mortarRecipes = level.getRecipeManager().getAllRecipesFor(ModRecipes.MORTAR.get()).stream().map(RecipeHolder::value).toList();
-            registration.addRecipes(MortarRecipeCategory.MORTAR_RECIPE_TYPE, mortarRecipes);
-            List<ClaypanRecipe> claypanRecipes = level.getRecipeManager().getAllRecipesFor(ModRecipes.CLAYPAN.get()).stream().map(RecipeHolder::value).toList();
-            registration.addRecipes(ClaypanRecipeCategory.CLAYPAN_RECIPE_TYPE, claypanRecipes.stream().map(ClaypanJEIRecipe::new).toList());
-            List<DreamCauldronRecipe> cauldronRecipes = level.getRecipeManager().getAllRecipesFor(ModRecipes.DREAM_CAULDRON.get()).stream().map(RecipeHolder::value).toList();
-            registration.addRecipes(DreamCauldronRecipeCategory.DREAM_CAULDRON_RECIPE_TYPE, java.util.stream.Stream.concat(cauldronRecipes.stream().map(DreamCauldronJEIRecipe::new), CauldronBrewRecipeCatalog.createAll(level).stream()).toList());
-            List<DreamAccumulatorRecipe> dreamAccumulatorRecipes = level.getRecipeManager().getAllRecipesFor(ModRecipes.DREAM_ACCUMULATOR.get()).stream().map(RecipeHolder::value).toList();
-            registration.addRecipes(DreamAccumulatorRecipeCategory.DREAM_ACCUMULATOR_RECIPE_TYPE, dreamAccumulatorRecipes.stream().map(DreamAccumulatorJEIRecipe::new).toList());
-            List<ShadowBlastFurnaceRecipe> shadowBlastFurnaceRecipes = level.getRecipeManager().getAllRecipesFor(ModRecipes.SHADOW_BLAST_FURNACE.get()).stream().map(RecipeHolder::value).toList();
-            registration.addRecipes(ShadowBlastFurnaceRecipeCategory.SHADOW_BLAST_FURNACE_RECIPE_TYPE, shadowBlastFurnaceRecipes.stream().map(ShadowBlastFurnaceJEIRecipe::new).toList());
-            List<DyedreamContaminationRecipe> dyedreamContaminationRecipes = level.getRecipeManager().getAllRecipesFor(ModRecipes.DYEDREAM_CONTAMINATION.get()).stream().map(RecipeHolder::value).toList();
-            registration.addRecipes(DyedreamContaminationRecipeCategory.RECIPE_TYPE, dyedreamContaminationRecipes.stream().map(DyedreamContaminationJEIRecipe::new).toList());
+            List<RecipeHolder<WeaponWorkshopCraftingTableRecipe>> weaponWorkshopRecipes = level.getRecipeManager()
+                    .getAllRecipesFor(ModRecipes.WEAPON_WORKSHOP_CRAFTING_TABLE.get());
+            registration.addRecipes(WeaponWorkshopCraftingTableRecipeCategory.WEAPON_WORKSHOP_CRAFTING_TABLE_RECIPE_TYPE, weaponWorkshopRecipes.stream().map(holder -> new WeaponWorkshopCraftingTableJEIRecipe(holder.id(), holder.value())).toList());
+            List<RecipeHolder<MortarRecipe>> mortarRecipes = level.getRecipeManager().getAllRecipesFor(ModRecipes.MORTAR.get());
+            registration.addRecipes(MortarRecipeCategory.MORTAR_RECIPE_TYPE, mortarRecipes.stream().map(holder -> new MortarJEIRecipe(holder.id(), holder.value())).toList());
+            List<RecipeHolder<ClaypanRecipe>> claypanRecipes = level.getRecipeManager().getAllRecipesFor(ModRecipes.CLAYPAN.get());
+            registration.addRecipes(ClaypanRecipeCategory.CLAYPAN_RECIPE_TYPE, claypanRecipes.stream().map(holder -> new ClaypanJEIRecipe(holder.id(), holder.value())).toList());
+            List<RecipeHolder<DreamCauldronRecipe>> cauldronRecipes = level.getRecipeManager().getAllRecipesFor(ModRecipes.DREAM_CAULDRON.get());
+            registration.addRecipes(DreamCauldronRecipeCategory.DREAM_CAULDRON_RECIPE_TYPE, java.util.stream.Stream.concat(cauldronRecipes.stream().map(holder -> new DreamCauldronJEIRecipe(holder.id(), holder.value())), CauldronBrewRecipeCatalog.createAll(level).stream()).toList());
+            List<RecipeHolder<DreamAccumulatorRecipe>> dreamAccumulatorRecipes = level.getRecipeManager().getAllRecipesFor(ModRecipes.DREAM_ACCUMULATOR.get());
+            registration.addRecipes(DreamAccumulatorRecipeCategory.DREAM_ACCUMULATOR_RECIPE_TYPE, dreamAccumulatorRecipes.stream().map(holder -> new DreamAccumulatorJEIRecipe(holder.id(), holder.value())).toList());
+            List<RecipeHolder<ShadowBlastFurnaceRecipe>> shadowBlastFurnaceRecipes = level.getRecipeManager().getAllRecipesFor(ModRecipes.SHADOW_BLAST_FURNACE.get());
+            registration.addRecipes(ShadowBlastFurnaceRecipeCategory.SHADOW_BLAST_FURNACE_RECIPE_TYPE, shadowBlastFurnaceRecipes.stream().map(holder -> new ShadowBlastFurnaceJEIRecipe(holder.id(), holder.value())).toList());
+            List<RecipeHolder<DyedreamContaminationRecipe>> dyedreamContaminationRecipes = level.getRecipeManager().getAllRecipesFor(ModRecipes.DYEDREAM_CONTAMINATION.get());
+            registration.addRecipes(DyedreamContaminationRecipeCategory.RECIPE_TYPE, dyedreamContaminationRecipes.stream().map(holder -> new DyedreamContaminationJEIRecipe(holder.id(), holder.value())).toList());
             List<FluidContainerRelation> fluidContainerRelations = GetAllFluidContainerCapability.getAllContainer();
             registration.addRecipes(FluidContainerRecipeCategory.FLUID_CONTAINER_RELATION, fluidContainerRelations);
-            List<ResearchTableCopyRecipe> researchTableCopyJEIRecipes = level.getRecipeManager().getAllRecipesFor(ModRecipes.RESEARCH_TABLE_COPY.get()).stream().map(RecipeHolder::value).toList();
-            registration.addRecipes(ResearchTableCopyRecipeCategory.RESEARCH_TABLE_COPY_RECIPE_TYPE, researchTableCopyJEIRecipes.stream().map(ResearchTableCopyJEIRecipe::new).toList());
-            List<ResearchTableResearchRecipe> researchTableResearchJEIRecipes = level.getRecipeManager().getAllRecipesFor(ModRecipes.RESEARCH_TABLE_RESEARCH.get()).stream().map(RecipeHolder::value).toList();
-            registration.addRecipes(ResearchTableResearchRecipeCategory.RESEARCH_TABLE_RESEARCH_RECIPE_TYPE, researchTableResearchJEIRecipes.stream().map(ResearchTableResearchJEIRecipe::new).toList());
+            List<RecipeHolder<ResearchTableCopyRecipe>> researchTableCopyJEIRecipes = level.getRecipeManager().getAllRecipesFor(ModRecipes.RESEARCH_TABLE_COPY.get());
+            registration.addRecipes(ResearchTableCopyRecipeCategory.RESEARCH_TABLE_COPY_RECIPE_TYPE, researchTableCopyJEIRecipes.stream().map(holder -> new ResearchTableCopyJEIRecipe(holder.id(), holder.value())).toList());
+            List<RecipeHolder<ResearchTableResearchRecipe>> researchTableResearchJEIRecipes = level.getRecipeManager().getAllRecipesFor(ModRecipes.RESEARCH_TABLE_RESEARCH.get());
+            registration.addRecipes(ResearchTableResearchRecipeCategory.RESEARCH_TABLE_RESEARCH_RECIPE_TYPE, researchTableResearchJEIRecipes.stream().map(holder -> new ResearchTableResearchJEIRecipe(holder.id(), holder.value())).toList());
         }
 
         // ===== 物品信息页（JEI 中按 R/U 查看）=====

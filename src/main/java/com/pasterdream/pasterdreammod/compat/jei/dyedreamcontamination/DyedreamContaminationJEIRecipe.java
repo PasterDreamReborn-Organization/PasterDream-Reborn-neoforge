@@ -1,6 +1,7 @@
 package com.pasterdream.pasterdreammod.compat.jei.dyedreamcontamination;
 
 import com.pasterdream.pasterdreammod.world.block.portal.DyedreamContaminationRecipe;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
@@ -12,10 +13,12 @@ import java.util.List;
 
 /** JEI 展示用的染梦侵染配方：输入方块物品列表 → 输出方块物品。 */
 public class DyedreamContaminationJEIRecipe {
+    private final ResourceLocation recipeId;
     private final List<ItemStack> inputs;
     private final ItemStack output;
 
-    public DyedreamContaminationJEIRecipe(DyedreamContaminationRecipe recipe) {
+    public DyedreamContaminationJEIRecipe(ResourceLocation recipeId, DyedreamContaminationRecipe recipe) {
+        this.recipeId = recipeId;
         this.output = new ItemStack(recipe.getOutput().getBlock());
         this.inputs = new ArrayList<>();
         List<Block> display = recipe.getDisplayInputs();
@@ -40,6 +43,10 @@ public class DyedreamContaminationJEIRecipe {
         if (item != Items.AIR) {
             inputs.add(new ItemStack(item));
         }
+    }
+
+    public ResourceLocation getRecipeId() {
+        return recipeId;
     }
 
     public List<ItemStack> getInputs() {

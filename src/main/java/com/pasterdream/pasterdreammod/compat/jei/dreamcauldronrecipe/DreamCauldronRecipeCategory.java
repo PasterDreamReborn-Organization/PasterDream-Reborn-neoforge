@@ -42,6 +42,12 @@ public class DreamCauldronRecipeCategory implements IRecipeCategory<DreamCauldro
     }
 
     @Override
+    public ResourceLocation getRegistryName(DreamCauldronJEIRecipe recipe)
+    {
+        return recipe.getRecipeId();
+    }
+
+    @Override
     public Component getTitle()
     {
         return Component.translatable("block.pasterdream.dream_cauldron");
