@@ -3,14 +3,16 @@ package com.pasterdream.pasterdreammod.world.block.itemcontainer.crate;
 import com.pasterdream.pasterdreammod.world.block.itemcontainer.ItemContainerMenu;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.inventory.MenuType;
+import net.minecraft.world.inventory.Slot;
 import net.neoforged.neoforge.items.IItemHandler;
 import net.neoforged.neoforge.items.SlotItemHandler;
+import net.neoforged.neoforge.items.wrapper.InvWrapper;
 
 public abstract class CrateMenu<T extends CrateBlockEntity> extends ItemContainerMenu<T>
 {
-    public CrateMenu(MenuType<?> type, int id, Inventory playerInventory, T blockEntity)
+    public CrateMenu(MenuType<?> type, int id, Inventory playerInventory, T blockEntity, IItemHandler handler)
     {
-        super(type, id, playerInventory, blockEntity);
+        super(type, id, playerInventory, blockEntity, handler);
     }
 
     public int getPlayerInventoryX()
@@ -29,7 +31,9 @@ public abstract class CrateMenu<T extends CrateBlockEntity> extends ItemContaine
         {
             for (int j = 0; j < 5; j++)
             {
-                addSlot(new SlotItemHandler(handler, i * 5 + j, 40 + j * 18, 20 + i * 18));
+                addSlot(handler instanceof InvWrapper wrapper
+                        ? new Slot(wrapper.getInv(), i * 5 + j, 40 + j * 18, 20 + i * 18)
+                        : new SlotItemHandler(handler, i * 5 + j, 40 + j * 18, 20 + i * 18));
             }
         }
     }

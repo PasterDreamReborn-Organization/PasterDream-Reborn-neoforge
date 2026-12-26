@@ -161,6 +161,8 @@ dependencies {
     implementation "blank:Patchouli:1.21.1-93-NEOFORGE"
     // KubeJS（可选兼容）
     compileOnly "blank:kubejs-neoforge:2101.7.2-build.374"
+    // Lootr（可选兼容）
+    implementation "blank:lootr-neoforge-1.21.1:1.11.38.126"
 
     // Example mod dependency using a file as dependency
     // implementation files("libs/coolmod-${mc_version}-${coolmod_version}.jar")
