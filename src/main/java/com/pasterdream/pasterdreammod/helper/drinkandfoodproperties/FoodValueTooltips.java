@@ -40,7 +40,23 @@ public final class FoodValueTooltips
             return;
         }
         tooltip.add(Component.translatable("tooltip.pasterdreammod.melt_dream_energy").withStyle(ChatFormatting.BLUE)
-                .append(Component.literal(formatValue(meltDreamEnergyAdd)).withStyle(ChatFormatting.BLUE)));
+                .append(Component.literal(formatValue(meltDreamEnergyAdd)).withStyle(meltDreamEnergyAdd < 0 ? ChatFormatting.RED : ChatFormatting.BLUE)));
+    }
+
+    public static void appendFoodNutritionTooltip(List<Component> tooltip, int nutrition)
+    {
+        if (nutrition != 0)
+        {
+            tooltip.add(Component.translatable("tooltip.pasterdreammod.nutrition").withStyle(ChatFormatting.BLUE).append(Component.literal(formatValue(nutrition)).withStyle(nutrition < 0 ? ChatFormatting.RED : ChatFormatting.BLUE)));
+        }
+    }
+
+    public static void appendFoodSaturationTooltip(List<Component> tooltip, float saturation)
+    {
+        if (saturation != 0)
+        {
+            tooltip.add(Component.translatable("tooltip.pasterdreammod.saturation").withStyle(ChatFormatting.BLUE).append(Component.literal(formatValue(saturation)).withStyle(saturation < 0 ? ChatFormatting.RED : ChatFormatting.BLUE)));
+        }
     }
 
     /**

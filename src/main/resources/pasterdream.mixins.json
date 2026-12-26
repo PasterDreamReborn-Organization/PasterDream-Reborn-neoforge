@@ -27,6 +27,7 @@
     "ServerboundSetStructureBlockPacketMixin",
     "FlowingFluidMixin",
     "UsingItemSpeedMixin",
+    "WaterFluidMixin",
     "BrightButterflyCurioMixin",
     "ItemElytraMixin",
     "ItemSharedToolBehaviorMixin",
@@ -37,7 +38,8 @@
     "LocateCommandMixin",
     "PiglinBarterMixin",
     "WanderingTraderTradesMixin",
-    "StructureTemplateMixin"
+    "StructureTemplateMixin",
+    "ForgeModMixin"
   ],
   "client": ["CapeLayerMixin",
     "CreativeInventoryAlphaMixin",

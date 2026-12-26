@@ -2359,11 +2359,11 @@ public class ModRecipesProvider extends RecipeProvider {
                 .unlockedBy(getHasName(ModItems.GLASS_JAR.get()), has(ModItems.GLASS_JAR.get()))
                 .save(pWriter);
 
-        ShapelessRecipeBuilder.shapeless(RecipeCategory.MISC, ModItems.ELIXIR_BOTTLE_OF_MELT_DREAM.get(), 1)
-                .requires(ModItems.ELIXIR_BOTTLE.get(), 1)
-                .requires(ModItems.MELT_DREAM_LIQUID_BUCKET.get(), 1)
-                .unlockedBy(getHasName(ModItems.MELT_DREAM_LIQUID_BUCKET.get()), has(ModItems.MELT_DREAM_LIQUID_BUCKET.get()))
-                .save(pWriter);
+//        ShapelessRecipeBuilder.shapeless(RecipeCategory.MISC, ModItems.ELIXIR_BOTTLE_OF_MELT_DREAM.get(), 1)
+//                .requires(ModItems.ELIXIR_BOTTLE.get(), 1)
+//                .requires(ModItems.MELT_DREAM_LIQUID_BUCKET.get(), 1)
+//                .unlockedBy(getHasName(ModItems.MELT_DREAM_LIQUID_BUCKET.get()), has(ModItems.MELT_DREAM_LIQUID_BUCKET.get()))
+//                .save(pWriter);
     }
 
     private void glassJarRecipes(RecipeOutput pWriter) {

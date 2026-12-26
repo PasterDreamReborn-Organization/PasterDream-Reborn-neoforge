@@ -89,7 +89,8 @@ public class ModZhCnLangProvider extends LanguageProvider {
         add("fluid.pasterdream.watermelon_juice", "西瓜汁（流体）");
         add("fluid.pasterdream.rage_elixir", "狂暴战意灵药（流体）");
         add("fluid.pasterdream.potion", "药水（流体）");
-        add("fluid.pasterdream.potion.with_effect", "药水（%s）");
+        add("fluid.pasterdream.pineapple_love_sea", "凤梨爱琴海（流体）");
+        add("fluid.pasterdream.流体不足，需要", "流体不足，需要");
         add("fluid.pasterdream.goldenrod_tea", "秋麒麟茶（流体）");
         add("fluid.pasterdream.dyedream_perfume", "染梦香水（流体）");
 
@@ -221,6 +222,8 @@ public class ModZhCnLangProvider extends LanguageProvider {
         add("itemGroup.pasterdream.pasterdream_equipment_tab", "帕斯特之梦 | 设备");
         add("tooltip.pasterdreammod.san_value", "SAN值: ");
         add("tooltip.pasterdreammod.melt_dream_energy", "融梦能量: ");
+        add("tooltip.pasterdreammod.nutrition", "饱食度: ");
+        add("tooltip.pasterdreammod.saturation", "饱和度: ");
         add("effect.pasterdream.cheer_up", "振奋");
         add("effect.pasterdream.cheer_up.description", "san高于90%的时候获得，获得一些正面效果。");
         add("effect.pasterdream.lethargy", "不振");
@@ -1108,8 +1111,6 @@ public class ModZhCnLangProvider extends LanguageProvider {
         add(ModItems.JELLYFISH_JELLO.get(), "水母果冻");
         add(ModItems.PINEAPPLE_LOVE_SEA.get(), "凤梨爱琴海");
         add(ModItems.ELIXIR_BOTTLE.get(), "灵药瓶");
-        add(ModItems.ELIXIR_BOTTLE_OF_MELT_DREAM.get(), "融梦灵药瓶");
-        add(ModItems.ELIXIR_BOTTLE_OF_RAGE_ELIXIR.get(), "狂暴战意灵药");
         add("tooltip.pasterdreammod.elixir_bottle_of_rage_elixir.1", "§7饮用后获得效果：");
         add("tooltip.pasterdreammod.elixir_bottle_of_rage_elixir.2", "§7▪ §9技能冷却时间-15%，攻击伤害+20%（直至死亡）");
         add("item.pasterdream.elixir_bottle_of_rage_elixir.client.success", "§5你感到一股力量在身体内涌动……");
@@ -1117,8 +1118,9 @@ public class ModZhCnLangProvider extends LanguageProvider {
         add("tooltip.pasterdream.空", "空");
         add("tooltip.pasterdream.总容量:", "总容量:");
         add("tooltip.pasterdream.每次饮用:", "每次饮用:");
+        add("tooltip.pasterdream.饮用时长:", "饮用时长:");
         add("tooltip.pasterdream.不可饮用", "不可饮用");
-        add("pasterdream.tooltip.elixir_capacity", "%s mB（瓶内液体容量）");
+        add("pasterdream.tooltip.elixir_capacity", "瓶内流体量: ");
         add("itemGroup.pasterdream.pasterdream_elixir_bottle_tab", "帕斯特之梦 | 灵药瓶");
         add(ModItems.GLASS_CUP.get(), "玻璃杯");
         add(ModItems.GLASS_CUP_OF_APPLE_JUICE.get(), "苹果汁");

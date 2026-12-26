@@ -89,7 +89,8 @@ public class ModEnUsLangProvider extends LanguageProvider {
         add("fluid.pasterdream.watermelon_juice", "Watermelon Juice(fluid)");
         add("fluid.pasterdream.rage_elixir", "Rage Elixir(fluid)");
         add("fluid.pasterdream.potion", "Potion(fluid)");
-        add("fluid.pasterdream.potion.with_effect", "Potion (%s)");
+        add("fluid.pasterdream.pineapple_love_sea", "Pineapple Love Sea(fluid)");
+        add("fluid.pasterdream.流体不足，需要", "Fluid Not Enough, Need ");
         add("fluid.pasterdream.goldenrod_tea", "Goldenrod Tea(fluid)");
         add("fluid.pasterdream.dyedream_perfume", "Dyedream Perfume(fluid)");
 
@@ -221,6 +222,8 @@ public class ModEnUsLangProvider extends LanguageProvider {
         add("itemGroup.pasterdream.pasterdream_equipment_tab", "Paster Dream | Equipment");
         add("tooltip.pasterdreammod.san_value", "SAN: ");
         add("tooltip.pasterdreammod.melt_dream_energy", "Melt Dream Energy: ");
+        add("tooltip.pasterdreammod.nutrition", "Nutrition: ");
+        add("tooltip.pasterdreammod.saturation", "Saturation: ");
         add("effect.pasterdream.cheer_up", "Cheer Up");
         add("effect.pasterdream.cheer_up.description", "Get it when san is above 90% to gain some positive effects.");
         add("effect.pasterdream.lethargy", "Lethargy");
@@ -1108,8 +1111,6 @@ public class ModEnUsLangProvider extends LanguageProvider {
         add(ModItems.JELLYFISH_JELLO.get(), "Jellfish Jello");
         add(ModItems.PINEAPPLE_LOVE_SEA.get(), "Pineapple Love Sea");
         add(ModItems.ELIXIR_BOTTLE.get(), "Elixir Bottle");
-        add(ModItems.ELIXIR_BOTTLE_OF_MELT_DREAM.get(), "Elixir Bottle of Melt Dream");
-        add(ModItems.ELIXIR_BOTTLE_OF_RAGE_ELIXIR.get(), "Elixir Bottle of Rage Elixir");
         add("tooltip.pasterdreammod.elixir_bottle_of_rage_elixir.1", "§7Effects after drinking:");
         add("tooltip.pasterdreammod.elixir_bottle_of_rage_elixir.2", "§7▪ §9-15% Skill cooldown, +20% Attack damage (until death)");
         add("item.pasterdream.elixir_bottle_of_rage_elixir.client.success", "§5You feel a surge of power coursing through your body...");
@@ -1117,8 +1118,9 @@ public class ModEnUsLangProvider extends LanguageProvider {
         add("tooltip.pasterdream.空", "Empty");
         add("tooltip.pasterdream.总容量:", "Total Capacity:");
         add("tooltip.pasterdream.每次饮用:", "Drink every time:");
+        add("tooltip.pasterdream.饮用时长:", "Drink use ticks:");
         add("tooltip.pasterdream.不可饮用", "Can't drink.");
-        add("pasterdream.tooltip.elixir_capacity", "%s mB (bottle liquid capacity)");
+        add("pasterdream.tooltip.elixir_capacity", "Fluid Volume: ");
         add("itemGroup.pasterdream.pasterdream_elixir_bottle_tab", "Paster Dream | Elixir Bottle");
         add(ModItems.GLASS_CUP.get(), "Glass Cup");
         add(ModItems.GLASS_CUP_OF_APPLE_JUICE.get(), "Glass Cup of Apple Juice");

@@ -3,6 +3,10 @@ package com.pasterdream.pasterdreammod.datagen.common;
 import com.pasterdream.pasterdreammod.PasterDreamMod;
 import com.pasterdream.pasterdreammod.init.ModEntities;
 import com.pasterdream.pasterdreammod.init.ModItems;
+import com.pasterdream.pasterdreammod.init.ModDataComponents;
+import com.pasterdream.pasterdreammod.init.ModFluids;
+import net.neoforged.neoforge.fluids.FluidStack;
+import net.neoforged.neoforge.fluids.SimpleFluidContent;
 import com.pasterdream.pasterdreammod.init.ModLootTables;
 import com.pasterdream.pasterdreammod.world.functions.SpawnEntityFunction;
 import net.minecraft.data.loot.LootTableSubProvider;
@@ -416,7 +420,7 @@ public class ModMeltDreamCrystalChestLootTablesProvider implements LootTableSubP
                                         .setWeight(1)
                                         .apply(SetItemCountFunction.setCount(
                                                 ConstantValue.exactly(1.0F))))
-                                .add(LootItem.lootTableItem(ModItems.ELIXIR_BOTTLE_OF_RAGE_ELIXIR.get())
+                                .add(LootItem.lootTableItem(ModItems.ELIXIR_BOTTLE.get()).apply(SetComponentsFunction.setComponent(ModDataComponents.ELIXIR_BOTTLE_FLUID.get(), SimpleFluidContent.copyOf(new FluidStack(ModFluids.RAGE_ELIXIR.get(), 1000))))
                                         .setWeight(1)
                                         .apply(SetItemCountFunction.setCount(
                                                 ConstantValue.exactly(1.0F))))
@@ -558,7 +562,7 @@ public class ModMeltDreamCrystalChestLootTablesProvider implements LootTableSubP
                                         .setWeight(1)
                                         .apply(SetItemCountFunction.setCount(
                                                 ConstantValue.exactly(1.0F))))
-                                .add(LootItem.lootTableItem(ModItems.ELIXIR_BOTTLE_OF_RAGE_ELIXIR.get())
+                                .add(LootItem.lootTableItem(ModItems.ELIXIR_BOTTLE.get()).apply(SetComponentsFunction.setComponent(ModDataComponents.ELIXIR_BOTTLE_FLUID.get(), SimpleFluidContent.copyOf(new FluidStack(ModFluids.RAGE_ELIXIR.get(), 1000))))
                                         .setWeight(1)
                                         .apply(SetItemCountFunction.setCount(
                                                 ConstantValue.exactly(1.0F))))
@@ -1118,7 +1122,7 @@ public class ModMeltDreamCrystalChestLootTablesProvider implements LootTableSubP
                                         .setWeight(1)
                                         .apply(SetItemCountFunction.setCount(
                                                 ConstantValue.exactly(1.0F))))
-                                .add(LootItem.lootTableItem(ModItems.ELIXIR_BOTTLE_OF_RAGE_ELIXIR.get())
+                                .add(LootItem.lootTableItem(ModItems.ELIXIR_BOTTLE.get()).apply(SetComponentsFunction.setComponent(ModDataComponents.ELIXIR_BOTTLE_FLUID.get(), SimpleFluidContent.copyOf(new FluidStack(ModFluids.RAGE_ELIXIR.get(), 1000))))
                                         .setWeight(1)
                                         .apply(SetItemCountFunction.setCount(
                                                 ConstantValue.exactly(1.0F))))
@@ -1372,7 +1376,7 @@ public class ModMeltDreamCrystalChestLootTablesProvider implements LootTableSubP
                                         .setWeight(1)
                                         .apply(SetItemCountFunction.setCount(
                                                 ConstantValue.exactly(1.0F))))
-                                .add(LootItem.lootTableItem(ModItems.ELIXIR_BOTTLE_OF_RAGE_ELIXIR.get())
+                                .add(LootItem.lootTableItem(ModItems.ELIXIR_BOTTLE.get()).apply(SetComponentsFunction.setComponent(ModDataComponents.ELIXIR_BOTTLE_FLUID.get(), SimpleFluidContent.copyOf(new FluidStack(ModFluids.RAGE_ELIXIR.get(), 1000))))
                                         .setWeight(1)
                                         .apply(SetItemCountFunction.setCount(
                                                 ConstantValue.exactly(1.0F))))

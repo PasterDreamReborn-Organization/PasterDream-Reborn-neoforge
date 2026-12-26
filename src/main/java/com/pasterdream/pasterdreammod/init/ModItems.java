@@ -548,54 +548,27 @@ public class ModItems {
     // ===== 玻璃杯系列 =====
     public static final DeferredItem<Item> GLASS_CUP = ITEMS.register("glass_cup", () -> new Item(new Item.Properties()));
 
-    public static final DeferredItem<Item> GLASS_CUP_OF_APPLE_JUICE = ITEMS.register("glass_cup_of_apple_juice", () -> new PasterDreamDrinkItem(new PasterDreamDrinkAndFoodProperties().food(new FoodProperties.Builder().nutrition(4).saturationModifier(0.5f).alwaysEdible().build()).craftRemainder(ModItems.GLASS_CUP.get())));
+    public static final DeferredItem<Item> GLASS_CUP_OF_APPLE_JUICE = ITEMS.register("glass_cup_of_apple_juice", () -> new PasterDreamDrinkItem(new Item.Properties().craftRemainder(ModItems.GLASS_CUP.get())));
     public static final DeferredItem<Item> GLASS_CUP_OF_UNCOOKED_DYEDREAM_FLOWER_TEA = ITEMS.register("glass_cup_of_uncooked_dyedream_flower_tea", () -> new Item(new Item.Properties().craftRemainder(ModItems.GLASS_CUP.get())));
-    public static final DeferredItem<Item> GLASS_CUP_OF_COOKED_DYEDREAM_FLOWER_TEA = ITEMS.register("glass_cup_of_cooked_dyedream_flower_tea", () -> new PasterDreamDrinkItem(new PasterDreamDrinkAndFoodProperties().food(new FoodProperties.Builder().effect(() -> new MobEffectInstance(MobEffects.HEAL, 1, 0), 1.0f).alwaysEdible().build()).craftRemainder(ModItems.GLASS_CUP.get())) {
-        @Override
-        public boolean isFoil(ItemStack stack) {
-            return true;
-        }
-    });
-    public static final DeferredItem<Item> GLASS_CUP_OF_DYEDREAM_JUICE = ITEMS.register("glass_cup_of_dyedream_juice", () -> new PasterDreamDrinkItem(new PasterDreamDrinkAndFoodProperties().food(new FoodProperties.Builder().nutrition(1).saturationModifier(0.5f).alwaysEdible().build()).meltDreamEnergyAdd(0.2).craftRemainder(ModItems.GLASS_CUP.get())));
-    public static final DeferredItem<Item> GLASS_CUP_OF_HONEY_JUICE = ITEMS.register("glass_cup_of_honey_juice", () -> new PasterDreamDrinkItem(new PasterDreamDrinkAndFoodProperties().food(new FoodProperties.Builder().nutrition(6).saturationModifier(0.5f).alwaysEdible().build()).craftRemainder(ModItems.GLASS_CUP.get())) {
-        @Override
-        protected void onDrinkSpecial(LivingEntity entity, Level level) {
-            if (!level.isClientSide) {
-                entity.getActiveEffects().stream()
-                        .map(MobEffectInstance::getEffect)
-                        .filter(effect -> !effect.value().isBeneficial())
-                        .toList()
-                        .forEach(entity::removeEffect);
-            }
-        }
-    });
-    public static final DeferredItem<Item> GLASS_CUP_OF_WATERMELON_JUICE = ITEMS.register("glass_cup_of_watermelon_juice", () -> new PasterDreamDrinkItem(new PasterDreamDrinkAndFoodProperties().food(new FoodProperties.Builder().nutrition(2).saturationModifier(0.5f).alwaysEdible().build()).craftRemainder(ModItems.GLASS_CUP.get())));
+    public static final DeferredItem<Item> GLASS_CUP_OF_COOKED_DYEDREAM_FLOWER_TEA = ITEMS.register("glass_cup_of_cooked_dyedream_flower_tea", () -> new PasterDreamDrinkItem(new Item.Properties().craftRemainder(ModItems.GLASS_CUP.get())));
+    public static final DeferredItem<Item> GLASS_CUP_OF_DYEDREAM_JUICE = ITEMS.register("glass_cup_of_dyedream_juice", () -> new PasterDreamDrinkItem(new Item.Properties().craftRemainder(ModItems.GLASS_CUP.get())));
+    public static final DeferredItem<Item> GLASS_CUP_OF_HONEY_JUICE = ITEMS.register("glass_cup_of_honey_juice", () -> new PasterDreamDrinkItem(new Item.Properties().craftRemainder(ModItems.GLASS_CUP.get())));
+    public static final DeferredItem<Item> GLASS_CUP_OF_WATERMELON_JUICE = ITEMS.register("glass_cup_of_watermelon_juice", () -> new PasterDreamDrinkItem(new Item.Properties().craftRemainder(ModItems.GLASS_CUP.get())));
 
     // ===== 眠椰系列 =====
     public static final DeferredItem<Item> MARTINI_GLASS = ITEMS.register("martini_glass", () -> new Item(new Item.Properties()));
-    public static final DeferredItem<Item> SLUMBER_PALM = ITEMS.register("slumber_palm", () -> new PasterDreamDrinkItem(new PasterDreamDrinkAndFoodProperties().food(new FoodProperties.Builder().nutrition(3).saturationModifier(0.5f).alwaysEdible().build())));
-    public static final DeferredItem<Item> GLASS_CUP_OF_SLUMBER_PALM_CLUB_SODA = ITEMS.register("glass_cup_of_slumber_palm_club_soda", () -> new PasterDreamDrinkItem(new PasterDreamDrinkAndFoodProperties().food(new FoodProperties.Builder().effect(() -> new MobEffectInstance(MobEffects.MOVEMENT_SPEED, 1200, 0), 1.0f).nutrition(3).saturationModifier(0.5f).alwaysEdible().build())));
-    public static final DeferredItem<Item> MARTINI_GLASS_OF_SEA_SALT_SLUMBER_PALM_BEVERAGE = ITEMS.register("martini_glass_of_sea_salt_slumber_palm_beverage", () -> new PasterDreamDrinkItem(new PasterDreamDrinkAndFoodProperties().food(new FoodProperties.Builder().effect(() -> new MobEffectInstance(ModEffects.COOK, 600, 0), 1.0f).nutrition(3).saturationModifier(0.5f).alwaysEdible().build())));
+    public static final DeferredItem<Item> SLUMBER_PALM = ITEMS.register("slumber_palm", () -> new PasterDreamDrinkItem(new Item.Properties().craftRemainder(Items.BOWL)));
+    public static final DeferredItem<Item> GLASS_CUP_OF_SLUMBER_PALM_CLUB_SODA = ITEMS.register("glass_cup_of_slumber_palm_club_soda", () -> new PasterDreamDrinkItem(new Item.Properties().craftRemainder(ModItems.MARTINI_GLASS.get())));
+    public static final DeferredItem<Item> MARTINI_GLASS_OF_SEA_SALT_SLUMBER_PALM_BEVERAGE = ITEMS.register("martini_glass_of_sea_salt_slumber_palm_beverage", () -> new PasterDreamDrinkItem(new Item.Properties().craftRemainder(ModItems.MARTINI_GLASS.get())));
 
     // ===== 玻璃罐系列 =====
     public static final DeferredItem<Item> GLASS_JAR = ITEMS.register("glass_jar", () -> new Item(new Item.Properties()));
-    public static final DeferredItem<Item> GLASS_JAR_OF_WATER = ITEMS.register("glass_jar_of_water", () -> new PasterDreamDrinkItem(new PasterDreamDrinkAndFoodProperties().food(new FoodProperties.Builder().alwaysEdible().build()).useDuration(24).craftRemainder(ModItems.GLASS_JAR.get())));
-    public static final DeferredItem<Item> GLASS_JAR_OF_MILK = ITEMS.register("glass_jar_of_milk", () -> new PasterDreamDrinkItem(new PasterDreamDrinkAndFoodProperties().food(new FoodProperties.Builder().alwaysEdible().build()).useDuration(24).craftRemainder(ModItems.GLASS_JAR.get())));
+    public static final DeferredItem<Item> GLASS_JAR_OF_WATER = ITEMS.register("glass_jar_of_water", () -> new PasterDreamDrinkItem(new Item.Properties().craftRemainder(ModItems.GLASS_JAR.get())));
+    public static final DeferredItem<Item> GLASS_JAR_OF_MILK = ITEMS.register("glass_jar_of_milk", () -> new PasterDreamDrinkItem(new Item.Properties().craftRemainder(ModItems.GLASS_JAR.get())));
     public static final DeferredItem<Item> GLASS_JAR_OF_YEAST = ITEMS.register("glass_jar_of_yeast", () -> new Item(new Item.Properties().craftRemainder(ModItems.GLASS_JAR.get())));
     public static final DeferredItem<Item> GLASS_JAR_OF_GUIDING_DRUG = ITEMS.register("glass_jar_of_guiding_drug", () -> new Item(new Item.Properties().craftRemainder(ModItems.GLASS_JAR.get())));
     public static final DeferredItem<Item> GLASS_JAR_OF_WIND_PLANT_EXTRACT = ITEMS.register("glass_jar_of_wind_plant_extract", () -> new Item(new Item.Properties().craftRemainder(ModItems.GLASS_JAR.get())));
-    public static final DeferredItem<Item> GLASS_JAR_OF_DREAM_JUICE = ITEMS.register("glass_jar_of_dream_juice", () -> new PasterDreamDrinkItem(new PasterDreamDrinkAndFoodProperties().stacksTo(8).food(new FoodProperties.Builder().alwaysEdible().build()).useDuration(24).craftRemainder(ModItems.GLASS_JAR.get()))
-    {
-        @Override
-        protected void onDrinkSpecial(LivingEntity entity, Level level)
-        {
-            //设置玩家标记，用于床交互时传送至染梦世界
-            entity.getPersistentData().putBoolean("pasterdream:dream_juice_drank", true);
-            if (!level.isClientSide()) {
-                entity.addEffect(new MobEffectInstance(ModEffects.DREAM_WISH, 1800, 0));
-            }
-        }
-    });
+    public static final DeferredItem<Item> GLASS_JAR_OF_DREAM_JUICE = ITEMS.register("glass_jar_of_dream_juice", () -> new PasterDreamDrinkItem(new Item.Properties().stacksTo(8).craftRemainder(ModItems.GLASS_JAR.get())));
     public static final DeferredItem<Item> GLASS_JAR_OF_INK = ITEMS.register("glass_jar_of_ink", () -> new Item(new Item.Properties().craftRemainder(ModItems.GLASS_JAR.get())));
 
     // ===== 食材系列 =====
@@ -941,64 +914,9 @@ public class ModItems {
 
     public static final DeferredItem<Item> POTION_BOTTLE = ITEMS.register("potion_bottle", () -> new PotionBottleItem(""));
 
-    public static final DeferredItem<Item> ELIXIR_BOTTLE_OF_MELT_DREAM = ITEMS.register("elixir_bottle_of_melt_dream",
-            () -> new PasterDreamDrinkItem(new PasterDreamDrinkAndFoodProperties().stacksTo(1).meltDreamEnergyAdd(25).rarity(Rarity.UNCOMMON)
-                    .craftRemainder(ModItems.ELIXIR_BOTTLE.get())
-                    .food(new FoodProperties.Builder().nutrition(4).saturationModifier(2).alwaysEdible().build())));
+    public static final DeferredItem<Item> PINEAPPLE_LOVE_SEA = ITEMS.register("pineapple_love_sea", () -> new PasterDreamDrinkItem(new Item.Properties()));
 
-    private static final ResourceLocation ELIXIR_BOTTLE_OF_RAGE_ELIXIR_SKILL_CD_ID = ResourceLocation.fromNamespaceAndPath(PasterDreamMod.MOD_ID, "elixir_bottle_of_rage_elixir_skill_cd_reduction");
-    private static final ResourceLocation ELIXIR_BOTTLE_OF_RAGE_ELIXIR_ATTACK_DAMAGE_ID = ResourceLocation.fromNamespaceAndPath(PasterDreamMod.MOD_ID, "elixir_bottle_of_rage_elixir_attack_damage");
-    public static final DeferredItem<Item> ELIXIR_BOTTLE_OF_RAGE_ELIXIR = ITEMS.register("elixir_bottle_of_rage_elixir",
-            () -> new PasterDreamDrinkItem(new PasterDreamDrinkAndFoodProperties().stacksTo(1).rarity(Rarity.UNCOMMON)
-                    .craftRemainder(ModItems.ELIXIR_BOTTLE.get())
-                    .food(new FoodProperties.Builder().alwaysEdible().build())) {
-                @Override
-                protected void onDrinkSpecial(LivingEntity entity, Level level) {
-                    if (level.isClientSide) {
-                        return;
-                    }
-
-                    boolean applied = false;
-
-                    var skillCdAttr = entity.getAttribute(ModAttributes.SKILL_COOLDOWN_REDUCTION);
-                    if (skillCdAttr != null && skillCdAttr.getModifier(ELIXIR_BOTTLE_OF_RAGE_ELIXIR_SKILL_CD_ID) == null) {
-                        skillCdAttr.addPermanentModifier(new AttributeModifier(ELIXIR_BOTTLE_OF_RAGE_ELIXIR_SKILL_CD_ID,
-                                0.15, AttributeModifier.Operation.ADD_VALUE));
-                        applied = true;
-                    }
-
-                    var attackDamageAttr = entity.getAttribute(Attributes.ATTACK_DAMAGE);
-                    if (attackDamageAttr != null && attackDamageAttr.getModifier(ELIXIR_BOTTLE_OF_RAGE_ELIXIR_ATTACK_DAMAGE_ID) == null) {
-                        attackDamageAttr.addPermanentModifier(new AttributeModifier(ELIXIR_BOTTLE_OF_RAGE_ELIXIR_ATTACK_DAMAGE_ID,
-                                0.2, AttributeModifier.Operation.ADD_MULTIPLIED_TOTAL));
-                        applied = true;
-                    }
-
-                    if (applied) {
-                        level.playSound(null, entity.getX(), entity.getY(), entity.getZ(),
-                                ModSounds.AWAKE.get(), SoundSource.PLAYERS, 1.0F, 1.0F);
-                        if (entity instanceof Player player) {
-                            player.displayClientMessage(Component.translatable("item.pasterdream.elixir_bottle_of_rage_elixir.client.success"), false);
-                        }
-                    } else if (entity instanceof Player player) {
-                        player.displayClientMessage(Component.translatable("item.pasterdream.elixir_bottle_of_rage_elixir.client.fail"), false);
-                    }
-                }
-                @Override
-                public void appendHoverText(ItemStack stack, Item.TooltipContext context, List<Component> tooltip, TooltipFlag flag) {
-                    super.appendHoverText(stack, context, tooltip, flag);
-                    tooltip.add(Component.translatable("tooltip.pasterdreammod.elixir_bottle_of_rage_elixir.1"));
-                    tooltip.add(Component.translatable("tooltip.pasterdreammod.elixir_bottle_of_rage_elixir.2"));
-                }
-            });
-
-    public static final DeferredItem<Item> PINEAPPLE_LOVE_SEA = ITEMS.register("pineapple_love_sea",
-            () -> new PasterDreamDrinkItem(new PasterDreamDrinkAndFoodProperties().sanAdd(15).rarity(Rarity.UNCOMMON)
-                    .food(new FoodProperties.Builder().effect(() -> new MobEffectInstance(ModEffects.COOK, 6000, 1), 1.0f)
-                            .nutrition(3).saturationModifier(0.5f).alwaysEdible().build())));
-
-    public static final DeferredItem<Item> BUBBLE_TEA = ITEMS.register("bubble_tea", () -> new PasterDreamDrinkItem(new PasterDreamDrinkAndFoodProperties()
-            .food(new FoodProperties.Builder().nutrition(5).saturationModifier(0.7f).alwaysEdible().build())));
+    public static final DeferredItem<Item> BUBBLE_TEA = ITEMS.register("bubble_tea", () -> new PasterDreamDrinkItem(new Item.Properties().food(new FoodProperties.Builder().nutrition(5).saturationModifier(0.7f).alwaysEdible().build())));
 
     // ===== 特殊食物 =====
     public static final DeferredItem<Item> MOLTEN_GOLD_APPLE = ITEMS.register("molten_gold_apple",
@@ -1025,37 +943,9 @@ public class ModItems {
             });
 
     // ===== 秋麒麟茶与染梦香水 =====
-    public static final DeferredItem<Item> GLASS_JAR_OF_GOLDENROD_TEA = ITEMS.register("glass_jar_of_goldenrod_tea",
-            () -> new PasterDreamDrinkItem(new PasterDreamDrinkAndFoodProperties().food(new FoodProperties.Builder().nutrition(1).effect(() -> new MobEffectInstance(ModEffects.GOLDENROD_TEA, 3600, 0), 1.0f).alwaysEdible().build()).useDuration(24).craftRemainder(ModItems.GLASS_JAR.get())) {
-                @Override
-                public void appendHoverText(ItemStack stack, Item.TooltipContext context, List<Component> tooltip, TooltipFlag flag) {
-                    super.appendHoverText(stack, context, tooltip, flag);
-                    tooltip.add(Component.translatable("tooltip.pasterdreammod.goldenrod_tea"));
-                }
-            });
-    public static final DeferredItem<Item> GLASS_JAR_OF_DYEDREAM_PERFUME = ITEMS.register("glass_jar_of_dyedream_perfume",
-            () -> new PasterDreamDrinkItem(new PasterDreamDrinkAndFoodProperties().food(new FoodProperties.Builder().effect(() -> new MobEffectInstance(ModEffects.DYEDREAM_PERFUME, 12000, 0), 1.0f).alwaysEdible().build()).useDuration(24).craftRemainder(ModItems.GLASS_JAR.get())) {
-                @Override
-                public void appendHoverText(ItemStack stack, Item.TooltipContext context, List<Component> tooltip, TooltipFlag flag) {
-                    super.appendHoverText(stack, context, tooltip, flag);
-                    tooltip.add(Component.translatable("tooltip.pasterdreammod.dyedream_perfume"));
-                    tooltip.add(Component.translatable("tooltip.pasterdreammod.dyedream_perfume.flavor.1"));
-                    tooltip.add(Component.translatable("tooltip.pasterdreammod.dyedream_perfume.flavor.2"));
-                }
+    public static final DeferredItem<Item> GLASS_JAR_OF_GOLDENROD_TEA = ITEMS.register("glass_jar_of_goldenrod_tea", () -> new PasterDreamDrinkItem(new Item.Properties().craftRemainder(ModItems.GLASS_JAR.get())));
+    public static final DeferredItem<Item> GLASS_JAR_OF_DYEDREAM_PERFUME = ITEMS.register("glass_jar_of_dyedream_perfume", () -> new PasterDreamDrinkItem(new Item.Properties().craftRemainder(ModItems.GLASS_JAR.get())));
 
-                @Override
-                protected void onDrinkSpecial(LivingEntity entity, Level level) {
-                    if (entity instanceof ServerPlayer serverPlayer) {
-                        serverPlayer.getStats().setValue(serverPlayer, Stats.CUSTOM.get(Stats.TIME_SINCE_REST), 0);
-                        AABB range = entity.getBoundingBox().inflate(64.0D);
-                        for (Phantom phantom : level.getEntitiesOfClass(Phantom.class, range)) {
-                            if (phantom.getTarget() == entity) {
-                                phantom.setTarget(null);
-                            }
-                        }
-                    }
-                }
-            });
 
     public static final DeferredItem<Item> BLACK_STICK = ITEMS.registerSimpleItem("black_stick");
     public static final DeferredItem<Item> LAMP_SHADOW_BROKEN_NOTE = ITEMS.register("lamp_shadow_broken_note",

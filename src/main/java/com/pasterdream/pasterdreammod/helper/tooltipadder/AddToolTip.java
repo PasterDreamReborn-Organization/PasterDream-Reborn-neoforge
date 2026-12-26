@@ -73,10 +73,6 @@ public class AddToolTip
             tooltip.add(Component.translatable("item.pasterdream.queer_soup.describe"));
         }
 
-        if(stack.is(ModItems.GLASS_CUP_OF_HONEY_JUICE.get())){
-            tooltip.add(Component.translatable("tooltip.pasterdreammod.glass_cup_of_honey_juice"));
-        }
-
         if(stack.is(ModItems.WIND_RUNNER_JELLY.get())){
             tooltip.add(Component.translatable("tooltip.pasterdreammod.wind_runner_jelly"));
             tooltip.add(Component.translatable("tooltip.pasterdreammod.wind_runner_jelly.flavor"));
@@ -105,10 +101,6 @@ public class AddToolTip
 
         if(stack.is(ModItems.MELT_DREAM_AURORIAN_STEEL_INGOT.get())){
             tooltip.add(Component.translatable("tooltip.pasterdreammod.melt_dream_aurorian_steel"));
-        }
-
-        if(stack.is(ModItems.GLASS_JAR_OF_DREAM_JUICE.get())){
-            tooltip.add(Component.translatable("tooltip.pasterdreammod.glass_jar_of_dream_juice"));
         }
 
         if(stack.is(ModItems.LAMP_SHADOW_BROKEN_NOTE.get()) || stack.is(ModItems.DYEDREAM_BROKEN_NOTE.get())){

@@ -75,35 +75,31 @@ public class ElixirBottleGameTests
     }
 
     @GameTest(template = "empty")
-    public static void derivativesApplyEffectsAndReturnBottle(GameTestHelper helper)
+    public static void elixirFluidsApplyEffectsAndBottlePersists(GameTestHelper helper)
     {
-        FakePlayer player = new FakePlayer(helper.getLevel(), new GameProfile(UUID.randomUUID(), "elixir-items"));
+        FakePlayer player = new FakePlayer(helper.getLevel(), new GameProfile(UUID.randomUUID(), "elixir-fluids"));
         MeltDreamEnergyHelper.setPlayerMaxMeltDreamEnergyAndSync(player, 100);
         MeltDreamEnergyHelper.setPlayerMeltDreamEnergyAndSync(player, 0);
-        ItemStack meltBottle = ModItems.ELIXIR_BOTTLE_OF_MELT_DREAM.get().finishUsingItem(
-                ModItems.ELIXIR_BOTTLE_OF_MELT_DREAM.toStack(), helper.getLevel(), player);
-        helper.assertTrue(meltBottle.is(ModItems.ELIXIR_BOTTLE.get()), "融梦灵药饮用后应返还空灵药瓶");
-        helper.assertTrue(ModItems.ELIXIR_BOTTLE_OF_MELT_DREAM.toStack().getCraftingRemainingItem().is(ModItems.ELIXIR_BOTTLE.get()),
-                "融梦灵药作为配方材料也应返还空灵药瓶");
+        ItemStack meltBottle = ElixirBottleWithFluidNBTBuilder.builder(new FluidStack(ModFluids.MELT_DREAM_LIQUID.get(), 1000))
+                .finishUsingItem(helper.getLevel(), player);
+        helper.assertTrue(meltBottle.is(ModItems.ELIXIR_BOTTLE.get()), "饮用融梦之液后应保留灵药瓶");
+        helper.assertTrue(ElixirBottleItem.getElixirBottleFluidStack(meltBottle).isEmpty(), "饮用后灵药瓶应清空");
         helper.assertTrue(Math.abs(MeltDreamEnergyHelper.getPlayerMeltDreamEnergy(player) - 25) < 0.001,
-                "融梦灵药应恢复 25 融梦能量");
+                "1000 mB 融梦之液应恢复 25 融梦能量");
 
-        ItemStack rageBottle = ModItems.ELIXIR_BOTTLE_OF_RAGE_ELIXIR.get().finishUsingItem(
-                ModItems.ELIXIR_BOTTLE_OF_RAGE_ELIXIR.toStack(), helper.getLevel(), player);
-        helper.assertTrue(rageBottle.is(ModItems.ELIXIR_BOTTLE.get()), "狂暴战意灵药饮用后应返还空灵药瓶");
-        helper.assertTrue(ModItems.ELIXIR_BOTTLE_OF_RAGE_ELIXIR.toStack().getCraftingRemainingItem().is(ModItems.ELIXIR_BOTTLE.get()),
-                "狂暴战意灵药作为配方材料也应返还空灵药瓶");
+        ItemStack rageBottle = ElixirBottleWithFluidNBTBuilder.builder(new FluidStack(ModFluids.RAGE_ELIXIR.get(), 1000))
+                .finishUsingItem(helper.getLevel(), player);
+        helper.assertTrue(rageBottle.is(ModItems.ELIXIR_BOTTLE.get()), "饮用狂暴战意灵药后应保留灵药瓶");
+        helper.assertTrue(ElixirBottleItem.getElixirBottleFluidStack(rageBottle).isEmpty(), "饮用后灵药瓶应清空");
         helper.assertTrue(player.getAttribute(ModAttributes.SKILL_COOLDOWN_REDUCTION).getModifier(
-                ResourceLocation.fromNamespaceAndPath(PasterDreamMod.MOD_ID, "elixir_bottle_of_rage_elixir_skill_cd_reduction")) != null,
-                "狂暴战意灵药应施加技能冷却修饰符");
+                ModAttributes.SKILL_CD_ID) != null, "狂暴战意灵药应施加技能冷却修饰符");
         helper.assertTrue(player.getAttribute(Attributes.ATTACK_DAMAGE).getModifier(
-                ResourceLocation.fromNamespaceAndPath(PasterDreamMod.MOD_ID, "elixir_bottle_of_rage_elixir_attack_damage")) != null,
-                "狂暴战意灵药应施加攻击力修饰符");
+                ModAttributes.ATTACK_DAMAGE_ID) != null, "狂暴战意灵药应施加攻击力修饰符");
 
         helper.assertTrue(helper.getLevel().getRecipeManager().byKey(ResourceLocation.fromNamespaceAndPath(PasterDreamMod.MOD_ID,
                 "elixir_bottle")).isPresent(), "缺少灵药瓶配方");
         helper.assertTrue(helper.getLevel().getRecipeManager().byKey(ResourceLocation.fromNamespaceAndPath(PasterDreamMod.MOD_ID,
-                "elixir_bottle_of_melt_dream")).isPresent(), "缺少融梦灵药配方");
+                "elixir_bottle_of_melt_dream")).isEmpty(), "融梦灵药配方应已移除");
         helper.succeed();
     }
 }
