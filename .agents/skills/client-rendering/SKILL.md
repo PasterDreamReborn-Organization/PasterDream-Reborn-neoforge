@@ -41,6 +41,7 @@ description: 实现或排查客户端渲染层、渲染器、GeckoLib 模型和�
 
 - 动画实体/方块用 `GeoEntity` / `GeoBlockEntity` 接口
 - 渲染器继承 `GeoEntityRenderer` / `GeoBlockEntityRenderer`
+- 融梦水晶箱重置合盖见 `MeltDreamCrystalChestBlock.CLOSING`、`MeltDreamCrystalChestBlockModel` 与 `melt_dream_crystal_chest.animation.json` 的动画 4，调整时同步核对 `CLOSE_TICKS`。
 - 模型类继承 `GeoModel`
 - `.geo.json` → `assets/pasterdream/geo/`；`.animation.json` → `assets/pasterdream/animations/`
 - 显示设置 → `models/displaysettings/`；特殊模型 → `models/custom/`
@@ -87,6 +88,7 @@ description: 实现或排查客户端渲染层、渲染器、GeckoLib 模型和�
 | 动画文件 | `assets/pasterdream/animations/` |
 | 模型 | `client/model/` |
 | 渲染器 | `client/renderer/` |
+| 自定义箭矢拖尾 | `world/entity/TrailArrowEntity.java` 采样，`client/ArrowTrailRenderer.java` 绘制，开关见 `PasterDreamClientConfig.CUSTOM_ARROW_TRAILS` |
 | 泰拉剑气双面加亮纹理渲染 | `client/renderer/TerraswordWaveRenderer.java` + `helper/renderhelper/CustomRenderTypes.java` + `textures/entities/terrasword_wave.png` |
 | GUI 渲染辅助 | `helper/renderhelper/` |
 | GUI 组件 | `component/` |

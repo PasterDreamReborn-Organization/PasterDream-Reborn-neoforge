@@ -12,6 +12,7 @@
 ## 来源与持续同步
 
 - 正式上游：`https://github.com/PasterDreamReborn-Organization/PasterDream-Reborn-forge1.20.1` 的 `master`，上游更新必须走 PR。
+- 愚人节版为 Forge 1.20.1 特供，NeoForge 不同步其内容。
 - 本地来源通常在 `../PasterDream-Reborn-forge1.20.1/`。读取前确认其提交与已合并上游的关系；不能默认个人分支 HEAD 就是正式基线。
 - 直接迁移来源为 Forge 重生版的代码、资源和设计。`NOT_MODIFY/` 是 MCR 原作档案，不属于搬运对象，本仓库不创建、不查阅、不维护。
 - 不改动来源仓库；构建、数据生成、运行和 CI 不得依赖来源仓库或本机绝对路径。
