@@ -1,9 +1,12 @@
 package com.pasterdream.pasterdreammod.compat.jei.brewingrecipe;
 
+import com.pasterdream.pasterdreammod.PasterDreamMod;
 import mezz.jei.api.recipe.vanilla.IJeiBrewingRecipe;
+import net.minecraft.core.component.DataComponents;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.ItemStack;
-import org.jetbrains.annotations.Nullable;
+import net.minecraft.world.item.alchemy.PotionContents;
 
 import java.util.List;
 
@@ -41,8 +44,15 @@ public class FortuneJellyJeiBrewingRecipe implements IJeiBrewingRecipe {
     }
 
     @Override
-    public @Nullable ResourceLocation getUid()
+    public ResourceLocation getUid()
     {
-        return null;
+        ResourceLocation itemId = BuiltInRegistries.ITEM.getKey(output.getItem());
+        PotionContents contents = output.getOrDefault(DataComponents.POTION_CONTENTS, PotionContents.EMPTY);
+        ResourceLocation potionId = contents.potion()
+                .map(holder -> BuiltInRegistries.POTION.getKey(holder.value()))
+                .orElse(null);
+        String path = "fortune_jelly_brewing/" + itemId.getPath() + "/"
+                + (potionId == null ? "unknown" : potionId.getNamespace() + "_" + potionId.getPath());
+        return ResourceLocation.fromNamespaceAndPath(PasterDreamMod.MOD_ID, path);
     }
 }
