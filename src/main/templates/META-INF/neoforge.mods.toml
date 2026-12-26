@@ -80,3 +80,10 @@ config="${mod_id}.mixins.json"
     versionRange="[1.8.0,)"
     ordering="AFTER"
     side="CLIENT"
+
+[[dependencies.${mod_id}]]
+    modId="lootr"
+    type="optional"
+    versionRange="[1.21.1-1.11.38.126,)"
+    ordering="NONE"
+    side="BOTH"

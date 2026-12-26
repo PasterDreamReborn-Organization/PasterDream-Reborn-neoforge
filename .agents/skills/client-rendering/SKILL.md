@@ -96,5 +96,6 @@ description: 实现或排查客户端渲染层、渲染器、GeckoLib 模型和�
 
 ## 引用文档
 
+- 自定义储物容器的金银饰边材质见 [Lootr 自定义容器](../../../document/rule/program/架构规范.md#lootr-自定义容器)，入口为 `CrateTrimRenderer`。
 - `document/rule/program/架构规范.md` — 客户端分离、粒子系统、GeckoLib 集成
 - [易犯错误记录](../../../document/rule/program/易犯错误记录.md)「服务端粒子的发送距离与客户端粒子设置」— 远端战技粒子的发送与客户端设置

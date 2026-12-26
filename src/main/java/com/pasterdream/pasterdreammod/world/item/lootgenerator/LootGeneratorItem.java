@@ -17,6 +17,7 @@ import net.minecraft.world.item.component.CustomData;
 import net.minecraft.world.item.context.UseOnContext;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.entity.BlockEntity;
+import com.pasterdream.pasterdreammod.world.block.itemcontainer.crate.CrateBlockEntity;
 import net.neoforged.neoforge.capabilities.Capabilities;
 import org.jetbrains.annotations.Nullable;
 import java.util.List;
@@ -82,6 +83,11 @@ public class LootGeneratorItem extends Item
                     }
                     containerTag.putString("LootTable", lootTable);
                     blockEntity.loadWithComponents(containerTag, level.registryAccess());
+                    if (blockEntity instanceof CrateBlockEntity crate)
+                    {
+                        crate.setLootTable(ResourceLocation.parse(lootTable), 0L);
+                        level.sendBlockUpdated(blockPosition, crate.getBlockState(), crate.getBlockState(), 2);
+                    }
                     blockEntity.setChanged();
                     player.displayClientMessage(Component.translatable("message.pasterdream.loot_generator.loot_table_set", lootTable), true);
                     return InteractionResult.SUCCESS;

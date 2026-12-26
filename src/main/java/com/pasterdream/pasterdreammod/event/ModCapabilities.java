@@ -71,11 +71,11 @@ public final class ModCapabilities
         event.registerBlockEntity(Capabilities.ItemHandler.BLOCK, ModBlockEntities.WIND_MOOR_DESK.get(),
                 (blockEntity, direction) -> blockEntity.getItemHandler());
         event.registerBlockEntity(Capabilities.ItemHandler.BLOCK, ModBlockEntities.PICNIC_BASKET.get(),
-                (blockEntity, direction) -> blockEntity.getItemHandler());
+                (blockEntity, direction) -> blockEntity.getAutomationHandler());
         event.registerBlockEntity(Capabilities.ItemHandler.BLOCK, ModBlockEntities.SHADOW_CHEST.get(),
-                (blockEntity, direction) -> blockEntity.getItemHandler());
+                (blockEntity, direction) -> blockEntity.getAutomationHandler());
         event.registerBlockEntity(Capabilities.ItemHandler.BLOCK, ModBlockEntities.WIND_MOOR_CRATE.get(),
-                (blockEntity, direction) -> blockEntity.getItemHandler());
+                (blockEntity, direction) -> blockEntity.getAutomationHandler());
         event.registerBlockEntity(Capabilities.ItemHandler.BLOCK, ModBlockEntities.THE_ENDLESS_BOOK_OF_DREAM_SEEKERS.get(),
                 (blockEntity, direction) -> blockEntity.getItemHandler());
         event.registerBlockEntity(Capabilities.ItemHandler.BLOCK, ModBlockEntities.CLAYPAN.get(),
