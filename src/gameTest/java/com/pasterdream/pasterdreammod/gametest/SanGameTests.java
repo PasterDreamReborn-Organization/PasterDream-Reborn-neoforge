@@ -20,15 +20,18 @@ import com.pasterdream.pasterdreammod.init.ModEntities;
 import com.pasterdream.pasterdreammod.tag.ModEntityTypeTags;
 import com.pasterdream.pasterdreammod.world.block.doll.DollBlockEntity;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.Holder;
 import net.minecraft.gametest.framework.GameTest;
 import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.InteractionHand;
+import net.minecraft.world.effect.MobEffect;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.phys.Vec3;
+import net.neoforged.neoforge.common.ModConfigSpec;
 import net.neoforged.neoforge.common.NeoForge;
 import net.neoforged.neoforge.common.util.FakePlayer;
 import net.neoforged.neoforge.event.entity.living.LivingEntityUseItemEvent;
@@ -86,6 +89,40 @@ public class SanGameTests {
             helper.assertTrue(Math.abs(san.getSanValue() - values[i] - san.getSanRate()) < 0.000001, "HUD 变化率和每 tick 变化不一致");
         }
         helper.succeed();
+    }
+
+    @GameTest(template = "empty")
+    public static void negativeSanThresholds(GameTestHelper helper) {
+        checkDisabledThreshold(helper, Config.SAN_CHEER_UP_THRESHOLD, 95, null, 0);
+        checkDisabledThreshold(helper, Config.SAN_LETHARGY_UPPER_THRESHOLD, 50, null, 0);
+        checkDisabledThreshold(helper, Config.SAN_LETHARGY_LOWER_THRESHOLD, 30, null, 0);
+        checkDisabledThreshold(helper, Config.SAN_LETHARGY_LOWER_THRESHOLD, 50, ModEffects.LETHARGY, 0);
+        checkDisabledThreshold(helper, Config.SAN_TRANCE_LOWER_THRESHOLD, 0.5, null, 0);
+        checkDisabledThreshold(helper, Config.SAN_TRANCE_LOWER_THRESHOLD, 30, ModEffects.TRANCE, 0);
+        checkDisabledThreshold(helper, Config.SAN_INSANE_LV2_THRESHOLD, 5, ModEffects.INSANE, 0);
+        checkDisabledThreshold(helper, Config.SAN_INSANE_LV2_THRESHOLD, 0.5, ModEffects.INSANE, 2);
+        checkDisabledThreshold(helper, Config.SAN_INSANE_LV3_THRESHOLD, 0.5, ModEffects.INSANE, 1);
+        helper.succeed();
+    }
+
+    private static void checkDisabledThreshold(GameTestHelper helper, ModConfigSpec.DoubleValue threshold,
+                                               double value, Holder<MobEffect> expected, int amplifier) {
+        var player = player(helper);
+        player.setPos(Vec3.atCenterOf(helper.absolutePos(BlockPos.ZERO)));
+        player.getData(ModAttachments.SAN).setSanValue(value);
+        double original = threshold.get();
+        try {
+            threshold.set(-0.5);
+            SanAuraHandler.onPlayerTick(new PlayerTickEvent.Post(player));
+            if (expected == null) {
+                helper.assertTrue(player.getActiveEffects().isEmpty(), "禁用后仍有 SAN 效果，SAN = " + value);
+            } else {
+                var effect = player.getEffect(expected);
+                helper.assertTrue(effect != null && effect.getAmplifier() == amplifier, "相邻效果或疯狂等级错误，SAN = " + value);
+            }
+        } finally {
+            threshold.set(original);
+        }
     }
 
     @GameTest(template = "empty", timeoutTicks = 100)
@@ -151,6 +188,8 @@ public class SanGameTests {
         level.addNewPlayer(player);
         long oldTime = level.getDayTime();
         var probabilities = Config.LOW_SAN_SPAWN_CRITICAL_PROBS.get();
+        double lethargyLower = Config.SAN_LETHARGY_LOWER_THRESHOLD.get();
+        double tranceLower = Config.SAN_TRANCE_LOWER_THRESHOLD.get();
         var entities = Config.LOW_SAN_SPAWN_CRITICAL_ENTITIES.get();
         var light = Config.LOW_SAN_SPAWN_MAX_LIGHT.get();
         var minimum = Config.LOW_SAN_SPAWN_RADIUS_MIN.get();
@@ -176,6 +215,9 @@ public class SanGameTests {
             }
             SanHelper.setPlayerSanAndSync(player, 0);
             ShadowDifficultyHelper.setPlayerDifficulty(player, 3);
+            // 关闭恍惚和疯狂后仍应落入极低理智刷怪区间。
+            Config.SAN_LETHARGY_LOWER_THRESHOLD.set(-1.0);
+            Config.SAN_TRANCE_LOWER_THRESHOLD.set(-1.0);
             LowSanSpawnHandler.onPlayerTick(new PlayerTickEvent.Post(player));
             var spawned = level.getEntities(ModEntities.SHADOW_HAND.get(), new AABB(pos).inflate(4),
                     hand -> player.getUUID().equals(hand.getPersistentData().getUUID("ShadowSourcePlayer")));
@@ -185,6 +227,8 @@ public class SanGameTests {
         } finally {
             level.removePlayerImmediately(player, Entity.RemovalReason.DISCARDED);
             level.setDayTime(oldTime);
+            Config.SAN_LETHARGY_LOWER_THRESHOLD.set(lethargyLower);
+            Config.SAN_TRANCE_LOWER_THRESHOLD.set(tranceLower);
             level.updateSkyBrightness();
             Config.LOW_SAN_SPAWN_CRITICAL_PROBS.set(probabilities);
             Config.LOW_SAN_SPAWN_CRITICAL_ENTITIES.set(entities);

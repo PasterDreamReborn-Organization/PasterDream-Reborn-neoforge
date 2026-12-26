@@ -85,22 +85,25 @@ public class SanAuraHandler {
         var cap = player.getData(ModAttachments.SAN);
         double ratio = cap.getSanValue() / SanHelper.getPlayerMaxSanEffective(player);
 
-        if (ratio >= Config.SAN_CHEER_UP_THRESHOLD.get()) {
+        double cheerUpThreshold = Config.SAN_CHEER_UP_THRESHOLD.get();
+        if (cheerUpThreshold >= 0 && ratio >= cheerUpThreshold) {
             player.addEffect(new MobEffectInstance(ModEffects.CHEER_UP,
                     THRESHOLD_EFFECT_DURATION, 0, false, false));
             return;
         }
         if (immuneNegative) return;
 
-        if (ratio < Config.SAN_LETHARGY_UPPER_THRESHOLD.get() && ratio >= Config.SAN_LETHARGY_LOWER_THRESHOLD.get()) {
+        double lethargyLowerThreshold = Config.getSanLethargyLowerThreshold();
+        double tranceLowerThreshold = Config.getSanTranceLowerThreshold();
+        if (ratio < Config.SAN_LETHARGY_UPPER_THRESHOLD.get() && ratio >= lethargyLowerThreshold) {
             if (!player.getPersistentData().getBoolean("pasterdream:strawberry_san_aura")) {
                 player.addEffect(new MobEffectInstance(ModEffects.LETHARGY,
                         THRESHOLD_EFFECT_DURATION, 0, false, false));
             }
-        } else if (ratio < Config.SAN_LETHARGY_LOWER_THRESHOLD.get() && ratio >= Config.SAN_TRANCE_LOWER_THRESHOLD.get()) {
+        } else if (Config.SAN_LETHARGY_LOWER_THRESHOLD.get() >= 0 && ratio < lethargyLowerThreshold && ratio >= tranceLowerThreshold) {
             player.addEffect(new MobEffectInstance(ModEffects.TRANCE,
                     THRESHOLD_EFFECT_DURATION, 0, false, false));
-        } else if (ratio < Config.SAN_TRANCE_LOWER_THRESHOLD.get()) {
+        } else if (Config.SAN_TRANCE_LOWER_THRESHOLD.get() >= 0 && ratio < tranceLowerThreshold) {
             int level = ratio < Config.SAN_INSANE_LV3_THRESHOLD.get() ? 2 : ratio < Config.SAN_INSANE_LV2_THRESHOLD.get() ? 1 : 0;
             player.addEffect(new MobEffectInstance(ModEffects.INSANE,
                     THRESHOLD_EFFECT_DURATION, level, false, false));
