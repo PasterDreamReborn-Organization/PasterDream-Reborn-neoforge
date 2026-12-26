@@ -8,7 +8,7 @@ import com.pasterdream.pasterdreammod.init.ModGameRules;
 import com.pasterdream.pasterdreammod.init.ModItems;
 import com.pasterdream.pasterdreammod.init.ModLootTables;
 import com.pasterdream.pasterdreammod.tag.ModBiomeTags;
-import com.pasterdream.pasterdreammod.world.block.meltdreamcrystalchest.MeltDreamCrystalChestLootTableNBT;
+import com.pasterdream.pasterdreammod.world.block.functionblock.meltdreamcrystalchest.MeltDreamCrystalChestLootTableNBT;
 import com.pasterdream.pasterdreammod.worldgen.ModConfiguredFeatures;
 import com.pasterdream.pasterdreammod.worldgen.ModPlacedFeatures;
 import com.pasterdream.pasterdreammod.worldgen.biome.ModBiomes;

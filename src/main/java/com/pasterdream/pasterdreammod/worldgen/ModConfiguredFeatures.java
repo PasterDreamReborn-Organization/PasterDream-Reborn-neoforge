@@ -3,7 +3,7 @@ package com.pasterdream.pasterdreammod.worldgen;
 import com.pasterdream.pasterdreammod.PasterDreamMod;
 import com.pasterdream.pasterdreammod.init.ModBlocks;
 import com.pasterdream.pasterdreammod.init.ModFeatures;
-import com.pasterdream.pasterdreammod.world.block.cropblock.PasterDreamCropBlock;
+import com.pasterdream.pasterdreammod.world.block.blockhelper.cropblock.PasterDreamCropBlock;
 import com.pasterdream.pasterdreammod.worldgen.feature.LightBallTreeDecorator;
 import com.pasterdream.pasterdreammod.worldgen.feature.PinkShroomlightTreeDecorator;
 import com.pasterdream.pasterdreammod.worldgen.feature.WindMoorDroopingDecorator;

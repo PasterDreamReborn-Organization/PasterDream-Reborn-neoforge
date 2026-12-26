@@ -2,7 +2,8 @@ package com.pasterdream.pasterdreammod.datagen.common;
 
 import com.pasterdream.pasterdreammod.init.ModBlocks;
 import com.pasterdream.pasterdreammod.init.ModItems;
-import com.pasterdream.pasterdreammod.world.block.cropblock.PasterDreamCropBlock;
+import com.pasterdream.pasterdreammod.world.block.blockhelper.pottedcropblock.PottedCropBlock;
+import com.pasterdream.pasterdreammod.world.block.blockhelper.cropblock.PasterDreamCropBlock;
 import com.pasterdream.pasterdreammod.world.conditions.RealPlayerCondition;
 import net.minecraft.advancements.critereon.StatePropertiesPredicate;
 import net.minecraft.core.HolderLookup;
@@ -450,7 +451,7 @@ public class ModBlockLootTablesProvider extends BlockLootSubProvider {
                 var items = ModBlocks.POTTED_CROP_ITEMS.get(potted);
                 var matureCondition = LootItemBlockStatePropertyCondition.hasBlockStateProperties(potted.get())
                         .setProperties(StatePropertiesPredicate.Builder.properties()
-                                .hasProperty(com.pasterdream.pasterdreammod.world.block.PottedCropBlock.AGE, 1));
+                                .hasProperty(PottedCropBlock.AGE, 1));
                 add(potted.get(), LootTable.lootTable()
                         .withPool(LootPool.lootPool().setRolls(ConstantValue.exactly(1))
                                 .add(LootItem.lootTableItem(Items.FLOWER_POT)))

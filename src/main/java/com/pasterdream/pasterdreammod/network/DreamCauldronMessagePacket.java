@@ -1,8 +1,8 @@
 package com.pasterdream.pasterdreammod.network;
 
 import com.pasterdream.pasterdreammod.PasterDreamMod;
-import com.pasterdream.pasterdreammod.world.block.dreamcauldron.DreamCauldronMenu;
-import com.pasterdream.pasterdreammod.world.block.dreamcauldron.DreamCauldronScreen;
+import com.pasterdream.pasterdreammod.world.block.machine.dreamcauldron.DreamCauldronMenu;
+import com.pasterdream.pasterdreammod.world.block.machine.dreamcauldron.DreamCauldronScreen;
 import net.minecraft.client.Minecraft;
 import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.network.chat.Component;

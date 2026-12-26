@@ -4,7 +4,7 @@ import com.mojang.authlib.GameProfile;
 import com.pasterdream.pasterdreammod.PasterDreamMod;
 import com.pasterdream.pasterdreammod.init.ModBlocks;
 import com.pasterdream.pasterdreammod.init.ModItems;
-import com.pasterdream.pasterdreammod.world.block.lifecrystal.LifeCrystalBlockEntity;
+import com.pasterdream.pasterdreammod.world.block.functionblock.lifecrystal.LifeCrystalBlockEntity;
 import net.minecraft.core.BlockPos;
 import net.minecraft.gametest.framework.GameTest;
 import net.minecraft.gametest.framework.GameTestHelper;

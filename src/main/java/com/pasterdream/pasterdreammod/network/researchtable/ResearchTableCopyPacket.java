@@ -1,7 +1,7 @@
 package com.pasterdream.pasterdreammod.network.researchtable;
 
 import com.pasterdream.pasterdreammod.PasterDreamMod;
-import com.pasterdream.pasterdreammod.world.block.researchtable.ResearchTableBlockEntity;
+import com.pasterdream.pasterdreammod.world.block.machine.researchtable.ResearchTableBlockEntity;
 import net.minecraft.core.BlockPos;
 import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.network.codec.StreamCodec;

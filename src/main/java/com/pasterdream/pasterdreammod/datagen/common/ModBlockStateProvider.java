@@ -2,11 +2,11 @@ package com.pasterdream.pasterdreammod.datagen.common;
 
 import com.pasterdream.pasterdreammod.PasterDreamMod;
 import com.pasterdream.pasterdreammod.init.ModBlocks;
-import com.pasterdream.pasterdreammod.world.block.CalciteConeBlock;
-import com.pasterdream.pasterdreammod.world.block.FigVineBlock;
-import com.pasterdream.pasterdreammod.world.block.dreamcauldron.DreamCauldronBlock;
-import com.pasterdream.pasterdreammod.world.block.SlumberPalmWallBlock;
-import com.pasterdream.pasterdreammod.world.block.portal.DyedreamWorldPortalBlock;
+import com.pasterdream.pasterdreammod.world.block.natureblock.CalciteConeBlock;
+import com.pasterdream.pasterdreammod.world.block.planet.windjourneyplanet.FigVineBlock;
+import com.pasterdream.pasterdreammod.world.block.machine.dreamcauldron.DreamCauldronBlock;
+import com.pasterdream.pasterdreammod.world.block.planet.windjourneyplanet.slumberpalm.slumberpalmblock.SlumberPalmWallBlock;
+import com.pasterdream.pasterdreammod.world.block.functionblock.portal.dyedreamworldportal.DyedreamWorldPortalBlock;
 import net.minecraft.core.Direction;
 import net.minecraft.data.PackOutput;
 import net.minecraft.server.packs.PackType;

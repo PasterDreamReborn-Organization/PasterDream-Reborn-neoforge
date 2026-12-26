@@ -3,7 +3,7 @@ package com.pasterdream.pasterdreammod.gametest;
 import com.pasterdream.pasterdreammod.PasterDreamMod;
 import com.pasterdream.pasterdreammod.init.ModBlocks;
 import com.pasterdream.pasterdreammod.init.ModItems;
-import com.pasterdream.pasterdreammod.world.block.desertherotomb.DesertHeroTombBlockEntity;
+import com.pasterdream.pasterdreammod.world.block.functionblock.desertherotomb.DesertHeroTombBlockEntity;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.gametest.framework.GameTest;

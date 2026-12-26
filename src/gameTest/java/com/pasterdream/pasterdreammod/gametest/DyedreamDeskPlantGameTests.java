@@ -1,13 +1,15 @@
 package com.pasterdream.pasterdreammod.gametest;
 
 import com.mojang.authlib.GameProfile;
+import com.pasterdream.pasterdreammod.Config;
 import com.pasterdream.pasterdreammod.PasterDreamMod;
+import com.pasterdream.pasterdreammod.helper.DreamDimensionHelper;
 import com.pasterdream.pasterdreammod.init.ModBlocks;
 import com.pasterdream.pasterdreammod.init.ModItems;
-import com.pasterdream.pasterdreammod.world.block.itemcontainer.desk.dyedreamdesk.DyedreamDeskBlockEntity;
-import com.pasterdream.pasterdreammod.world.block.itemcontainer.desk.dyedreamdesk.DyedreamDeskMenu;
-import com.pasterdream.pasterdreammod.world.block.NippyEdelweissBlock;
-import com.pasterdream.pasterdreammod.world.block.PottedCropBlock;
+import com.pasterdream.pasterdreammod.world.block.machine.itemcontainer.desk.dyedreamdesk.DyedreamDeskBlockEntity;
+import com.pasterdream.pasterdreammod.world.block.machine.itemcontainer.desk.dyedreamdesk.DyedreamDeskMenu;
+import com.pasterdream.pasterdreammod.world.block.planet.dyedreamplanet.nippyedelweiss.NippyEdelweissBlock;
+import com.pasterdream.pasterdreammod.world.block.blockhelper.pottedcropblock.PottedCropBlock;
 import com.pasterdream.pasterdreammod.worldgen.ModConfiguredFeatures;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.registries.Registries;
@@ -15,8 +17,10 @@ import net.minecraft.gametest.framework.GameTest;
 import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.core.Direction;
 import net.minecraft.resources.ResourceLocation;
+import net.minecraft.server.level.ServerLevel;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.InteractionHand;
+import net.minecraft.world.ItemInteractionResult;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.item.ItemStack;
@@ -82,6 +86,15 @@ public class DyedreamDeskPlantGameTests {
 
     @GameTest(template = "empty", batch = "edelweissRitual")
     public static void edelweissRitual(GameTestHelper helper) {
+        verifyEdelweissRitual(helper, false);
+    }
+
+    @GameTest(template = "empty", batch = "edelweissRedstone")
+    public static void edelweissRedstone(GameTestHelper helper) {
+        verifyEdelweissRitual(helper, true);
+    }
+
+    private static void verifyEdelweissRitual(GameTestHelper helper, boolean redstone) {
         var level = helper.getLevel();
         BlockPos center = helper.absolutePos(new BlockPos(1, 4, 1));
         BlockPos deskPos = center.below(3);
@@ -99,21 +112,98 @@ public class DyedreamDeskPlantGameTests {
         var snowGolem = EntityType.SNOW_GOLEM.create(level);
         var allay = EntityType.ALLAY.create(level);
         helper.assertTrue(snowGolem != null && allay != null, "仪式生物应可创建");
-        snowGolem.setPos(center.getX() + 0.5, center.getY(), center.getZ() + 0.5);
-        allay.setPos(center.getX() + 0.5, center.getY(), center.getZ() + 0.5);
+        snowGolem.setPos(center.west(7).getCenter());
+        allay.setPos(center.east(10).getCenter());
         level.addFreshEntity(snowGolem);
         level.addFreshEntity(allay);
         var player = new FakePlayer(level, new GameProfile(UUID.randomUUID(), "ritual-test"));
         player.setPos(center.getCenter());
         var hit = new BlockHitResult(Vec3.atCenterOf(center), Direction.UP, center, false);
         level.getBlockState(center).useItemOn(ItemStack.EMPTY, level, player, InteractionHand.MAIN_HAND, hit);
-        helper.assertTrue(level.getBlockState(center).isAir(), "雪绒花仪式应移除中心花");
+        helper.assertTrue(level.getBlockState(center).is(ModBlocks.EDELWEISS.get()), "悦灵在范围外时不应触发仪式");
+        allay.setPos(center.east(7).getCenter());
+        if (redstone) {
+            level.setBlockAndUpdate(center.north(), Blocks.REDSTONE_BLOCK.defaultBlockState());
+        } else {
+            level.getBlockState(center).useItemOn(ItemStack.EMPTY, level, player, InteractionHand.MAIN_HAND, hit);
+        }
+        helper.assertTrue(level.getBlockState(center).is(ModBlocks.NIPPY_EDELWEISS.get())
+                && level.getBlockEntity(center) != null, "雪绒花应原地转化并创建方块实体");
         for (BlockPos corner : corners)
-            helper.assertTrue(level.getBlockState(corner).isAir(), "雪绒花仪式应消耗四角植物");
-        helper.assertTrue(level.getBlockState(deskPos).isAir(), "默认配置应消耗染梦书桌");
-        helper.assertTrue(!level.getEntitiesOfClass(ItemEntity.class, new AABB(center).inflate(2),
-                item -> item.getItem().is(ModItems.NIPPY_EDELWEISS.get())).isEmpty(), "仪式应掉落凛冽雪绒花");
+            helper.assertTrue(level.getBlockState(corner).isAir(), "雪绒花仪式应消耗四周植物");
+        helper.assertTrue(level.getBlockState(deskPos).isAir() == Config.DESTROY_DESK_ON_EDELWEISS_CONVERSION.get(),
+                "雪绒花仪式应按配置消耗染梦书桌");
+        helper.assertTrue(level.getEntitiesOfClass(ItemEntity.class, new AABB(center).inflate(2),
+                item -> item.getItem().is(ModItems.NIPPY_EDELWEISS.get())).isEmpty(), "仪式不应额外掉落凛冽雪绒花");
+        snowGolem.discard();
+        allay.discard();
         helper.succeed();
+    }
+
+    @GameTest(template = "empty", batch = "dreamingLotusRitual")
+    public static void dreamingLotusRitual(GameTestHelper helper) {
+        verifyDreamingLotus(helper, helper.getLevel(), helper.absolutePos(new BlockPos(2, 18, 2)), true);
+        // GameTestServer 默认使用原版超平坦预设，加载染梦维度时再验证成功转化。
+        var dyedream = helper.getLevel().getServer().getLevel(DreamDimensionHelper.DYEDREAM_WORLD);
+        if (dyedream != null) {
+            BlockPos center = new BlockPos(8, dyedream.getMaxBuildHeight() - 8, 8);
+            verifyDreamingLotus(helper, dyedream, center, true);
+            verifyDreamingLotus(helper, dyedream, center, false);
+        }
+        helper.succeed();
+    }
+
+    private static void verifyDreamingLotus(GameTestHelper helper, ServerLevel level, BlockPos center, boolean redstone) {
+        BlockPos[] positions = {center.offset(-2, 0, -2), center.offset(2, 0, -2),
+                center.offset(2, 0, 2), center.offset(-2, 0, 2),
+                center.east(2), center.west(2), center.south(2), center.north(2)};
+        Block[] pattern = {ModBlocks.DYEDREAM_LILY_OF_THE_VALLEY.get(), ModBlocks.CLOUD_CROP.get(),
+                ModBlocks.PINK_MUSHROOM.get(), ModBlocks.LIGHT_BALL_CROP.get(),
+                ModBlocks.STEM_GRASS.get(), ModBlocks.STEM_GRASS.get(), ModBlocks.STEM_GRASS.get(), ModBlocks.STEM_GRASS.get()};
+        for (BlockPos pos : BlockPos.betweenClosed(center.offset(-2, -3, -2), center.offset(2, 1, 2)))
+            helper.assertTrue(level.isEmptyBlock(pos), "冶梦莲测试场地应为空 " + pos);
+        try {
+            for (int i = 0; i < positions.length; i++) {
+                level.setBlockAndUpdate(positions[i].below(), ModBlocks.DYEDREAM_GRASS_BLOCK.get().defaultBlockState());
+                level.setBlockAndUpdate(positions[i], pattern[i].defaultBlockState());
+            }
+            level.setBlockAndUpdate(center.below(), Blocks.DIRT.defaultBlockState());
+            DoublePlantBlock.placeAt(level, ModBlocks.DREAMING_LOTUS.get().defaultBlockState(), center, Block.UPDATE_ALL);
+            var player = new FakePlayer(level, new GameProfile(UUID.randomUUID(), "lotus-test"));
+            var hit = new BlockHitResult(center.above().getCenter(), Direction.UP, center.above(), false);
+            var result = level.getBlockState(center.above()).useItemOn(new ItemStack(Items.BONE_MEAL), level, player,
+                    InteractionHand.MAIN_HAND, hit);
+            helper.assertTrue(result == ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION,
+                    "缺少书桌时应放行骨粉交互");
+            level.setBlockAndUpdate(center.below(3), ModBlocks.DYEDREAM_DESK.get().defaultBlockState());
+            if (redstone) {
+                level.setBlockAndUpdate(center.north(), Blocks.REDSTONE_BLOCK.defaultBlockState());
+            } else {
+                level.getBlockState(center.above()).useWithoutItem(level, player, hit);
+            }
+            if (level.dimension() != DreamDimensionHelper.DYEDREAM_WORLD) {
+                helper.assertTrue(level.getBlockState(center).is(ModBlocks.DREAMING_LOTUS.get())
+                        && level.getBlockState(center.above()).is(ModBlocks.DREAMING_LOTUS.get()),
+                        "主世界中红石不应转化冶梦莲");
+                helper.assertTrue(level.getBlockState(center.below(3)).is(ModBlocks.DYEDREAM_DESK.get()),
+                        "维度不符时应保留书桌");
+                for (BlockPos pos : positions)
+                    helper.assertTrue(!level.isEmptyBlock(pos), "维度不符时应保留八株植物");
+                return;
+            }
+            for (DoubleBlockHalf half : DoubleBlockHalf.values()) {
+                var state = level.getBlockState(half == DoubleBlockHalf.LOWER ? center : center.above());
+                helper.assertTrue(state.is(ModBlocks.MISTY_DREAMING_LOTUS.get()) && state.getValue(DoublePlantBlock.HALF) == half,
+                        "转化后应保留迷梦冶梦莲的上下两半");
+            }
+            for (BlockPos pos : positions)
+                helper.assertTrue(level.isEmptyBlock(pos), "冶梦莲仪式应消耗八株植物");
+            helper.assertTrue(level.isEmptyBlock(center.below(3)) == Config.DESTROY_DESK_ON_DREAMING_LOTUS_CONVERSION.get(),
+                    "冶梦莲仪式应按配置消耗染梦书桌");
+        } finally {
+            for (BlockPos pos : BlockPos.betweenClosed(center.offset(-2, -3, -2), center.offset(2, 1, 2)))
+                level.setBlock(pos, Blocks.AIR.defaultBlockState(), Block.UPDATE_KNOWN_SHAPE);
+        }
     }
 
     @GameTest(template = "empty", batch = "pinkSingleGrowth")

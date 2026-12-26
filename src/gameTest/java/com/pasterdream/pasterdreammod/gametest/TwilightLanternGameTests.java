@@ -5,8 +5,8 @@ import com.pasterdream.pasterdreammod.event.ModWorldGenEvents.TwilightLanternPla
 import com.pasterdream.pasterdreammod.init.ModBlockEntities;
 import com.pasterdream.pasterdreammod.init.ModBlocks;
 import com.pasterdream.pasterdreammod.init.ModItems;
-import com.pasterdream.pasterdreammod.world.block.shadowbed.ShadowBedBlockEntity;
-import com.pasterdream.pasterdreammod.world.block.twilightlantern.TwilightLanternBlockEntity;
+import com.pasterdream.pasterdreammod.world.block.functionblock.shadowbed.ShadowBedBlockEntity;
+import com.pasterdream.pasterdreammod.world.block.functionblock.twilightlantern.TwilightLanternBlockEntity;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Vec3i;
 import net.minecraft.core.registries.BuiltInRegistries;

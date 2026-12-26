@@ -6,7 +6,7 @@ import com.pasterdream.pasterdreammod.init.ModBlocks;
 import com.pasterdream.pasterdreammod.init.ModDataComponents;
 import com.pasterdream.pasterdreammod.init.ModItems;
 import com.pasterdream.pasterdreammod.init.ModLootTables;
-import com.pasterdream.pasterdreammod.world.block.shadowbrazier.ShadowBrazierBlockEntity;
+import com.pasterdream.pasterdreammod.world.block.functionblock.shadowbrazier.ShadowBrazierBlockEntity;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;

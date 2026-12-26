@@ -77,7 +77,7 @@ TeleportHelper.resendActiveEffects(player); // helper/TeleportHelper.java
 ```
 
 - 同维度传送（`teleportTo` 目标 `ServerLevel == player.level()`）不触发重生包，无需补发
-- 已是跨维度调用点的参考：`event/PlayerEvents.java`（睡觉）、`world/wind/WindDirectionHandler.java`、`world/item/PaleBoneneedleItem.java`、`world/item/curio/CurioPassiveHandler.java`、`world/block/portal/DyedreamWorldPortalTeleporter.java`、`world/block/portal/DyedreamCrackBlock.java`、`world/block/twilightlantern/LampShadowWorldTeleporter.java`、`world/dimension/AaroncosArenaTeleporter.java`
+- 已是跨维度调用点的参考：`event/PlayerEvents.java`（睡觉）、`world/wind/WindDirectionHandler.java`、`world/item/PaleBoneneedleItem.java`、`world/item/curio/CurioPassiveHandler.java`、`world/block/functionblock/portal/dyedreamworldportal/DyedreamWorldPortalTeleporter.java`、`world/block/functionblock/portal/dyedreamcrack/DyedreamCrackBlock.java`、`world/block/functionblock/twilightlantern/LampShadowWorldTeleporter.java`、`world/dimension/AaroncosArenaTeleporter.java`
 
 ---
 

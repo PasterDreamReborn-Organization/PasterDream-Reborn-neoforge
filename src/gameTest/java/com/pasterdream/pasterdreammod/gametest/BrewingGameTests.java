@@ -3,7 +3,7 @@ package com.pasterdream.pasterdreammod.gametest;
 import com.pasterdream.pasterdreammod.PasterDreamMod;
 import com.pasterdream.pasterdreammod.init.ModItems;
 import com.pasterdream.pasterdreammod.init.ModPotions;
-import com.pasterdream.pasterdreammod.world.block.dreamcauldron.potion.VanillaBrewingAdapter;
+import com.pasterdream.pasterdreammod.world.block.machine.dreamcauldron.potion.VanillaBrewingAdapter;
 import net.minecraft.core.Holder;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.gametest.framework.GameTest;

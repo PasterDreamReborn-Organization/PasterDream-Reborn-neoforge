@@ -3,7 +3,7 @@ package com.pasterdream.pasterdreammod.gametest;
 import com.mojang.authlib.GameProfile;
 import com.pasterdream.pasterdreammod.PasterDreamMod;
 import com.pasterdream.pasterdreammod.init.ModBlocks;
-import com.pasterdream.pasterdreammod.world.block.BreakWindCurtainBlock;
+import com.pasterdream.pasterdreammod.world.block.functionblock.breakwindcurtain.BreakWindCurtainBlock;
 import net.minecraft.core.BlockPos;
 import net.minecraft.gametest.framework.GameTest;
 import net.minecraft.gametest.framework.GameTestHelper;
