@@ -3,16 +3,22 @@ package com.pasterdream.pasterdreammod.gametest;
 import com.pasterdream.pasterdreammod.PasterDreamMod;
 import com.pasterdream.pasterdreammod.init.ModBlockEntities;
 import com.pasterdream.pasterdreammod.init.ModBlocks;
+import com.pasterdream.pasterdreammod.init.ModEffects;
+import com.pasterdream.pasterdreammod.init.ModEntities;
 import com.pasterdream.pasterdreammod.init.ModItems;
+import com.pasterdream.pasterdreammod.world.entity.ShadowHandEntity;
 import com.pasterdream.pasterdreammod.worldgen.dimension.ModDimensionTypes;
 import com.pasterdream.pasterdreammod.worldgen.dimension.ModNoiseSettings;
 import com.pasterdream.pasterdreammod.worldgen.biome.ModBiomes;
+import net.minecraft.core.BlockPos;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.gametest.framework.GameTest;
 import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.resources.ResourceLocation;
+import net.minecraft.world.effect.MobEffectInstance;
+import net.minecraft.world.phys.AABB;
 import net.neoforged.neoforge.gametest.GameTestHolder;
 import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 
@@ -23,6 +29,36 @@ import java.util.List;
 public class AaroncosArenaGameTests {
     private static ResourceLocation id(String path) {
         return ResourceLocation.fromNamespaceAndPath(PasterDreamMod.MOD_ID, path);
+    }
+
+    @GameTest(template = "empty")
+    public static void silencedRightHandChecksLowHealthOnTick(GameTestHelper helper) {
+        var level = helper.getLevel();
+        var hand = ModEntities.AARONCOS_RIGHT_HAND.get().create(level);
+        BlockPos pos = helper.absolutePos(new BlockPos(3, 3, 3));
+        hand.moveTo(pos, 0, 0);
+        hand.spawnTick = 100;
+        hand.switchState = 1;
+        hand.addEffect(new MobEffectInstance(ModEffects.SHADOW_SILENCE, 100));
+        hand.setHealth(101);
+        hand.baseTick();
+        helper.assertTrue(!hand.bloodLock && !hand.hasBlackRain() && hand.hasEffect(ModEffects.SHADOW_SILENCE),
+                "生命值高于 100 时应保持沉默且未触发黑雨");
+        AABB area = new AABB(pos).inflate(5);
+        var existing = level.getEntitiesOfClass(ShadowHandEntity.class, area);
+        try {
+            hand.setHealth(100);
+            hand.baseTick();
+            helper.assertTrue(hand.bloodLock && !hand.hasEffect(ModEffects.SHADOW_SILENCE),
+                    "右手未经过受击回调也应在 100 生命值触发低血量阶段并解除沉默");
+            hand.enableBlackRain();
+            helper.assertTrue(hand.hasBlackRain(), "黑雨同步标记应可独立启用");
+        } finally {
+            for (var summon : level.getEntitiesOfClass(ShadowHandEntity.class, area)) {
+                if (!existing.contains(summon)) summon.discard();
+            }
+        }
+        helper.succeed();
     }
 
     @GameTest(template = "empty")
