@@ -876,8 +876,12 @@ public class ModEnUsLangProvider extends LanguageProvider {
         add("tooltip.pasterdream.dream_harp_of_wanderer.line4", "§7▪ §9Cooldown: 30s");
         add("tooltip.pasterdream.dream_harp_of_wanderer.line5", "§7▪ §4Melt Dream Energy Cost: 3");
         add(ModItems.LIGHT_BUTTERFLY_CURIO.get(), "Light Butterfly Curio");
-        add("tooltip.pasterdream.light_butterfly_curio.effect", "§7▪ §9Grants Night Vision in low light");
+        add("tooltip.pasterdream.light_butterfly_curio.mode.auto", "Night Vision Mode: Auto");
+        add("tooltip.pasterdream.light_butterfly_curio.mode.always_on", "Night Vision Mode: Always On");
+        add("tooltip.pasterdream.light_butterfly_curio.effect", "▪ Grants Night Vision only in low light while worn");
+        add("tooltip.pasterdream.light_butterfly_curio.effect.always_on", "▪ Grants continuous Night Vision while worn");
         add("tooltip.pasterdream.light_butterfly_curio.energy", "§7▪ §4Melt Dream Energy cost: 0.24/min");
+        add("tooltip.pasterdream.light_butterfly_curio.switch", "Right-click while holding to switch modes");
         add(ModItems.BRIGHT_BUTTERFLY_CURIO.get(), "Bright Butterfly Curio");
         add("tooltip.pasterdream.bright_butterfly_curio.effect.gamma", "§7▪ §9Grants Night Vision effect");
         add("tooltip.pasterdream.bright_butterfly_curio.effect.brightness", "§7▪ §9Greatly boosts screen brightness");

@@ -1,5 +1,6 @@
 package com.pasterdream.pasterdreammod.world.item.fluffywindalloy;
 
+import com.pasterdream.pasterdreammod.tag.ModBlockTags;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.particles.ParticleTypes;
@@ -227,11 +228,8 @@ public final class FluffyWindAlloyToolHelper {
 
     // ===== 锄 · 春风化雨 =====
 
-    private static final TagKey<Block> COMMON_CROPS =
-            TagKey.create(Registries.BLOCK, ResourceLocation.fromNamespaceAndPath("c", "crops"));
-
     public static boolean isCrop(BlockState state) {
-        return state.is(BlockTags.CROPS) || state.is(COMMON_CROPS);
+        return state.is(BlockTags.CROPS) || state.is(ModBlockTags.FORGE_CROPS);
     }
 
     /** 锄 · 收获：以打击点为中心采集 5×5 水平范围内的所有作物，掉落物被风卷到玩家身边 */

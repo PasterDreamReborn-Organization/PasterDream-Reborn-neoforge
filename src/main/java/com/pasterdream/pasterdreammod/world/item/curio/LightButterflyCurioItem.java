@@ -2,14 +2,19 @@ package com.pasterdream.pasterdreammod.world.item.curio;
 
 import com.pasterdream.pasterdreammod.capability.meltdreamenergy.MeltDreamEnergyHelper;
 import com.pasterdream.pasterdreammod.world.item.ModRarities;
-import net.minecraft.core.BlockPos;
+import net.minecraft.ChatFormatting;
+import net.minecraft.core.component.DataComponents;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.InteractionHand;
+import net.minecraft.world.InteractionResultHolder;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
+import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.TooltipFlag;
+import net.minecraft.world.item.component.CustomData;
 import net.minecraft.world.level.Level;
 import top.theillusivec4.curios.api.SlotContext;
 import top.theillusivec4.curios.api.type.capability.ICurioItem;
@@ -17,8 +22,36 @@ import top.theillusivec4.curios.api.type.capability.ICurioItem;
 import java.util.List;
 
 public class LightButterflyCurioItem extends Item implements ICurioItem {
+    private static final String TAG_ALWAYS_ON = "AlwaysOn";
+
     public LightButterflyCurioItem() {
         super(new Item.Properties().stacksTo(1).rarity(ModRarities.superior()));
+    }
+
+    private static boolean isAlwaysOn(ItemStack stack) {
+        return stack.getOrDefault(DataComponents.CUSTOM_DATA, CustomData.EMPTY).copyTag().getBoolean(TAG_ALWAYS_ON);
+    }
+
+    private static Component modeText(boolean alwaysOn) {
+        return Component.translatable(alwaysOn
+                ? "tooltip.pasterdream.light_butterfly_curio.mode.always_on"
+                : "tooltip.pasterdream.light_butterfly_curio.mode.auto")
+                .withStyle(ChatFormatting.AQUA);
+    }
+
+    @Override
+    public InteractionResultHolder<ItemStack> use(Level level, Player player, InteractionHand hand) {
+        ItemStack stack = player.getItemInHand(hand);
+        if (!level.isClientSide()) {
+            boolean alwaysOn = !isAlwaysOn(stack);
+            if (alwaysOn) {
+                CustomData.update(DataComponents.CUSTOM_DATA, stack, tag -> tag.putBoolean(TAG_ALWAYS_ON, true));
+            } else {
+                CustomData.update(DataComponents.CUSTOM_DATA, stack, tag -> tag.remove(TAG_ALWAYS_ON));
+            }
+            player.displayClientMessage(modeText(alwaysOn), true);
+        }
+        return InteractionResultHolder.sidedSuccess(stack, level.isClientSide());
     }
 
     @Override
@@ -29,7 +62,7 @@ public class LightButterflyCurioItem extends Item implements ICurioItem {
         var entity = slotContext.entity();
         if (entity.tickCount % 20 != 0) return;
 
-        if (level.getMaxLocalRawBrightness(BlockPos.containing(entity.getX(), entity.getY(), entity.getZ())) > 7) return;
+        if (!isAlwaysOn(stack) && level.getMaxLocalRawBrightness(entity.blockPosition()) > 7) return;
 
         if (entity instanceof ServerPlayer sp
                 && (sp.isCreative() || MeltDreamEnergyHelper.getPlayerMeltDreamEnergy(sp) >= 0.004)) {
@@ -42,7 +75,12 @@ public class LightButterflyCurioItem extends Item implements ICurioItem {
 
     @Override
     public void appendHoverText(ItemStack stack, TooltipContext context, List<Component> list, TooltipFlag flag) {
-        list.add(Component.translatable("tooltip.pasterdream.light_butterfly_curio.effect"));
+        boolean alwaysOn = isAlwaysOn(stack);
+        list.add(modeText(alwaysOn));
+        list.add(Component.translatable(alwaysOn
+                ? "tooltip.pasterdream.light_butterfly_curio.effect.always_on"
+                : "tooltip.pasterdream.light_butterfly_curio.effect").withStyle(ChatFormatting.BLUE));
         list.add(Component.translatable("tooltip.pasterdream.light_butterfly_curio.energy"));
+        list.add(Component.translatable("tooltip.pasterdream.light_butterfly_curio.switch").withStyle(ChatFormatting.GRAY));
     }
 }

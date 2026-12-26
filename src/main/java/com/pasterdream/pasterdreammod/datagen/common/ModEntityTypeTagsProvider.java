@@ -41,8 +41,8 @@ public class ModEntityTypeTagsProvider extends EntityTypeTagsProvider {
                 .add(ModEntities.AARONCOS_RIGHT_HAND.get())
                 .add(ModEntities.NAMELESS.get());
 
-        tag(TagKey.create(Registries.ENTITY_TYPE, ResourceLocation.fromNamespaceAndPath(PasterDreamMod.MOD_ID, "shadow_dungeon_mob")))
-            .addTag(TagKey.create(Registries.ENTITY_TYPE, ResourceLocation.fromNamespaceAndPath(PasterDreamMod.MOD_ID, "shadow_mob")))
+        tag(ModEntityTypeTags.SHADOW_DUNGEON_MOB)
+            .addTag(ModEntityTypeTags.SHADOW_MOB)
             .add(EntityType.SILVERFISH);
 
         tag(EntityTypeTags.SKELETONS)

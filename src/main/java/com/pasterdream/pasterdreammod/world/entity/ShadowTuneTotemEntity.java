@@ -3,6 +3,7 @@ package com.pasterdream.pasterdreammod.world.entity;
 import com.pasterdream.pasterdreammod.init.ModEffects;
 import com.pasterdream.pasterdreammod.init.ModEntities;
 import com.pasterdream.pasterdreammod.init.ModParticleTypes;
+import com.pasterdream.pasterdreammod.tag.ModEntityTypeTags;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.nbt.CompoundTag;
@@ -42,9 +43,6 @@ public class ShadowTuneTotemEntity extends Monster implements GeoEntity {
     private final AnimatableInstanceCache cache = GeckoLibUtil.createInstanceCache(this);
     public String animationprocedure = "empty";
     private int lifeTicks = 0;
-
-    private static final TagKey<EntityType<?>> SHADOW_MOB = TagKey.create(Registries.ENTITY_TYPE, ResourceLocation.fromNamespaceAndPath("pasterdream", "shadow_mob"));
-    private static final TagKey<EntityType<?>> SPECIAL_ENTITY = TagKey.create(Registries.ENTITY_TYPE, ResourceLocation.fromNamespaceAndPath("pasterdream", "special_entity_tag"));
 
     public ShadowTuneTotemEntity(EntityType<ShadowTuneTotemEntity> type, Level world) {
         super(type, world);
@@ -128,7 +126,7 @@ public class ShadowTuneTotemEntity extends Monster implements GeoEntity {
                     List<LivingEntity> entities = level().getEntitiesOfClass(LivingEntity.class,
                             new AABB(center, center).inflate(49.5), e -> true);
                     for (LivingEntity target : entities) {
-                        if (!target.getType().is(SPECIAL_ENTITY) && !target.getType().is(SHADOW_MOB)
+                        if (!target.getType().is(ModEntityTypeTags.SPECIAL_ENTITY) && !target.getType().is(ModEntityTypeTags.SHADOW_MOB)
                                 && !(target instanceof Player player && (player.isCreative() || player.isSpectator()))) {
                             target.addEffect(new MobEffectInstance(MobEffects.DARKNESS, 200, 0));
                             target.hurt(new DamageSource(level().registryAccess()

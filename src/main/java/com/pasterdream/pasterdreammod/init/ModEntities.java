@@ -1,7 +1,7 @@
 package com.pasterdream.pasterdreammod.init;
 
-import com.pasterdream.pasterdreammod.world.entity.AaroncosLeftHandEntity;
-import com.pasterdream.pasterdreammod.world.entity.AaroncosRightHandEntity;
+import com.pasterdream.pasterdreammod.world.entity.aaroncos.AaroncosLeftHandEntity;
+import com.pasterdream.pasterdreammod.world.entity.aaroncos.AaroncosRightHandEntity;
 import com.pasterdream.pasterdreammod.world.entity.ShadowHandEntity;
 import com.pasterdream.pasterdreammod.world.entity.ShadowGolemEntity;
 import com.pasterdream.pasterdreammod.world.entity.ShadowMagicballEntity;

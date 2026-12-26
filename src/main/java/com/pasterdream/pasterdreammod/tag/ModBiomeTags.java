@@ -74,7 +74,7 @@ public final class ModBiomeTags {
     // ===== 风之旅途群系标签 =====
     public static final TagKey<Biome> WIND_JOURNEY_WORLD_BIOME = create("wind_journey_world_biome");
 
-    private static TagKey<Biome> create(String path) {
+    public static TagKey<Biome> create(String path) {
         return TagKey.create(Registries.BIOME,
                 ResourceLocation.fromNamespaceAndPath(PasterDreamMod.MOD_ID, path));
     }

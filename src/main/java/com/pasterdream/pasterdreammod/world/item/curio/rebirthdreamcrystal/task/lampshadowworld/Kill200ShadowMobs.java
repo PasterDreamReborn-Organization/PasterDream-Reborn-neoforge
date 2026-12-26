@@ -1,6 +1,7 @@
 package com.pasterdream.pasterdreammod.world.item.curio.rebirthdreamcrystal.task.lampshadowworld;
 
 import com.pasterdream.pasterdreammod.PasterDreamMod;
+import com.pasterdream.pasterdreammod.tag.ModEntityTypeTags;
 import com.pasterdream.pasterdreammod.world.item.curio.rebirthdreamcrystal.task.IPasterDreamSingleTask;
 import net.minecraft.core.Holder;
 import net.minecraft.core.HolderSet;
@@ -37,7 +38,7 @@ public class Kill200ShadowMobs implements IPasterDreamSingleTask
         if(player instanceof ServerPlayer serverPlayer)
         {
             // NeoForge 1.21.1 无 ITag 视图，改由原版注册表的命名标签查询同一份数据包标签
-            TagKey<EntityType<?>> shadowMobTag = TagKey.create(Registries.ENTITY_TYPE, ResourceLocation.fromNamespaceAndPath(PasterDreamMod.MOD_ID, "shadow_mob"));
+            TagKey<EntityType<?>> shadowMobTag = ModEntityTypeTags.SHADOW_MOB;
             Optional<HolderSet.Named<EntityType<?>>> shadowMobTagContent = BuiltInRegistries.ENTITY_TYPE.getTag(shadowMobTag);
 
             if(shadowMobTagContent.isPresent())
