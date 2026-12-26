@@ -51,7 +51,8 @@
     "LevelRendererMixin",
     "FogRendererMixin",
     "GuiPortalOverlayMixin",
-    "PatchouliBookEntryMixin"
+    "PatchouliBookEntryMixin",
+    "WorldListEntryMixin"
   ],
   "injectors": {
     "defaultRequire": 1

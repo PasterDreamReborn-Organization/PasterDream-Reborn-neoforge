@@ -25,6 +25,7 @@ public class MeltDreamEnergyTank {
         var client = Minecraft.getInstance();
         var player = client.player;
         if (player == null || client.options.hideGui) return;
+        if (player.isSpectator() && !PasterDreamClientConfig.MELT_DREAM_ENERGY_BAR_SHOW_IN_SPECTATOR.get()) return;
 
         var energy = player.getData(ModAttachments.MELT_DREAM_ENERGY);
         double value = energy.getMeltDreamEnergy();

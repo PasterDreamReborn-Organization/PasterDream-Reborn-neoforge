@@ -1,5 +1,6 @@
 package com.pasterdream.pasterdreammod.config;
 
+import com.pasterdream.pasterdreammod.PasterDreamMod;
 import net.neoforged.neoforge.common.ModConfigSpec;
 
 /**
@@ -12,8 +13,53 @@ public class PasterDreamClientConfig {
     private static final ModConfigSpec.Builder BUILDER = new ModConfigSpec.Builder();
 
     public static final ModConfigSpec.BooleanValue LOADING_GUI_TIPS = BUILDER
-            .comment("在加载界面时会弹出帕斯特之梦的tips 默认：true")
+            .comment("在普通加载页面的角落显示提示，默认开启。")
             .define("loading_gui_tips", true);
+
+    public enum LoadingTipPosition {
+        TOP_LEFT, TOP_RIGHT, BOTTOM_LEFT, BOTTOM_RIGHT;
+
+        public boolean isRight() {
+            return this == TOP_RIGHT || this == BOTTOM_RIGHT;
+        }
+
+        public boolean isBottom() {
+            return this == BOTTOM_LEFT || this == BOTTOM_RIGHT;
+        }
+    }
+
+    public static final ModConfigSpec.EnumValue<LoadingTipPosition> LOADING_GUI_TIPS_POSITION = BUILDER
+            .comment("普通加载提示位置：TOP_LEFT 左上角，TOP_RIGHT 右上角，BOTTOM_LEFT 左下角（默认），BOTTOM_RIGHT 右下角。专属页面提示固定居中。")
+            .defineEnum("loading_gui_tips_position", LoadingTipPosition.BOTTOM_LEFT);
+
+    public static final ModConfigSpec.BooleanValue DIMENSION_LOADING_SCREEN = BUILDER
+            .comment("进入帕斯特之梦的四个维度，或从梦境返回主世界时使用专属加载页面。关闭后恢复原版页面。")
+            .define("dimension_loading_screen", true);
+    public static final ModConfigSpec.BooleanValue DIMENSION_LOADING_TIPS = BUILDER
+            .comment("在专属加载页面的标题下方居中显示提示，默认开启。关闭提示不影响背景和标题动画。")
+            .define("dimension_loading_tips", true);
+    public static final ModConfigSpec.IntValue DIMENSION_TITLE_DELAY = BUILDER
+            .comment("专属页面显示 PASTER DREAM 的时间（毫秒）。加载完成会立即进入世界。")
+            .defineInRange("dimension_title_delay_ms", 700, 0, 30000);
+    public static final ModConfigSpec.IntValue DIMENSION_TITLE_FADE = BUILDER
+            .comment("模组标题渐变为英文维度名的时间（毫秒），0 为直接切换。")
+            .defineInRange("dimension_title_fade_ms", 650, 0, 30000);
+    public static final ModConfigSpec.ConfigValue<String> DYEDREAM_BACKGROUND =
+            loadingBackground("dyedream_world", "染梦世界（雕纹染梦砂岩侧面）", "chiseled_dyedream_sandstone");
+    public static final ModConfigSpec.ConfigValue<String> LAMP_SHADOW_BACKGROUND =
+            loadingBackground("lamp_shadow_world", "灯影之下（阴影菌核）", "shadow_stem");
+    public static final ModConfigSpec.ConfigValue<String> AARONCOS_ARENA_BACKGROUND =
+            loadingBackground("aaroncos_arena_world", "亚伦柯斯竞技场（雕纹暗影地牢石砖侧面）", "chiseled_shadow_dungeon_bricks_side");
+    public static final ModConfigSpec.ConfigValue<String> WIND_JOURNEY_BACKGROUND =
+            loadingBackground("wind_journey_world", "风之旅途（雕纹白砂岩侧面）", "chiseled_white_sandstone");
+    public static final ModConfigSpec.ConfigValue<String> REALITY_BACKGROUND = BUILDER
+            .comment("从梦境返回主世界时的 REALITY 背景。填写方块图集纹理 ID，找不到时使用原版泥土。")
+            .define("reality_background", "minecraft:block/dirt");
+
+    private static ModConfigSpec.ConfigValue<String> loadingBackground(String dimension, String description, String texture) {
+        return BUILDER.comment(description + "加载背景。填写方块图集纹理，如 minecraft:block/dirt，不含 textures/ 和 .png。找不到时使用默认纹理。")
+                .define(dimension + "_background", PasterDreamMod.MOD_ID + ":block/" + texture);
+    }
 
     // === 融梦能量条 HUD 位置（预设1：左下角） ===
     public static final ModConfigSpec.IntValue MELT_DREAM_ENERGY_BAR_X = BUILDER
@@ -30,9 +76,12 @@ public class PasterDreamClientConfig {
     public static final ModConfigSpec.BooleanValue MELT_DREAM_ENERGY_BAR_TEXT_CENTERED = BUILDER
             .comment("融梦能量条数值是否居中在bar正中央，默认 false（在bar上方）")
             .define("meltDreamEnergyBarTextCentered", false);
+    public static final ModConfigSpec.BooleanValue MELT_DREAM_ENERGY_BAR_SHOW_IN_SPECTATOR = BUILDER
+            .comment("旁观模式下是否允许显示融梦能量条，默认 false。开启后沿用下方显示规则。")
+            .define("meltDreamEnergyBarShowInSpectator", false);
     public static final ModConfigSpec.BooleanValue MELT_DREAM_ENERGY_BAR_ALWAYS_SHOW = BUILDER
-            .comment("融梦能量条是否常态显示，默认 true。设为 false 时以下两项生效")
-            .define("meltDreamEnergyBarAlwaysShow", true);
+            .comment("融梦能量条是否常态显示，默认 false 以下两项生效")
+            .define("meltDreamEnergyBarAlwaysShow", false);
     public static final ModConfigSpec.BooleanValue MELT_DREAM_ENERGY_BAR_SHOW_ON_CHANGE = BUILDER
             .comment("融梦能量条：数值变化时显示（仅 alwaysShow=false 时生效），默认 true")
             .define("meltDreamEnergyBarShowOnChange", true);
@@ -64,8 +113,17 @@ public class PasterDreamClientConfig {
             .define("sanBarPreset1SneakPrecise", false);
 
     public static final ModConfigSpec.BooleanValue SAN_BAR_PRESET1_SNEAK_SHOW_BAR = BUILDER
-            .comment("精神值条预设1：是否仅在下蹲时显示SAN条，默认 false（始终显示）")
-            .define("sanBarPreset1SneakShowBar", false);
+            .comment("精神值条预设1：下蹲时显示，默认 true。下蹲显示和变化显示均关闭时常驻。")
+            .define("sanBarPreset1SneakShowBar", true);
+    public static final ModConfigSpec.BooleanValue SAN_BAR_PRESET1_SHOW_ON_CHANGE = BUILDER
+            .comment("精神值条预设1：累计变化量达到阈值时自动显示，无需下蹲，默认 true。")
+            .define("sanBarPreset1ShowOnChange", true);
+    public static final ModConfigSpec.IntValue SAN_BAR_PRESET1_CHANGE_DISPLAY_TICKS = BUILDER
+            .comment("精神值条预设1：开启变化显示时，每次达到阈值后显示的 tick 数，默认 100（5 秒）。再次达到阈值会重新计时。")
+            .defineInRange("sanBarPreset1ChangeDisplayTicks", 100, 1, Integer.MAX_VALUE);
+    public static final ModConfigSpec.DoubleValue SAN_BAR_PRESET1_CHANGE_THRESHOLD = BUILDER
+            .comment("精神值条预设1：开启变化显示时，触发一次显示所需的累计精神值变化量，默认 1.5。增加和减少均按绝对值累计。")
+            .defineInRange("sanBarPreset1ChangeThreshold", 1.5, 0.0001, Double.MAX_VALUE);
 
     public static final ModConfigSpec.IntValue SAN_BAR_PRESET1_DECIMAL_PLACES = BUILDER
             .comment("精神值条预设1：数值小数位数（0~4），默认 4")
