@@ -1,6 +1,7 @@
 package com.pasterdream.pasterdreammod.compat.jei.dreamcauldronrecipe;
 
 import com.pasterdream.pasterdreammod.Config;
+import com.pasterdream.pasterdreammod.PasterDreamMod;
 import com.pasterdream.pasterdreammod.init.ModFluids;
 import com.pasterdream.pasterdreammod.helper.pasterdreamingredient.FluidIngredient;
 import com.pasterdream.pasterdreammod.helper.pasterdreamingredient.ItemIngredient;
@@ -13,6 +14,7 @@ import com.pasterdream.pasterdreammod.world.item.fluidcontainer.elixirbottle.Eli
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.ListTag;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
@@ -37,7 +39,7 @@ public final class CauldronBrewRecipeCatalog
             if (catalyst.isEmpty()) continue;
             var brew = VanillaBrewingAdapter.brew(level, catalyst, VanillaBrewingAdapter.Enhance.NONE);
             if (brew.status() != VanillaBrewingAdapter.BrewStatus.OK) continue;
-            recipes.add(build(List.of(), List.of(
+            recipes.add(build(id("cauldron_potion/brew/" + registryStem(item)), List.of(), List.of(
                     ItemIngredient.of(CauldronPotionTags.BASE, 1),
                     ItemIngredient.of(item, 1),
                     ItemIngredient.of(CauldronPotionTags.ENHANCE, 1)),
@@ -49,7 +51,7 @@ public final class CauldronBrewRecipeCatalog
         if (speed.status() == VanillaBrewingAdapter.BrewStatus.OK
                 && strength.status() == VanillaBrewingAdapter.BrewStatus.OK)
         {
-            recipes.add(build(List.of(
+            recipes.add(build(id("cauldron_potion/fuse"), List.of(
                     FluidIngredient.of(CauldronPotionFluidTags.SPRING, CauldronPotionModule.SPRING_MB),
                     FluidIngredient.of(CauldronPotionFluidTags.POTION, CauldronPotionModule.DRINK_MB,
                             legacyEffects(speed.effects()))),
@@ -58,7 +60,7 @@ public final class CauldronBrewRecipeCatalog
                             ItemIngredient.of(CauldronPotionTags.ENHANCE, 1)),
                     CauldronPotionModule.DRINK_MB + CauldronPotionModule.FUSE_ADD_MB,
                     merge(speed.effects(), strength.effects())));
-            recipes.add(build(List.of(
+            recipes.add(build(id("cauldron_potion/blend"), List.of(
                     FluidIngredient.of(CauldronPotionFluidTags.SPRING, CauldronPotionModule.SPRING_MB),
                     FluidIngredient.of(CauldronPotionFluidTags.POTION, CauldronPotionModule.DRINK_MB,
                             legacyEffects(speed.effects()))),
@@ -67,13 +69,24 @@ public final class CauldronBrewRecipeCatalog
         return recipes;
     }
 
-    private static DreamCauldronJEIRecipe build(List<FluidIngredient> fluidInputs,
+    private static DreamCauldronJEIRecipe build(ResourceLocation recipeId, List<FluidIngredient> fluidInputs,
                                                  List<ItemIngredient> itemInputs, int amount,
                                                  List<MobEffectInstance> effects)
     {
-        return new DreamCauldronJEIRecipe(fluidInputs, itemInputs,
+        return new DreamCauldronJEIRecipe(recipeId, fluidInputs, itemInputs,
                 List.of(FluidIngredient.of(ModFluids.POTION.get(), amount, legacyEffects(effects))),
                 ElixirBottleWithFluidNBTBuilder.builder(PotionEffectCodec.createPotionFluid(1000, effects)));
+    }
+
+    private static ResourceLocation id(String path)
+    {
+        return ResourceLocation.fromNamespaceAndPath(PasterDreamMod.MOD_ID, path);
+    }
+
+    private static String registryStem(Item item)
+    {
+        ResourceLocation key = BuiltInRegistries.ITEM.getKey(item);
+        return key == null ? "unknown" : key.getNamespace() + "_" + key.getPath();
     }
 
     private static CompoundTag legacyEffects(List<MobEffectInstance> effects)

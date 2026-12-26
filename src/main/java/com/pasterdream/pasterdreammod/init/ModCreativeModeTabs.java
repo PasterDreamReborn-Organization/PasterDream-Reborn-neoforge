@@ -19,6 +19,7 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.effect.MobEffect;
 import net.minecraft.world.item.CreativeModeTab;
+import net.minecraft.world.level.material.FlowingFluid;
 import net.minecraft.world.level.material.Fluid;
 import net.minecraft.world.level.material.Fluids;
 import net.neoforged.neoforge.fluids.FluidStack;
@@ -237,8 +238,8 @@ public class ModCreativeModeTabs {
                                 }
                                 output.accept(ElixirBottleWithFluidNBTBuilder.builder(PotionHelper.createNBTPotion(allEffectList, 1000)));
                             }
-                                else
-                                if (fluid != Fluids.EMPTY)
+                            else
+                                if (fluid != Fluids.EMPTY && !(fluid instanceof FlowingFluid flowingFluid && flowingFluid.getSource() != fluid))
                                 {
                                     output.accept(ElixirBottleWithFluidNBTBuilder.builder(new FluidStack(fluid, 1000)));
                                 }
