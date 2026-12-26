@@ -12,6 +12,10 @@ import net.neoforged.neoforge.common.ModConfigSpec;
 public class PasterDreamClientConfig {
     private static final ModConfigSpec.Builder BUILDER = new ModConfigSpec.Builder();
 
+    public static final ModConfigSpec.BooleanValue CUSTOM_ARROW_TRAILS = BUILDER
+            .comment("显示自定义箭矢的拖尾，默认开启。关闭后仍保留箭矢自身的粒子效果。")
+            .define("custom_arrow_trails", true);
+
     public static final ModConfigSpec.BooleanValue LOADING_GUI_TIPS = BUILDER
             .comment("在普通加载页面的角落显示提示，默认开启。")
             .define("loading_gui_tips", true);
