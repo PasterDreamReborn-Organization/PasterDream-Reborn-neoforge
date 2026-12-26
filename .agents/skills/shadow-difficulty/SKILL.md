@@ -49,6 +49,7 @@ description: 调整或排查暗影难度分级、玩家覆盖、gamerule、暗�
 
 | 用途 | 路径 |
 |------|------|
+| BOSS 单次限伤 | `ShadowDifficultyHelper.getBossDamageCapMultiplier()`，见[独立倍率与档位](../../../document/rule/program/暗影难度系统.md#boss-限伤倍率) |
 | 难度查询核心 | `helper/ShadowDifficultyHelper.java` |
 | 配置项 | `Config.java` |
 | gamerule 注册 | `init/ModGameRules.java` |

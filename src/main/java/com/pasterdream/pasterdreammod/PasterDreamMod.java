@@ -183,6 +183,7 @@ public class PasterDreamMod {
         // 网络框架由 ModNetwork 的 @EventBusSubscriber 自行注册（RegisterPayloadHandlersEvent）
 
         // ---- 配置文件 ----
+        modEventBus.addListener(Config::loadBossLimits);
         modContainer.registerConfig(ModConfig.Type.COMMON, Config.SPEC);
         modContainer.registerConfig(ModConfig.Type.CLIENT, PasterDreamClientConfig.SPEC, "PasterDream-Client.toml");
     }
