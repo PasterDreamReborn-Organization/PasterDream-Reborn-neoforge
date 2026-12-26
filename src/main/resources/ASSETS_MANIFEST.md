@@ -32,6 +32,7 @@ textures/block/dyedream_bud_block.png
 textures/block/dyedream_desk.png
 textures/block/dyedream_door_bottom.png
 textures/block/dyedream_door_top.png
+textures/block/dyedream_lantern.png
 textures/block/dyedream_log.png
 textures/block/dyedream_log_top.png
 textures/block/dyedream_planks.png
@@ -149,7 +150,6 @@ textures/block/calcite_lapis_ore.png
 textures/block/calcite_redstone_ore.png
 textures/block/chiseled_dyedream_sandstone.png
 textures/block/cut_dyedream_sandstone.png
-textures/block/congeal_wind_iron_chain.png
 textures/block/congeal_wind_iron_lantern.png
 textures/block/congeal_wind_iron_pressure_plate.png
 textures/block/congeal_wind_iron_trapdoor.png
@@ -185,6 +185,11 @@ textures/block/white_sandstone.png
 textures/block/white_sandstone_bottom.png
 textures/block/white_sandstone_top.png
 textures/block/wind_moor_sapling.png
+textures/color_palettes/chain.png
+textures/color_palettes/congeal_wind_iron_chain.png
+textures/color_palettes/congeal_wind_iron_chain_block.png
+textures/color_palettes/titanium_chain.png
+textures/color_palettes/titanium_chain_block.png
 textures/entities/boat/dyedream.png
 textures/entities/chest_boat/dyedream.png
 textures/entities/kusanagi_venom_stinger.png
@@ -222,6 +227,7 @@ textures/item/dream_train_ticket.png
 textures/item/dyedream_boat.png
 textures/item/dyedream_chest_boat.png
 textures/item/dyedream_hanging_sign.png
+textures/item/dyedream_lantern.png
 textures/item/dyedream_sign.png
 textures/item/dyedream_broken_note.png
 textures/item/dyedream_unknown_note.png
@@ -336,6 +342,8 @@ textures/item/gun_mu.png
 textures/item/shuo_de_dao_li.png
 textures/item/use_guide.png
 textures/environment/black_rain.png
+textures/block/lumen_torch.png
+textures/particle/lumen_spark.png
 ```
 
 ---

@@ -9,6 +9,7 @@ import com.pasterdream.pasterdreammod.world.block.SlumberPalmWallBlock;
 import com.pasterdream.pasterdreammod.world.block.portal.DyedreamWorldPortalBlock;
 import net.minecraft.core.Direction;
 import net.minecraft.data.PackOutput;
+import net.minecraft.server.packs.PackType;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.DoublePlantBlock;
 import net.minecraft.world.level.block.state.properties.DoubleBlockHalf;
@@ -31,6 +32,7 @@ import net.minecraft.world.level.block.SnowyDirtBlock;
 import net.minecraft.world.level.block.StairBlock;
 import net.minecraft.world.level.block.TrapDoorBlock;
 import net.minecraft.world.level.block.WallBlock;
+import net.minecraft.world.level.block.WallTorchBlock;
 import net.minecraft.world.level.block.state.properties.DripstoneThickness;
 import net.neoforged.neoforge.client.model.generators.BlockStateProvider;
 import net.neoforged.neoforge.client.model.generators.ConfiguredModel;
@@ -38,8 +40,11 @@ import net.neoforged.neoforge.client.model.generators.ModelFile;
 import net.neoforged.neoforge.common.data.ExistingFileHelper;
 
 public class ModBlockStateProvider extends BlockStateProvider {
+    private final ExistingFileHelper existingFileHelper;
+
     public ModBlockStateProvider(PackOutput output, ExistingFileHelper existingFileHelper) {
         super(output, PasterDreamMod.MOD_ID, existingFileHelper);
+        this.existingFileHelper = existingFileHelper;
     }
 
     @Override
@@ -321,7 +326,6 @@ public class ModBlockStateProvider extends BlockStateProvider {
         getVariantBuilder(ModBlocks.DYEDREAM_LANTERN.get())
                 .partialState().with(LanternBlock.HANGING, false).modelForState().modelFile(lanternStanding).addModel()
                 .partialState().with(LanternBlock.HANGING, true).modelForState().modelFile(lanternHanging).addModel();
-        simpleBlockItem(ModBlocks.DYEDREAM_LANTERN.get(), lanternStanding);
 
         // ===== 鍐版櫠宀╀笌鍐板噷鏅惰娊 =====
         simpleBlockWithItem(ModBlocks.ICE_STONE.get(), cubeAll(ModBlocks.ICE_STONE.get()));
@@ -357,6 +361,7 @@ public class ModBlockStateProvider extends BlockStateProvider {
         simpleBlockWithItem(ModBlocks.DEEPSLATE_TITANIUM_ORE.get(), cubeAll(ModBlocks.DEEPSLATE_TITANIUM_ORE.get()));
         simpleBlockWithItem(ModBlocks.RAW_TITANIUM_BLOCK.get(), cubeAll(ModBlocks.RAW_TITANIUM_BLOCK.get()));
         simpleBlockWithItem(ModBlocks.TITANIUM_BLOCK.get(), cubeAll(ModBlocks.TITANIUM_BLOCK.get()));
+        chainBlock(ModBlocks.TITANIUM_CHAIN);
         simpleBlockWithItem(ModBlocks.MOLTEN_GOLD_ORE.get(), cubeAll(ModBlocks.MOLTEN_GOLD_ORE.get()));
         simpleBlockWithItem(ModBlocks.SOUL_ORE.get(), cubeAll(ModBlocks.SOUL_ORE.get()));
         simpleBlockWithItem(ModBlocks.MOLTEN_GOLD_BLOCK.get(), cubeAll(ModBlocks.MOLTEN_GOLD_BLOCK.get()));
@@ -647,6 +652,19 @@ public class ModBlockStateProvider extends BlockStateProvider {
         simpleBlock(ModBlocks.FOURLEAF_CLOVER.get(), models().getExistingFile(modLoc("block/fourleaf_clover")));
         var light_ball = models().cross(ModBlocks.LIGHT_BALL.getId().getPath(), blockTexture(ModBlocks.LIGHT_BALL.get())).renderType("cutout");
         simpleBlock(ModBlocks.LIGHT_BALL.get(),light_ball);
+        // 与红石火把共用原版立地和贴墙模板，火把头的轮廓由贴图控制。
+        var torchTexture = blockTexture(ModBlocks.LUMEN_TORCH.get());
+        simpleBlock(ModBlocks.LUMEN_TORCH.get(), models()
+                .withExistingParent(ModBlocks.LUMEN_TORCH.getId().getPath(), mcLoc("block/template_torch"))
+                .texture("torch", torchTexture).renderType("cutout"));
+        var wallTorch = models()
+                .withExistingParent(ModBlocks.LUMEN_WALL_TORCH.getId().getPath(), mcLoc("block/template_torch_wall"))
+                .texture("torch", torchTexture).renderType("cutout");
+        getVariantBuilder(ModBlocks.LUMEN_WALL_TORCH.get()).forAllStates(state -> {
+            Direction facing = state.getValue(WallTorchBlock.FACING);
+            return ConfiguredModel.builder().modelFile(wallTorch)
+                    .rotationY(((int) facing.toYRot() + 90) % 360).build();
+        });
 
         // 灏忕煶瀛?
         var pebbleModel = models().getExistingFile(modLoc("block/pebble"));
@@ -835,11 +853,7 @@ public class ModBlockStateProvider extends BlockStateProvider {
         getVariantBuilder(ModBlocks.CONGEAL_WIND_IRON_LANTERN.get())
                 .partialState().with(LanternBlock.HANGING, false).modelForState().modelFile(congealWindIronLanternStanding).addModel()
                 .partialState().with(LanternBlock.HANGING, true).modelForState().modelFile(congealWindIronLanternHanging).addModel();
-        // 凝风铁锁链模型为手写资源：assets/pasterdream/models/block/congeal_wind_iron_chain.json
-        getVariantBuilder(ModBlocks.CONGEAL_WIND_IRON_CHAIN.get())
-                .partialState().with(ChainBlock.AXIS, Direction.Axis.X).modelForState().modelFile(new ModelFile.UncheckedModelFile(modLoc("block/congeal_wind_iron_chain"))).rotationX(90).rotationY(90).addModel()
-                .partialState().with(ChainBlock.AXIS, Direction.Axis.Y).modelForState().modelFile(new ModelFile.UncheckedModelFile(modLoc("block/congeal_wind_iron_chain"))).addModel()
-                .partialState().with(ChainBlock.AXIS, Direction.Axis.Z).modelForState().modelFile(new ModelFile.UncheckedModelFile(modLoc("block/congeal_wind_iron_chain"))).rotationX(90).addModel();
+        chainBlock(ModBlocks.CONGEAL_WIND_IRON_CHAIN);
         trapdoorBlockWithRenderType((TrapDoorBlock) ModBlocks.CONGEAL_WIND_IRON_TRAPDOOR.get(),
                 modLoc("block/congeal_wind_iron_trapdoor"),
                 true,
@@ -1006,6 +1020,21 @@ public class ModBlockStateProvider extends BlockStateProvider {
                 .texture("particle", modLoc("block/shadow_bookshelf_top"));
         horizontalBlock(block.get(), model);
         simpleBlockItem(block.get(), model);
+    }
+
+    private void chainBlock(net.neoforged.neoforge.registries.DeferredBlock<Block> chain) {
+        // 方块调色板与灯笼挂环对色，链环排列由原版图集纹理决定。
+        String name = chain.getId().getPath();
+        var sprite = mcLoc("block/chain_" + PasterDreamMod.MOD_ID + "_" + name);
+        existingFileHelper.trackGenerated(sprite, PackType.CLIENT_RESOURCES, ".png", "textures");
+        var model = models().withExistingParent(name, mcLoc("block/chain"))
+                .texture("all", sprite)
+                .texture("particle", "#all")
+                .renderType("cutout");
+        getVariantBuilder(chain.get())
+                .partialState().with(ChainBlock.AXIS, Direction.Axis.X).modelForState().modelFile(model).rotationX(90).rotationY(90).addModel()
+                .partialState().with(ChainBlock.AXIS, Direction.Axis.Y).modelForState().modelFile(model).addModel()
+                .partialState().with(ChainBlock.AXIS, Direction.Axis.Z).modelForState().modelFile(model).rotationX(90).addModel();
     }
 
     private void simpleBuildingFamily(net.neoforged.neoforge.registries.DeferredBlock<?> base,

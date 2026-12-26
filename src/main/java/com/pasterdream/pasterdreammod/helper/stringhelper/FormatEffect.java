@@ -11,7 +11,6 @@ public class FormatEffect
     public static Component formate(MobEffectInstance instance)
     {
         MutableComponent mutableComponent = Component.empty()
-                .append(Component.literal("· "))
                 .append(Component.translatable(instance.getEffect().value().getDescriptionId()))
                 .withStyle(instance.getEffect().value().getCategory().getTooltipFormatting());
 

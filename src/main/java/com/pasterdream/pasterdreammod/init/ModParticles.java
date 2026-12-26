@@ -8,6 +8,7 @@ import com.pasterdream.pasterdreammod.client.particle.Dust0Particle;
 import com.pasterdream.pasterdreammod.client.particle.FurySpellParticle;
 import com.pasterdream.pasterdreammod.client.particle.InfernoParticle;
 import com.pasterdream.pasterdreammod.client.particle.LeavesParticle;
+import com.pasterdream.pasterdreammod.client.particle.LumenSparkParticle;
 import com.pasterdream.pasterdreammod.client.particle.MeltdreamCrystalParticle;
 import com.pasterdream.pasterdreammod.client.particle.MeltdreamCrystalBigParticle;
 import com.pasterdream.pasterdreammod.client.particle.PoisonGasParticle;
@@ -48,6 +49,7 @@ public final class ModParticles {
 
     @SubscribeEvent
     public static void register(RegisterParticleProvidersEvent event) {
+        event.registerSpriteSet(ModParticleTypes.LUMEN_SPARK_PARTICLE.get(), LumenSparkParticle.Provider::new);
         event.registerSpriteSet(ModParticleTypes.LEAVES_PARTICLE.get(), LeavesParticle.Provider::new);
         event.registerSpriteSet(ModParticleTypes.SHARP_SWORD_SLASH.get(), SharpSwordSlashParticle.Provider::new);
         event.registerSpriteSet(ModParticleTypes.DUST_0_PARTICLE.get(), Dust0Particle.Provider::new);

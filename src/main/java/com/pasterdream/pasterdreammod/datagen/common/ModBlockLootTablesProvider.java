@@ -115,6 +115,7 @@ public class ModBlockLootTablesProvider extends BlockLootSubProvider {
         dropSelf(ModBlocks.SHADOW_FERN.get());
         dropSelf(ModBlocks.SHADOW_FUNGUS.get());
         dropSelf(ModBlocks.LIGHT_BALL.get());
+        dropSelf(ModBlocks.LUMEN_TORCH.get());
         dropSelf(ModBlocks.PEBBLE.get());
         cropDrops(ModBlocks.DYEDREAM_COROLLA_CROP.get(), ModItems.DYEDREAM_COROLLA.get(), 1, ModItems.DYEDREAM_COROLLA_CROP_AGE_1.get(), ModItems.DYEDREAM_COROLLA_CROP_AGE_0.get());
         cropDrops(ModBlocks.WHITE_COROLLA_CROP.get(), ModItems.WHITE_COROLLA.get(), 1, ModItems.WHITE_COROLLA_CROP_AGE_1.get(), ModItems.WHITE_COROLLA_CROP_AGE_0.get());
@@ -261,6 +262,7 @@ public class ModBlockLootTablesProvider extends BlockLootSubProvider {
         add(ModBlocks.DEEPSLATE_TITANIUM_ORE.get(), block -> createOreDrop(block, ModItems.RAW_TITANIUM.get()));
         dropSelf(ModBlocks.RAW_TITANIUM_BLOCK.get());
         dropSelf(ModBlocks.TITANIUM_BLOCK.get());
+        dropSelf(ModBlocks.TITANIUM_CHAIN.get());
         add(ModBlocks.MOLTEN_GOLD_ORE.get(), block -> createOreDrop(block, ModItems.RAW_MOLTEN_GOLD.get()));
         dropSelf(ModBlocks.MOLTEN_GOLD_BLOCK.get());
         add(ModBlocks.SOUL_ORE.get(), block -> createSilkTouchDispatchTable(block,

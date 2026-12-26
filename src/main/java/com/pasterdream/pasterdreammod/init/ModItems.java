@@ -361,6 +361,7 @@ public class ModItems {
     public static final DeferredItem<BlockItem> DEEPSLATE_TITANIUM_ORE = ITEMS.registerSimpleBlockItem(ModBlocks.DEEPSLATE_TITANIUM_ORE);
     public static final DeferredItem<BlockItem> RAW_TITANIUM_BLOCK = ITEMS.registerSimpleBlockItem(ModBlocks.RAW_TITANIUM_BLOCK);
     public static final DeferredItem<BlockItem> TITANIUM_BLOCK = ITEMS.registerSimpleBlockItem(ModBlocks.TITANIUM_BLOCK);
+    public static final DeferredItem<BlockItem> TITANIUM_CHAIN = ITEMS.registerSimpleBlockItem(ModBlocks.TITANIUM_CHAIN);
 
     public static final DeferredItem<BlockItem> SOUL_ORE = ITEMS.registerSimpleBlockItem(ModBlocks.SOUL_ORE);
     public static final DeferredItem<Item> SOUL_DUST = ITEMS.register("soul_dust", () -> new Item(new Item.Properties()));
@@ -538,6 +539,8 @@ public class ModItems {
     public static final DeferredItem<Item> COTTON = ITEMS.register("cotton", () -> new Item(new Item.Properties()));
     public static final DeferredItem<Item> SCULK_HEART = ITEMS.register("sculk_heart",
             () -> new Item(new Item.Properties().rarity(Rarity.UNCOMMON)));
+    public static final DeferredItem<Item> LUMEN_TORCH = ITEMS.register("lumen_torch",
+            () -> new StandingAndWallBlockItem(ModBlocks.LUMEN_TORCH.get(), ModBlocks.LUMEN_WALL_TORCH.get(), new Item.Properties(), Direction.DOWN));
     public static final DeferredItem<Item> SPOOL = ITEMS.register("spool",
             () -> new Item(new Item.Properties()));
     public static final DeferredItem<Item> FABRIC = ITEMS.register("fabric",

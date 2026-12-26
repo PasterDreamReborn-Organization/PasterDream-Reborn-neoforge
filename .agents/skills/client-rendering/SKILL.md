@@ -90,6 +90,7 @@ description: 实现或排查客户端渲染层、渲染器、GeckoLib 模型和�
 | 泰拉剑气双面加亮纹理渲染 | `client/renderer/TerraswordWaveRenderer.java` + `helper/renderhelper/CustomRenderTypes.java` + `textures/entities/terrasword_wave.png` |
 | GUI 渲染辅助 | `helper/renderhelper/` |
 | GUI 组件 | `component/` |
+| 锁链方块与物品换色 | `assets/minecraft/atlases/blocks.json`、`assets/pasterdream/textures/color_palettes/`、`ModBlockStateProvider.chainBlock`、`ModItemModelsProvider.chainItem` |
 
 ---
 
