@@ -1,6 +1,7 @@
 package com.pasterdream.pasterdreammod.world.entity;
 
 import com.pasterdream.pasterdreammod.Config;
+import com.pasterdream.pasterdreammod.event.BossDamageEvents;
 import com.pasterdream.pasterdreammod.PasterDreamMod;
 import com.pasterdream.pasterdreammod.helper.BossDamageLimiter;
 import com.pasterdream.pasterdreammod.helper.BossLimitProfile;
@@ -61,7 +62,7 @@ import software.bernie.geckolib.util.GeckoLibUtil;
 
 import java.util.Comparator;
 
-public class WindKnightEntity extends Monster implements GeoEntity {
+public class WindKnightEntity extends Monster implements GeoEntity, IBossDamageLimited {
     public static final EntityDataAccessor<String> ANIMATION = SynchedEntityData.defineId(WindKnightEntity.class, EntityDataSerializers.STRING);
     public static final EntityDataAccessor<String> TEXTURE = SynchedEntityData.defineId(WindKnightEntity.class, EntityDataSerializers.STRING);
 
@@ -215,20 +216,29 @@ public class WindKnightEntity extends Monster implements GeoEntity {
             }
         }
 
-        float prevBucket = damageLimiter.getDamageBucket();
-        amount = damageLimiter.limit(this, source, amount);
-        if (amount < 0) return false;
-        boolean result = super.hurt(source, amount);
-        if (!result) damageLimiter.rollback(prevBucket);
+        return BossDamageEvents.hurt(this, source, amount, super::hurt);
+    }
+
+    @Override
+    public BossDamageLimiter getBossDamageLimiter() {
+        return damageLimiter;
+    }
+
+    @Override
+    protected void actuallyHurt(DamageSource source, float amount) {
+        BossDamageEvents.beforeArmor(this, damageContainers.peek());
+        super.actuallyHurt(source, damageContainers.peek().getNewDamage());
+    }
+
+    @Override
+    public void onBossDamageTaken() {
         // 被动：受击后按概率获得短暂无敌（概率/时长/开关由 Config 控制，取较长者避免覆盖技能无敌），触发时播放祭坛修复同款粒子
-        if (result && !level().isClientSide()
-                && Config.WIND_KNIGHT_PASSIVE_INVULNERABLE_ENABLED.get()
+        if (Config.WIND_KNIGHT_PASSIVE_INVULNERABLE_ENABLED.get()
                 && random.nextDouble() < Config.WIND_KNIGHT_PASSIVE_INVULNERABLE_CHANCE.get()) {
             skillInvulnerableCountdown = Math.max(skillInvulnerableCountdown, Config.WIND_KNIGHT_PASSIVE_INVULNERABLE_TICKS.get());
             if (level() instanceof ServerLevel sl)
                 sl.sendParticles(ParticleTypes.SCRAPE, getX(), getY() + getBbHeight() * 0.6, getZ(), 24, 1.2, 1.0, 1.2, 0.1);
         }
-        return result;
     }
 
     @Override
@@ -257,7 +267,6 @@ public class WindKnightEntity extends Monster implements GeoEntity {
     @Override
     public void baseTick() {
         super.baseTick();
-        damageLimiter.tick();
         skillTick();
         if (!level().isClientSide()) {
             enrageTick();
