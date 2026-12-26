@@ -6,6 +6,7 @@ import com.pasterdream.pasterdreammod.init.ModItems;
 import com.pasterdream.pasterdreammod.world.item.PotionBottleItem;
 import com.pasterdream.pasterdreammod.world.item.prophecycard.ProphecyCardItem;
 import net.minecraft.data.PackOutput;
+import net.minecraft.server.packs.PackType;
 import net.neoforged.neoforge.client.model.generators.ItemModelProvider;
 import net.neoforged.neoforge.client.model.generators.ItemModelBuilder;
 import net.neoforged.neoforge.client.model.generators.ModelFile;
@@ -506,6 +507,8 @@ public class ModItemModelsProvider extends ItemModelProvider {
                 .texture("layer0", modLoc("block/nippy_edelweiss"));
         withExistingParent(ModItems.LIGHT_BALL.getId().getPath(), mcLoc("item/generated"))
                 .texture("layer0", modLoc("block/light_ball"));
+        withExistingParent(ModItems.LUMEN_TORCH.getId().getPath(), mcLoc("item/generated"))
+                .texture("layer0", modLoc("block/lumen_torch"));
 
         withExistingParent(ModItems.DYEDREAM_MOSS.getId().getPath(), mcLoc("item/generated"))
                 .texture("layer0", modLoc("block/dyedream_moss"));
@@ -623,10 +626,11 @@ public class ModItemModelsProvider extends ItemModelProvider {
                 .texture("layer0", modLoc("block/frame_clarity_glass")).renderType("minecraft:translucent");
         withExistingParent(ModItems.CONGEAL_WIND_IRON_BARS.getId().getPath(), mcLoc("item/generated"))
                 .texture("layer0", modLoc("block/congeal_wind_iron_bars"));
+        basicItem(ModItems.DYEDREAM_LANTERN.get());
         withExistingParent(ModItems.CONGEAL_WIND_IRON_LANTERN.getId().getPath(), mcLoc("item/generated"))
                 .texture("layer0", modLoc("item/congeal_wind_iron_lantern"));
-        withExistingParent(ModItems.CONGEAL_WIND_IRON_CHAIN.getId().getPath(), mcLoc("item/generated"))
-                .texture("layer0", modLoc("block/congeal_wind_iron_chain"));
+        chainItem(ModItems.CONGEAL_WIND_IRON_CHAIN);
+        chainItem(ModItems.TITANIUM_CHAIN);
         withExistingParent(ModItems.BREAK_WIND_CURTAIN.getId().getPath(), modLoc("block/break_wind_curtain"));
         // ===== 拓展栏 =====
         handheldItem(ModItems.THERMAL_DAGGER.get());
@@ -759,6 +763,14 @@ public class ModItemModelsProvider extends ItemModelProvider {
                 .model(new ModelFile.UncheckedModelFile(modLoc("item/potion_bottle_of_berserk"))).end()
                 .override().predicate(modLoc("type"), PotionBottleItem.getPredicateForType(PotionBottleItem.TYPE_LIGHTNING))
                 .model(new ModelFile.UncheckedModelFile(modLoc("item/potion_bottle_of_lightning"))).end();
+    }
+
+    private void chainItem(net.neoforged.neoforge.registries.DeferredItem<?> chain) {
+        // 由 minecraft/atlases/blocks.json 在加载图集时为原版锁链换色。
+        String name = chain.getId().getPath();
+        ResourceLocation sprite = mcLoc("item/chain_" + PasterDreamMod.MOD_ID + "_" + name);
+        existingFileHelper.trackGenerated(sprite, PackType.CLIENT_RESOURCES, ".png", "textures");
+        withExistingParent(name, mcLoc("item/generated")).texture("layer0", sprite);
     }
 
     private void wallItem(String wall, String base) {

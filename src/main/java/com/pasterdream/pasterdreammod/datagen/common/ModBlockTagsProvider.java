@@ -147,6 +147,7 @@ public class ModBlockTagsProvider extends BlockTagsProvider {
                 .add(ModBlocks.WIND_MOOR_LEAVES_1.get());
 
         tag(BlockTags.MINEABLE_WITH_AXE)
+                .add(ModBlocks.LUMEN_TORCH.get(), ModBlocks.LUMEN_WALL_TORCH.get())
                 .add(ModBlocks.DYEDREAM_LOG.get())
                 .add(ModBlocks.DYEDREAM_WOOD.get())
                 .add(ModBlocks.DYEDREAM_PLANKS.get())
@@ -545,6 +546,7 @@ public class ModBlockTagsProvider extends BlockTagsProvider {
                 .add(ModBlocks.CONGEAL_WIND_IRON_BARS.get())
                 .add(ModBlocks.CONGEAL_WIND_IRON_LANTERN.get())
                 .add(ModBlocks.CONGEAL_WIND_IRON_CHAIN.get())
+                .add(ModBlocks.TITANIUM_CHAIN.get())
                 .add(ModBlocks.CONGEAL_WIND_IRON_TRAPDOOR.get())
                 .add(ModBlocks.CONGEAL_WIND_IRON_PRESSURE_PLATE.get())
                 .add(ModBlocks.CONGEAL_WIND_BLOCK.get())
@@ -845,6 +847,7 @@ public class ModBlockTagsProvider extends BlockTagsProvider {
 
         tag(BlockTags.STANDING_SIGNS).add(ModBlocks.DYEDREAM_SIGN.get());
         tag(BlockTags.WALL_SIGNS).add(ModBlocks.DYEDREAM_WALL_SIGN.get());
+        tag(ModBlockTags.WOODEN_TORCHES).add(ModBlocks.LUMEN_TORCH.get(), ModBlocks.LUMEN_WALL_TORCH.get());
         tag(BlockTags.CEILING_HANGING_SIGNS).add(ModBlocks.DYEDREAM_HANGING_SIGN.get());
         tag(BlockTags.WALL_HANGING_SIGNS).add(ModBlocks.DYEDREAM_WALL_HANGING_SIGN.get());
         tag(Tags.Blocks.CHESTS_WOODEN).add(ModBlocks.DYEDREAM_CHEST.get());

@@ -298,6 +298,7 @@ public class ModEnUsLangProvider extends LanguageProvider {
         add("tooltip.pasterdreammod.titanium_armor.1", "§7Set Bonus: §eTitanium Protection");
         add("tooltip.pasterdreammod.titanium_armor.2", "§7▪ §9Gain 2 Absorption hearts every 30s");
         add(ModItems.SCULK_HEART.get(), "Sculk Heart");
+        add(ModBlocks.LUMEN_TORCH.get(), "Lumen Torch");
         add(ModItems.SCULK_UPGRADE.get(), "Sculk Upgrade");
         add(ModItems.SCULK_HELMET.get(), "Sculk Helmet");
         add(ModItems.SCULK_CHESTPLATE.get(), "Sculk Chestplate");
@@ -486,6 +487,7 @@ public class ModEnUsLangProvider extends LanguageProvider {
         add(ModBlocks.DEEPSLATE_TITANIUM_ORE.get(), "Deepslate Titanium Ore");
         add(ModBlocks.RAW_TITANIUM_BLOCK.get(), "Raw Titanium Block");
         add(ModBlocks.TITANIUM_BLOCK.get(), "Titanium Block");
+        add(ModBlocks.TITANIUM_CHAIN.get(), "Titanium Chain");
         add(ModItems.RAW_TITANIUM.get(), "Raw Titanium");
         add(ModItems.TITANIUM_INGOT.get(), "Titanium Ingot");
         add(ModItems.TITANIUM_NUGGET.get(), "Titanium Nugget");

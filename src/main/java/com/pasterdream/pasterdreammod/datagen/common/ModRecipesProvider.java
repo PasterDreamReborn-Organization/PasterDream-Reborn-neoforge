@@ -140,6 +140,15 @@ public class ModRecipesProvider extends RecipeProvider {
         RecipeHelpers.storageDecompress(output, ModItems.RAW_TITANIUM_BLOCK.get(), ModItems.RAW_TITANIUM.get(), PasterDreamMod.MOD_ID);
         RecipeHelpers.storageCompress(output, ModItems.TITANIUM_INGOT.get(), ModItems.TITANIUM_BLOCK.get(), PasterDreamMod.MOD_ID);
         RecipeHelpers.storageDecompress(output, ModItems.TITANIUM_BLOCK.get(), ModItems.TITANIUM_INGOT.get(), PasterDreamMod.MOD_ID);
+        // 钛金锁链
+        ShapedRecipeBuilder.shaped(RecipeCategory.MISC, ModItems.TITANIUM_CHAIN.get())
+                .pattern("b")
+                .pattern("a")
+                .pattern("b")
+                .define('a', ModItems.TITANIUM_INGOT.get())
+                .define('b', ModItems.TITANIUM_NUGGET.get())
+                .unlockedBy(getHasName(ModItems.TITANIUM_INGOT.get()), has(ModItems.TITANIUM_INGOT.get()))
+                .save(output);
 
         // ===== 炙焰金系列 =====
         // 烈焰粉 ×4 + 金锭 → 炙焰金锭（工作台）
@@ -806,6 +815,12 @@ public class ModRecipesProvider extends RecipeProvider {
                 .requires(ModItems.DYEDREAM_WOOD.get())
                 .unlockedBy(getHasName(ModItems.DYEDREAM_WOOD.get()), has(ModItems.DYEDREAM_WOOD.get()))
                 .save(pWriter, PasterDreamMod.MOD_ID + ":dyedream_planks_from_wood");
+        ShapelessRecipeBuilder.shapeless(RecipeCategory.DECORATIONS, ModItems.LUMEN_TORCH.get(), 4)
+                .requires(ModItems.LIGHT_BALL.get())
+                .requires(Items.STICK)
+                .requires(ModItems.DYEDREAM_DYE.get())
+                .unlockedBy(getHasName(ModItems.LIGHT_BALL.get()), has(ModItems.LIGHT_BALL.get()))
+                .save(pWriter);
 
         ShapelessRecipeBuilder.shapeless(RecipeCategory.BUILDING_BLOCKS, ModItems.DYEDREAM_PANE.get(), 1)
                 .requires(Items.GLASS_PANE)
@@ -819,6 +834,7 @@ public class ModRecipesProvider extends RecipeProvider {
         dyeConversionTag(pWriter, ItemTags.LOGS, ModBlocks.DYEDREAM_LOG.get().asItem());
         dyeConversionTag(pWriter, ItemTags.PLANKS, ModBlocks.DYEDREAM_PLANKS.get().asItem());
         dyeConversion(pWriter, Items.SHROOMLIGHT, ModBlocks.PINK_SHROOMLIGHT.get().asItem());
+        dyeConversion(pWriter, Items.TORCH, ModItems.LUMEN_TORCH.get());
         dyeConversion(pWriter, Items.ICE, ModBlocks.DYEDREAM_ICE.get().asItem());
         dyeConversion(pWriter, Items.PACKED_ICE, ModBlocks.DYEDREAM_PACKED_ICE.get().asItem());
         dyeConversion(pWriter, Items.GLASS, ModBlocks.DYEDREAM_GLASS.get().asItem());
@@ -886,13 +902,14 @@ public class ModRecipesProvider extends RecipeProvider {
                 .unlockedBy(getHasName(ModItems.DYEDREAM_DYE.get()), has(ModItems.DYEDREAM_DYE.get()))
                 .save(pWriter);
 
+        // 染梦灯笼（钛金粒围流明火把，仿原版灯笼配方）
         ShapedRecipeBuilder.shaped(RecipeCategory.BUILDING_BLOCKS, ModBlocks.DYEDREAM_LANTERN.get(), 1)
                 .pattern("aaa")
                 .pattern("aba")
                 .pattern("aaa")
-                .define('a', Items.IRON_NUGGET)
-                .define('b', ModItems.DYEDREAM_DYE.get())
-                .unlockedBy(getHasName(ModItems.DYEDREAM_DYE.get()), has(ModItems.DYEDREAM_DYE.get()))
+                .define('a', ModItems.TITANIUM_NUGGET.get())
+                .define('b', ModItems.LUMEN_TORCH.get())
+                .unlockedBy(getHasName(ModItems.LUMEN_TORCH.get()), has(ModItems.LUMEN_TORCH.get()))
                 .save(pWriter);
 
         // 暗影提灯（锁链 + 染梦玻璃板 + 粉色蜡烛 + 黑金属粒/锭，沿用原模组配方）

@@ -45,8 +45,6 @@ public class PasterDreamDrinkItem extends Item
             FoodValueTooltips.appendMeltDreamEnergyTooltip(tooltip, iDrinkableFluid.meltDreamEnergyAdd());
             if(iDrinkableFluid.getFoodProperties() != null)
             {
-                FoodValueTooltips.appendFoodNutritionTooltip(tooltip, iDrinkableFluid.getFoodProperties().nutrition());
-                FoodValueTooltips.appendFoodSaturationTooltip(tooltip, iDrinkableFluid.getFoodProperties().saturation());
                 for (FoodProperties.PossibleEffect effectPair : iDrinkableFluid.getFoodProperties().effects())
                 {
                     tooltip.add(FormatEffect.formate(effectPair.effect()));

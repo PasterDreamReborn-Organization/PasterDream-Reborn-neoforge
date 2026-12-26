@@ -298,6 +298,7 @@ public class ModZhCnLangProvider extends LanguageProvider {
         add("tooltip.pasterdreammod.titanium_armor.1", "§7套装效果：§e钛金守护");
         add("tooltip.pasterdreammod.titanium_armor.2", "§7▪ §9每 30 秒获得 2 颗吸收之♡");
         add(ModItems.SCULK_HEART.get(), "回响之心");
+        add(ModBlocks.LUMEN_TORCH.get(), "流明火把");
         add(ModItems.SCULK_UPGRADE.get(), "回响升级套件");
         add(ModItems.SCULK_HELMET.get(), "回响头盔");
         add(ModItems.SCULK_CHESTPLATE.get(), "回响胸甲");
@@ -486,6 +487,7 @@ public class ModZhCnLangProvider extends LanguageProvider {
         add(ModBlocks.DEEPSLATE_TITANIUM_ORE.get(), "深层钛矿石");
         add(ModBlocks.RAW_TITANIUM_BLOCK.get(), "粗钛金块");
         add(ModBlocks.TITANIUM_BLOCK.get(), "钛金块");
+        add(ModBlocks.TITANIUM_CHAIN.get(), "钛金锁链");
         add(ModItems.RAW_TITANIUM.get(), "粗钛");
         add(ModItems.TITANIUM_INGOT.get(), "钛金锭");
         add(ModItems.TITANIUM_NUGGET.get(), "钛金粒");

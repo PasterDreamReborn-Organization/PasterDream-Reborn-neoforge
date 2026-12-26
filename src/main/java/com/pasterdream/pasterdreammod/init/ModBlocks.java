@@ -142,6 +142,9 @@ public class ModBlocks {
     public static final DeferredBlock<Block> TITANIUM_BLOCK = BLOCKS.register("titanium_block",
             () -> new Block(BlockBehaviour.Properties.of().mapColor(MapColor.SNOW)
                     .sound(SoundType.METAL).strength(11f, 7f).requiresCorrectToolForDrops()));
+    public static final DeferredBlock<Block> TITANIUM_CHAIN = BLOCKS.register("titanium_chain",
+            () -> new ChainBlock(BlockBehaviour.Properties.of().mapColor(MapColor.SNOW)
+                    .sound(SoundType.CHAIN).strength(5f, 6f).requiresCorrectToolForDrops().noOcclusion()));
 
     public static final DeferredBlock<Block> SOUL_ORE = BLOCKS.register("soul_ore", SoulOreBlock::new);
 
@@ -282,6 +285,10 @@ public class ModBlocks {
             SoundEvents.BUBBLE_COLUMN_BUBBLE_POP)).strength(0.1f).noCollission().noOcclusion().isRedstoneConductor((bs, br, bp) -> false)));
     public static final DeferredBlock<Block> DYEDREAM_CRYSTAL_LANTERN = BLOCKS.register("dyedream_crystal_lantern", () -> new Block(BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_PINK).sound(SoundType.GLASS).strength(0.3f).lightLevel(s -> 14).isRedstoneConductor((blockState, level, blockPos) -> false).isSuffocating((blockState, level, blockPos) -> false).isViewBlocking((blockState, level, blockPos) -> false)));
     public static final DeferredBlock<Block> DYEDREAM_LANTERN = BLOCKS.register("dyedream_lantern", () -> new LanternBlock(BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_PINK).sound(SoundType.LANTERN).strength(0.3f).lightLevel(s -> 15).noOcclusion()));
+    public static final DeferredBlock<Block> LUMEN_TORCH = BLOCKS.register("lumen_torch",
+            () -> new LumenTorchBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.TORCH).mapColor(MapColor.COLOR_PINK).lightLevel(state -> 14)));
+    public static final DeferredBlock<Block> LUMEN_WALL_TORCH = BLOCKS.register("lumen_wall_torch",
+            () -> new LumenTorchBlock.Wall(BlockBehaviour.Properties.ofFullCopy(Blocks.WALL_TORCH).mapColor(MapColor.COLOR_PINK).lightLevel(state -> 14).lootFrom(LUMEN_TORCH)));
 
     // ===== 鍐版櫠宀╀笌鍐板噷鏅惰娊 =====
     public static final DeferredBlock<Block> ICE_STONE = BLOCKS.register("ice_stone", () -> new Block(BlockBehaviour.Properties.of().mapColor(MapColor.ICE).instrument(NoteBlockInstrument.BASEDRUM).sound(SoundType.CALCITE).strength(0.8f, 0.2f).requiresCorrectToolForDrops()));

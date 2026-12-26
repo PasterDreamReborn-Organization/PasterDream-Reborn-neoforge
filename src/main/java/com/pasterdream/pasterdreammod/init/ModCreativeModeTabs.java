@@ -315,6 +315,7 @@ public class ModCreativeModeTabs {
                         output.accept(ModItems.SMOOTH_DYEDREAM_SANDSTONE_WALL.get());
                         output.accept(ModItems.DYEDREAM_CRYSTAL_LANTERN.get());
                         output.accept(ModItems.DYEDREAM_LANTERN.get());
+        output.accept(ModItems.LUMEN_TORCH.get());
                         output.accept(ModItems.DYEDREAM_GLASS.get());
                         output.accept(ModItems.DYEDREAM_GLASS_PANE.get());
                         output.accept(ModItems.CARVE_DYEDREAM_GLASS.get());
@@ -350,6 +351,7 @@ public class ModCreativeModeTabs {
                         output.accept(ModItems.RAW_TITANIUM_BLOCK.get());
                         output.accept(ModItems.SALT_BLOCK.get());
                         output.accept(ModItems.TITANIUM_BLOCK.get());
+        output.accept(ModItems.TITANIUM_CHAIN.get());
                         output.accept(ModItems.MOLTEN_GOLD_BLOCK.get());
                         output.accept(ModItems.CHARGED_AMETHYST_BLOCK.get());
                         output.accept(ModItems.FOX_SCULPTURE.get());
