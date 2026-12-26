@@ -18,7 +18,7 @@ import com.pasterdream.pasterdreammod.init.ModBlocks;
 import com.pasterdream.pasterdreammod.init.ModEffects;
 import com.pasterdream.pasterdreammod.init.ModEntities;
 import com.pasterdream.pasterdreammod.tag.ModEntityTypeTags;
-import com.pasterdream.pasterdreammod.world.block.doll.DollBlockEntity;
+import com.pasterdream.pasterdreammod.world.block.machine.doll.DollBlockEntity;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Holder;
 import net.minecraft.gametest.framework.GameTest;

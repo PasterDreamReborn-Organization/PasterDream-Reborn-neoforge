@@ -2,7 +2,7 @@ package com.pasterdream.pasterdreammod.gametest;
 
 import com.pasterdream.pasterdreammod.PasterDreamMod;
 import com.pasterdream.pasterdreammod.init.ModBlocks;
-import com.pasterdream.pasterdreammod.world.block.CalciteRedstoneOreBlock;
+import com.pasterdream.pasterdreammod.world.block.natureblock.CalciteRedstoneOreBlock;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.gametest.framework.GameTest;

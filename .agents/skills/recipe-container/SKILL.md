@@ -39,13 +39,13 @@ description: 新增、调整或排查合成与加工配方、工艺方块、容�
 
 | 方块 | 包 | 模式 |
 |------|-----|------|
-| 陶盆 | `world/block/claypan/` | 独立工艺方块 |
-| 梦之釜 | `world/block/dreamcauldron/` | GeckoLib 渲染 |
-| 梦蓄器 | `world/block/dreamaccumulator/` | 按群系条件产出 |
-| 研究台 | `world/block/researchtable/` | Copy + Research 双模式 |
+| 陶盆 | `world/block/machine/claypan/` | 独立工艺方块 |
+| 梦之釜 | `world/block/machine/dreamcauldron/` | GeckoLib 渲染 |
+| 梦蓄器 | `world/block/machine/dreamaccumulator/` | 按群系条件产出 |
+| 研究台 | `world/block/machine/researchtable/` | Copy + Research 双模式 |
 | 研钵（物品容器） | `world/item/mortar/` | 物品/流体槽已用组件存储并接通共享框架。批次 136 由 `ModRecipesProvider.mortarRecipes` 生成全部 19 条来源 GUI 配方 |
 | 金狐交易 | `recipe/GoldenFoxTradeRecipe.java` | 交易配方 |
-| 精铸工坊工作台 | `world/block/weaponworkshop/craftingtable/` | 数据驱动配方，强化石追加主手属性与附魔 |
+| 精铸工坊工作台 | `world/block/machine/weaponworkshop/craftingtable/` | 数据驱动配方，强化石追加主手属性与附魔 |
 
 ---
 

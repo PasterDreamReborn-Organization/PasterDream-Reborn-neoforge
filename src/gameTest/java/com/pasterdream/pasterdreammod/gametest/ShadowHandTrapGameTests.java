@@ -2,7 +2,7 @@ package com.pasterdream.pasterdreammod.gametest;
 
 import com.pasterdream.pasterdreammod.PasterDreamMod;
 import com.pasterdream.pasterdreammod.init.ModBlocks;
-import com.pasterdream.pasterdreammod.world.block.shadowhandtrap.ShadowHandTrapBlock;
+import com.pasterdream.pasterdreammod.world.block.functionblock.shadowhandtrap.ShadowHandTrapBlock;
 import net.minecraft.core.BlockPos;
 import net.minecraft.gametest.framework.GameTest;
 import net.minecraft.gametest.framework.GameTestHelper;

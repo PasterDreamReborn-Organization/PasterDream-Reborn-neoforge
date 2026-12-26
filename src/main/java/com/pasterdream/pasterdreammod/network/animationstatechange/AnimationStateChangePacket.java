@@ -1,7 +1,7 @@
 package com.pasterdream.pasterdreammod.network.animationstatechange;
 
 import com.pasterdream.pasterdreammod.PasterDreamMod;
-import com.pasterdream.pasterdreammod.world.block.geckolibblock.AnimatableSync;
+import com.pasterdream.pasterdreammod.world.block.blockhelper.geckolibblock.AnimatableSync;
 import net.minecraft.core.BlockPos;
 import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.network.codec.ByteBufCodecs;
