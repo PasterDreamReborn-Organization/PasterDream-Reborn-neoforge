@@ -5,6 +5,8 @@ import net.minecraft.world.item.ItemNameBlockItem;
 import com.pasterdream.pasterdreammod.world.item.debugsword.DebugSwordItem;import com.pasterdream.pasterdreammod.world.item.debugtool.DebugToolItem;
 import com.pasterdream.pasterdreammod.world.item.EmptyVesselItem;
 import com.pasterdream.pasterdreammod.world.item.DyedreamDustItem;
+import com.pasterdream.pasterdreammod.world.item.DyedreamBoatItem;
+import com.pasterdream.pasterdreammod.world.item.DyedreamChestItem;
 import com.pasterdream.pasterdreammod.world.item.OriginDreamDictionaryItem;
 import com.pasterdream.pasterdreammod.world.item.curio.MagnifyingGlassOfSherryItem;
 import com.pasterdream.pasterdreammod.world.item.curio.IridescentFairyJadeItem;
@@ -504,6 +506,15 @@ public class ModItems {
     public static final DeferredItem<BlockItem> DYEDREAM_PANE = ITEMS.registerSimpleBlockItem(ModBlocks.DYEDREAM_PANE);
     public static final DeferredItem<BlockItem> DYEDREAM_DOOR = ITEMS.registerSimpleBlockItem(ModBlocks.DYEDREAM_DOOR);
     public static final DeferredItem<BlockItem> DYEDREAM_TRAPDOOR = ITEMS.registerSimpleBlockItem(ModBlocks.DYEDREAM_TRAPDOOR);
+    public static final DeferredItem<Item> DYEDREAM_BOAT = ITEMS.register("dyedream_boat", () -> new DyedreamBoatItem(ModEntities.DYEDREAM_BOAT));
+    public static final DeferredItem<Item> DYEDREAM_CHEST_BOAT = ITEMS.register("dyedream_chest_boat", () -> new DyedreamBoatItem(ModEntities.DYEDREAM_CHEST_BOAT));
+    public static final DeferredItem<SignItem> DYEDREAM_SIGN = ITEMS.register("dyedream_sign",
+            () -> new SignItem(new Item.Properties().stacksTo(16), ModBlocks.DYEDREAM_SIGN.get(), ModBlocks.DYEDREAM_WALL_SIGN.get()));
+    public static final DeferredItem<HangingSignItem> DYEDREAM_HANGING_SIGN = ITEMS.register("dyedream_hanging_sign",
+            () -> new HangingSignItem(ModBlocks.DYEDREAM_HANGING_SIGN.get(), ModBlocks.DYEDREAM_WALL_HANGING_SIGN.get(), new Item.Properties().stacksTo(16)));
+    public static final DeferredItem<BlockItem> DYEDREAM_BOOKSHELF = ITEMS.registerSimpleBlockItem(ModBlocks.DYEDREAM_BOOKSHELF);
+    public static final DeferredItem<BlockItem> DYEDREAM_CHISELED_BOOKSHELF = ITEMS.registerSimpleBlockItem(ModBlocks.DYEDREAM_CHISELED_BOOKSHELF);
+    public static final DeferredItem<DyedreamChestItem> DYEDREAM_CHEST = ITEMS.register("dyedream_chest", DyedreamChestItem::new);
     public static final DeferredItem<BlockItem> DYEDREAM_PRESSURE_PLATE = ITEMS.registerSimpleBlockItem(ModBlocks.DYEDREAM_PRESSURE_PLATE);
     public static final DeferredItem<BlockItem> DYEDREAM_BUTTON = ITEMS.registerSimpleBlockItem(ModBlocks.DYEDREAM_BUTTON);
 

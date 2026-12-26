@@ -48,6 +48,8 @@ import com.pasterdream.pasterdreammod.world.block.aaroncoshandchest.AaroncosHand
 import com.pasterdream.pasterdreammod.world.block.windknightaltar.WindKnightAltarBlockEntity;
 import net.minecraft.core.registries.BuiltInRegistries;
 import com.pasterdream.pasterdreammod.world.block.SlumberPalmBlockEntity;
+import com.pasterdream.pasterdreammod.world.block.DyedreamChestBlockEntity;
+import net.neoforged.neoforge.event.BlockEntityTypeAddBlocksEvent;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.neoforge.registries.DeferredHolder;
@@ -249,10 +251,19 @@ public class ModBlockEntities {
 
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<SlumberPalmBlockEntity>> SLUMBER_PALM = BLOCK_ENTITIES.register("slumber_palm_block", () -> BlockEntityType.Builder.of(SlumberPalmBlockEntity::new, ModBlocks.SLUMBER_PALM_BLOCK.get(), ModBlocks.SLUMBER_PALM_WALL_BLOCK.get()).build(null));
 
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<DyedreamChestBlockEntity>> DYEDREAM_CHEST =
+            BLOCK_ENTITIES.register("dyedream_chest",
+                    () -> BlockEntityType.Builder.of(DyedreamChestBlockEntity::new, ModBlocks.DYEDREAM_CHEST.get()).build(null));
     public static void register(IEventBus eventBus) {
         BLOCK_ENTITIES.register(eventBus);
+        eventBus.addListener(ModBlockEntities::onBlockEntityTypeAddBlocks);
     }
 
+    public static void onBlockEntityTypeAddBlocks(BlockEntityTypeAddBlocksEvent event) {
+        event.modify(BlockEntityType.SIGN, ModBlocks.DYEDREAM_SIGN.get(), ModBlocks.DYEDREAM_WALL_SIGN.get());
+        event.modify(BlockEntityType.HANGING_SIGN, ModBlocks.DYEDREAM_HANGING_SIGN.get(), ModBlocks.DYEDREAM_WALL_HANGING_SIGN.get());
+        event.modify(BlockEntityType.CHISELED_BOOKSHELF, ModBlocks.DYEDREAM_CHISELED_BOOKSHELF.get());
+    }
     private ModBlockEntities() {
     }
 }

@@ -178,7 +178,11 @@ public class ModItemModelsProvider extends ItemModelProvider {
         withExistingParent(ModItems.DYEDREAM_BUTTON.getId().getPath(), mcLoc("block/button_inventory"))
                 .texture("texture", modLoc("block/dyedream_planks"));
         basicItem(ModItems.DYEDREAM_DOOR.get());
-        withExistingParent(ModItems.DYEDREAM_PANE.getId().getPath(), mcLoc("item/generated"))
+        basicItem(ModItems.DYEDREAM_BOAT.get());
+        basicItem(ModItems.DYEDREAM_CHEST_BOAT.get());
+        basicItem(ModItems.DYEDREAM_SIGN.get());
+        basicItem(ModItems.DYEDREAM_HANGING_SIGN.get());
+        withExistingParent("dyedream_chest", mcLoc("item/chest")).texture("particle", modLoc("block/dyedream_planks"));        withExistingParent(ModItems.DYEDREAM_PANE.getId().getPath(), mcLoc("item/generated"))
                 .texture("layer0", modLoc("block/dyedream_trapdoor"));
 
         withExistingParent(ModItems.SHADOW_FENCE.getId().getPath(), mcLoc("block/fence_inventory"))

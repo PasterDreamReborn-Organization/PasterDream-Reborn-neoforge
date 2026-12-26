@@ -425,9 +425,14 @@ public class ModItemTagsProvider extends ItemTagsProvider {
                 .add(ModItems.SHADOW_PRESSURE_PLATE.get())
                 .add(ModItems.SHADOW_BUTTON.get());
 
+        tag(ItemTags.BOATS).add(ModItems.DYEDREAM_BOAT.get());
+        tag(ItemTags.CHEST_BOATS).add(ModItems.DYEDREAM_CHEST_BOAT.get());
+        tag(ItemTags.SIGNS).add(ModItems.DYEDREAM_SIGN.get());
+        tag(ItemTags.HANGING_SIGNS).add(ModItems.DYEDREAM_HANGING_SIGN.get());
+        copy(Tags.Blocks.CHESTS_WOODEN, Tags.Items.CHESTS_WOODEN);
         tag(Tags.Items.BOOKSHELVES)
-                .add(ModItems.SHADOW_BOOKSHELF.get())
-                .add(ModItems.WORN_SHADOW_BOOKSHELF.get())
+                .add(ModItems.DYEDREAM_BOOKSHELF.get())
+                .add(ModItems.SHADOW_BOOKSHELF.get())                .add(ModItems.WORN_SHADOW_BOOKSHELF.get())
                 .add(ModItems.COBWEB_SHADOW_BOOKSHELF.get())
                 .add(ModItems.KEY_SHADOW_BOOKSHELF.get());
 

@@ -8,6 +8,7 @@ import com.pasterdream.pasterdreammod.client.renderer.AngelWingRenderer;
 import com.pasterdream.pasterdreammod.client.renderer.ForsakensWingRenderer;
 import com.pasterdream.pasterdreammod.client.renderer.MachineLightWingRenderer;
 import com.pasterdream.pasterdreammod.init.ModBlockEntityRenderer;
+import com.pasterdream.pasterdreammod.init.ModBlocks;
 import com.pasterdream.pasterdreammod.init.ModEntityRenderer;
 import com.pasterdream.pasterdreammod.init.ModItems;
 import com.pasterdream.pasterdreammod.world.item.PotionBottleItem;
@@ -15,6 +16,7 @@ import com.pasterdream.pasterdreammod.world.item.prophecycard.ProphecyCardItem;
 import com.pasterdream.pasterdreammod.world.item.curio.RedDewRingItem;
 import com.pasterdream.pasterdreammod.world.item.curio.StrikeRingItem;
 import net.minecraft.client.renderer.item.ItemProperties;
+import net.minecraft.client.renderer.Sheets;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.CrossbowItem;
@@ -46,6 +48,7 @@ public final class ClientModEvents {
     public static void clientSetup(FMLClientSetupEvent event) {
         event.enqueueWork(() -> {
             com.pasterdream.pasterdreammod.capability.san.SanSync.addListener(SanTank::onSanSync);
+            Sheets.addWoodType(ModBlocks.DYEDREAM_WOOD_TYPE);
             // 星者祈愿钓竿出杆切换模型（原版 cast predicate 仅注册在 Items.FISHING_ROD 上）
             ItemProperties.register(ModItems.STAR_WISH_ROD.get(),
                     ResourceLocation.withDefaultNamespace("cast"),

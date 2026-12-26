@@ -798,6 +798,8 @@ public class ModRecipesProvider extends RecipeProvider {
                 ModItems.DYEDREAM_BUTTON.get(),
                 PasterDreamMod.MOD_ID);
 
+        dyedreamFurnishings(pWriter);
+
         ShapelessRecipeBuilder.shapeless(RecipeCategory.BUILDING_BLOCKS, ModItems.DYEDREAM_PLANKS.get(), 4)
                 .requires(ModItems.DYEDREAM_WOOD.get())
                 .unlockedBy(getHasName(ModItems.DYEDREAM_WOOD.get()), has(ModItems.DYEDREAM_WOOD.get()))
@@ -3802,4 +3804,30 @@ public class ModRecipesProvider extends RecipeProvider {
                 .save(output, ResourceLocation.fromNamespaceAndPath(PasterDreamMod.MOD_ID,
                         "titanium_ingot_from_" + sourceName + "blasting"));
     }
-}
+
+    private void dyedreamFurnishings(RecipeOutput writer) {
+        Item planks = ModItems.DYEDREAM_PLANKS.get();
+        Item slab = ModItems.DYEDREAM_SLAB.get();
+        ShapedRecipeBuilder.shaped(RecipeCategory.TRANSPORTATION, ModItems.DYEDREAM_BOAT.get())
+                .pattern("# #").pattern("###").define('#', planks)
+                .unlockedBy(getHasName(planks), has(planks)).save(writer);
+        ShapelessRecipeBuilder.shapeless(RecipeCategory.TRANSPORTATION, ModItems.DYEDREAM_CHEST_BOAT.get())
+                .requires(ModItems.DYEDREAM_BOAT.get()).requires(Tags.Items.CHESTS_WOODEN)
+                .unlockedBy("has_boat", has(ModItems.DYEDREAM_BOAT.get())).save(writer);
+        ShapedRecipeBuilder.shaped(RecipeCategory.DECORATIONS, ModItems.DYEDREAM_SIGN.get(), 3)
+                .pattern("###").pattern("###").pattern(" S ").define('#', planks).define('S', Items.STICK)
+                .unlockedBy(getHasName(planks), has(planks)).save(writer);
+        ShapedRecipeBuilder.shaped(RecipeCategory.DECORATIONS, ModItems.DYEDREAM_HANGING_SIGN.get(), 6)
+                .pattern("C C").pattern("###").pattern("###").define('C', Items.CHAIN).define('#', ModItems.DYEDREAM_LOG.get())
+                .unlockedBy("has_dyedream_log", has(ModItems.DYEDREAM_LOG.get())).save(writer);
+
+        ShapedRecipeBuilder.shaped(RecipeCategory.BUILDING_BLOCKS, ModItems.DYEDREAM_BOOKSHELF.get())
+                .pattern("#B#").pattern("#B#").pattern("#B#").define('#', planks).define('B', Items.BOOK)
+                .unlockedBy(getHasName(planks), has(planks)).save(writer);
+        ShapedRecipeBuilder.shaped(RecipeCategory.BUILDING_BLOCKS, ModItems.DYEDREAM_CHISELED_BOOKSHELF.get())
+                .pattern("#S#").pattern("#S#").pattern("#S#").define('#', planks).define('S', slab)
+                .unlockedBy(getHasName(planks), has(planks)).save(writer);
+        ShapedRecipeBuilder.shaped(RecipeCategory.DECORATIONS, ModItems.DYEDREAM_CHEST.get())
+                .pattern("###").pattern("S S").pattern("###").define('#', planks).define('S', slab)
+                .unlockedBy(getHasName(planks), has(planks)).save(writer);
+    }}

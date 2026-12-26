@@ -39,6 +39,8 @@ import com.pasterdream.pasterdreammod.world.entity.arrows.MagicalArrow;
 import com.pasterdream.pasterdreammod.world.entity.arrows.ToxicSporeArrow;
 import com.pasterdream.pasterdreammod.world.entity.FoxFireEntity;
 import com.pasterdream.pasterdreammod.world.entity.GoldenFoxEntity;
+import com.pasterdream.pasterdreammod.world.entity.DyedreamBoat;
+import com.pasterdream.pasterdreammod.world.entity.DyedreamChestBoat;
 import com.pasterdream.pasterdreammod.world.entity.GoldenFoxFireballEntity;
 import com.pasterdream.pasterdreammod.world.entity.GoldenFoxPetEntity;
 import com.pasterdream.pasterdreammod.world.entity.TerraswordWaveEntity;
@@ -542,6 +544,10 @@ public class ModEntities {
                             .fireImmune()
                             .sized(0.5f, 0.5f));
 
+    public static final DeferredHolder<EntityType<?>, EntityType<DyedreamBoat>> DYEDREAM_BOAT = register("dyedream_boat",
+            EntityType.Builder.<DyedreamBoat>of(DyedreamBoat::new, MobCategory.MISC).sized(1.375F, 0.5625F).clientTrackingRange(10));
+    public static final DeferredHolder<EntityType<?>, EntityType<DyedreamChestBoat>> DYEDREAM_CHEST_BOAT = register("dyedream_chest_boat",
+            EntityType.Builder.<DyedreamChestBoat>of(DyedreamChestBoat::new, MobCategory.MISC).sized(1.375F, 0.5625F).clientTrackingRange(10));
     private static <T extends Entity> DeferredHolder<EntityType<?>, EntityType<T>> register(String name, EntityType.Builder<T> builder) {
         return ENTITY_TYPES.register(name, () -> builder.build(
                 ResourceLocation.fromNamespaceAndPath(PasterDreamMod.MOD_ID, name).toString()));
