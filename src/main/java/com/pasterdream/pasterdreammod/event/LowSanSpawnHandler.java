@@ -29,9 +29,9 @@ public class LowSanSpawnHandler {
         double highThreshold = getValue(Config.LOW_SAN_SPAWN_HIGH_THRESHOLDS.get(), tier, 0.825);
         if (ratio >= highThreshold) {
             ShadowDifficultyHelper.tryLowSanSpawn(player, "high");
-        } else if (ratio >= Config.SAN_LETHARGY_LOWER_THRESHOLD.get()) {
+        } else if (ratio >= Config.getSanLethargyLowerThreshold()) {
             ShadowDifficultyHelper.tryLowSanSpawn(player, "medium");
-        } else if (ratio >= Config.SAN_TRANCE_LOWER_THRESHOLD.get()) {
+        } else if (ratio >= Config.getSanTranceLowerThreshold()) {
             ShadowDifficultyHelper.tryLowSanSpawn(player, "low");
         } else {
             ShadowDifficultyHelper.tryLowSanSpawn(player, "critical");

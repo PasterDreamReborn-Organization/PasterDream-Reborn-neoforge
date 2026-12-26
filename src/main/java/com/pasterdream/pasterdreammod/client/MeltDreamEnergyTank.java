@@ -14,12 +14,11 @@ import java.util.Locale;
 public class MeltDreamEnergyTank {
     private static final int BAR_WIDTH = 72;
     private static final int BAR_HEIGHT = 12;
-    private static final int CHANGE_DISPLAY_TICKS = 120;
     private static final ResourceLocation BAR = ResourceLocation.fromNamespaceAndPath(PasterDreamMod.MOD_ID, "textures/gui/melt_dream_energy/melt_dream_energy_bar.png");
     private static final ResourceLocation AMOUNT = ResourceLocation.fromNamespaceAndPath(PasterDreamMod.MOD_ID, "textures/gui/melt_dream_energy/melt_dream_energy_amount_bar.png");
 
     private static double lastValue = -1;
-    private static int changeTimer = 0;
+    private static int lastChangeTick;
 
     public static void render(GuiGraphics guiGraphics, net.minecraft.client.DeltaTracker deltaTracker) {
         var client = Minecraft.getInstance();
@@ -34,15 +33,14 @@ public class MeltDreamEnergyTank {
         if (attr != null) max += attr.getValue();
         if (max <= 0) return;
 
-        if (Math.abs(value - lastValue) > 0.001) {
+        if (player.tickCount < lastChangeTick || Math.abs(value - lastValue) > 0.001) {
             lastValue = value;
-            changeTimer = CHANGE_DISPLAY_TICKS;
-        } else if (changeTimer > 0) {
-            changeTimer--;
+            lastChangeTick = player.tickCount;
         }
 
         boolean visible = PasterDreamClientConfig.MELT_DREAM_ENERGY_BAR_ALWAYS_SHOW.get()
-                || (PasterDreamClientConfig.MELT_DREAM_ENERGY_BAR_SHOW_ON_CHANGE.get() && changeTimer > 0)
+                || (PasterDreamClientConfig.MELT_DREAM_ENERGY_BAR_SHOW_ON_CHANGE.get()
+                && player.tickCount - lastChangeTick < PasterDreamClientConfig.MELT_DREAM_ENERGY_BAR_CHANGE_DISPLAY_TICKS.get())
                 || (PasterDreamClientConfig.MELT_DREAM_ENERGY_BAR_SHOW_ON_SNEAK.get() && player.isShiftKeyDown());
         if (!visible) return;
 

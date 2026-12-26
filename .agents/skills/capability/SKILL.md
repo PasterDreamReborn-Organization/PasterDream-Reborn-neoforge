@@ -54,5 +54,7 @@ description: 实现或排查玩家能力数据（AttachmentType），处理 SAN�
 
 ## 引用文档
 
+- SAN 阈值效果与 -1 关闭选项见 `Config.java`、`capability/san/SanAuraHandler.java`。
+
 - `document/rule/program/架构规范.md` — capability 模块职责、客户端分离
 - [shadow-difficulty](../shadow-difficulty/SKILL.md) — 依赖 SAN 的暗影难度系统

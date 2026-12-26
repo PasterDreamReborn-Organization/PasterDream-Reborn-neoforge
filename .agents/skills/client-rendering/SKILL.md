@@ -66,7 +66,7 @@ description: 实现或排查客户端渲染层、渲染器、GeckoLib 模型和�
 仅调整位置、比例或显示条件时从绘制代码入手。若 SAN 或融梦能量与服务端数值不一致，查 [capability](../capability/SKILL.md)。跨维度后状态效果图标丢失，先查 [worldgen](../worldgen/SKILL.md) 的传送补发流程。
 
 - `client/MeltDreamEnergyTank.java`、`client/SanTank.java`、`client/LoseMind.java`
-- 显示开关见 `config/PasterDreamClientConfig.java`。融梦能量条先判断旁观模式。精神值条预设 1 的下蹲和变化显示条件见 `SanTank.shouldShowPreset1`，任一满足即显示，均关闭时常驻。SAN 通过 NeoForge 附件同步，`init/ModAttachments.java` 的同步处理器在替换附件前经 `capability/san/SanSync` 分发到 `SanTank.onSanSync`，累计变化量并使用玩家 tick 计时。
+- 显示开关见 `config/PasterDreamClientConfig.java`。融梦能量条先判断旁观模式。变化后显示时长见 `meltDreamEnergyBarChangeDisplayTicks`，由 `client/MeltDreamEnergyTank.java` 按玩家 tick 计时。精神值条预设 1 的下蹲和变化显示条件见 `SanTank.shouldShowPreset1`，任一满足即显示，均关闭时常驻。SAN 通过 NeoForge 附件同步，`init/ModAttachments.java` 的同步处理器在替换附件前经 `capability/san/SanSync` 分发到 `SanTank.onSanSync`，累计变化量并使用玩家 tick 计时。
 
 ---
 

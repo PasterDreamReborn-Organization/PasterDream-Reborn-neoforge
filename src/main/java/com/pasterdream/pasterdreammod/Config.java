@@ -68,28 +68,29 @@ public class Config {
 
     // === SAN 阈值（ratio = 当前SAN / 最大SAN） ===
     public static final ModConfigSpec.DoubleValue SAN_CHEER_UP_THRESHOLD = BUILDER
-            .comment("振奋效果触发阈值（ratio >= 该值），默认 0.9（90%）")
-            .defineInRange("sanCheerUpThreshold", 0.9, 0.0, 1.0);
+            .comment("振奋效果触发阈值（ratio >= 该值），默认 0.9（90%），填负值禁用振奋")
+            .defineInRange("sanCheerUpThreshold", 0.9, -1.0, 1.0);
 
     public static final ModConfigSpec.DoubleValue SAN_LETHARGY_UPPER_THRESHOLD = BUILDER
-            .comment("不振效果上界（ratio < 该值且 >= 下界时触发），默认 0.6（60%）")
-            .defineInRange("sanLethargyUpperThreshold", 0.6, 0.0, 1.0);
+            .comment("不振效果上界（ratio < 该值且 >= 下界时触发），默认 0.6（60%），填负值禁用不振")
+            .defineInRange("sanLethargyUpperThreshold", 0.6, -1.0, 1.0);
 
     public static final ModConfigSpec.DoubleValue SAN_LETHARGY_LOWER_THRESHOLD = BUILDER
-            .comment("不振效果下界 / 恍惚效果上界，默认 0.4（40%）")
-            .defineInRange("sanLethargyLowerThreshold", 0.4, 0.0, 1.0);
+            .comment("不振效果下界 / 恍惚效果上界，默认 0.4（40%），填负值禁用恍惚")
+            .defineInRange("sanLethargyLowerThreshold", 0.4, -1.0, 1.0);
 
     public static final ModConfigSpec.DoubleValue SAN_TRANCE_LOWER_THRESHOLD = BUILDER
-            .comment("恍惚效果下界 / 疯狂效果上界，默认 0.2（20%）")
-            .defineInRange("sanTranceLowerThreshold", 0.2, 0.0, 1.0);
+            .comment("恍惚效果下界 / 疯狂效果上界，默认 0.2（20%），填负值禁用疯狂（全部等级）")
+            .defineInRange("sanTranceLowerThreshold", 0.2, -1.0, 1.0);
 
     public static final ModConfigSpec.DoubleValue SAN_INSANE_LV2_THRESHOLD = BUILDER
-            .comment("疯狂 II 触发阈值（ratio < 该值时升级为 Lv2），默认 0.1（10%）")
-            .defineInRange("sanInsaneLv2Threshold", 0.1, 0.0, 1.0);
+            .comment("疯狂 II 触发阈值（ratio < 该值时升级为 Lv2），默认 0.1（10%），填负值禁用疯狂 II")
+            .defineInRange("sanInsaneLv2Threshold", 0.1, -1.0, 1.0);
 
     public static final ModConfigSpec.DoubleValue SAN_INSANE_LV3_THRESHOLD = BUILDER
-            .comment("疯狂 III 触发阈值（ratio < 该值时升级为 Lv3），默认 0.01（1%）")
-            .defineInRange("sanInsaneLv3Threshold", 0.01, 0.0, 1.0);
+            .comment("疯狂 III 触发阈值（ratio < 该值时升级为 Lv3），默认 0.01（1%），填负值禁用疯狂 III")
+            .defineInRange("sanInsaneLv3Threshold", 0.01, -1.0, 1.0);
+
     public static final ModConfigSpec.ConfigValue<List<? extends String>> SHADOW_SPECIAL_SKILLS_ENABLED = BUILDER
             .comment("各难度是否启用暗影生物特殊技能（阴影傀儡AoE、悲泣尖啸怨魂召唤等），按难度等级排列，默认 [false, true, true, true]")
             .defineListAllowEmpty("shadowSpecialSkillsEnabled", List.of("false", "true", "true", "true"),
@@ -592,6 +593,17 @@ public class Config {
                     obj -> obj instanceof String);
 
     public static final ModConfigSpec SPEC = BUILDER.build();
+
+    // 关闭效果时保留相邻效果与刷怪共用的默认分界。
+    public static double getSanLethargyLowerThreshold() {
+        double threshold = SAN_LETHARGY_LOWER_THRESHOLD.get();
+        return threshold >= 0 ? threshold : SAN_LETHARGY_LOWER_THRESHOLD.getDefault();
+    }
+
+    public static double getSanTranceLowerThreshold() {
+        double threshold = SAN_TRANCE_LOWER_THRESHOLD.get();
+        return threshold >= 0 ? threshold : SAN_TRANCE_LOWER_THRESHOLD.getDefault();
+    }
 
     public static boolean isAaroncosTouchImmuneToNegativeEffects() {
         return AARONCOS_TOUCH_IMMUNE_TO_NEGATIVE_EFFECTS.get();
