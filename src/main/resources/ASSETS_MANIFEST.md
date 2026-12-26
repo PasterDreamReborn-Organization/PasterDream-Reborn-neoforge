@@ -355,6 +355,16 @@ textures/gui/loading_progress.png
 
 ---
 
+## 上游重写团队资产 / Assets copied from the Forge rewrite
+
+下列纹理沿用 [Forge 重生版的资产清单](https://github.com/PasterDreamReborn-Organization/PasterDream-Reborn-forge1.20.1/blob/53b7a445/src/main/resources/ASSETS_MANIFEST.md)及[重写团队 ARR 授权](LICENSE_ASSETS.md)，由 NeoForge 原样复制。
+
+```text
+textures/environment/aaroncos_black_rain.png
+```
+
+---
+
 > 维护方式：新增/重绘纹理后，将其相对路径追加到对应小节；若为纯重命名/直接搬运的原模组纹理，则**不**收录。
 >
 > Maintenance: when adding or redrawing textures, append the relative path to the matching section. Do **not** list textures that are merely renamed/copied from the original mod.

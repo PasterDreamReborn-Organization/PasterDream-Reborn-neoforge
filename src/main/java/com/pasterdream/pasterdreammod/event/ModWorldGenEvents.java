@@ -11,6 +11,7 @@ import net.minecraft.util.RandomSource;
 import net.minecraft.util.datafix.DataFixTypes;
 import net.minecraft.world.entity.MobSpawnType;
 import net.minecraft.world.level.Level;
+import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.levelgen.Heightmap;
 import net.minecraft.world.level.levelgen.structure.templatesystem.StructurePlaceSettings;
 import net.minecraft.world.level.levelgen.structure.templatesystem.StructureTemplate;
@@ -25,7 +26,8 @@ public class ModWorldGenEvents {
     // 暮影之笼结构（下界基岩层上方）
     private static final ResourceLocation TWILIGHT_LANTERN =
             ResourceLocation.fromNamespaceAndPath("pasterdream", "twilight_lantern");
-    private static final int TWILIGHT_LANTERN_Y = 128;
+    private static final int TWILIGHT_LANTERN_FALLBACK_Y = 128;
+    private static final int TWILIGHT_LANTERN_ATTEMPTS = 3;
     private static final int TWILIGHT_LANTERN_RANGE = 2000;
 
     // 灯影之下出生点结构
@@ -104,19 +106,54 @@ public class ModWorldGenEvents {
         if (template == null) return;
 
         RandomSource random = serverLevel.getRandom();
-        int x = random.nextIntBetweenInclusive(-TWILIGHT_LANTERN_RANGE, TWILIGHT_LANTERN_RANGE);
-        int z = random.nextIntBetweenInclusive(-TWILIGHT_LANTERN_RANGE, TWILIGHT_LANTERN_RANGE);
+        Vec3i size = template.getSize();
+        for (int attempt = 0; attempt < TWILIGHT_LANTERN_ATTEMPTS; attempt++) {
+            int x = random.nextIntBetweenInclusive(-TWILIGHT_LANTERN_RANGE, TWILIGHT_LANTERN_RANGE);
+            int z = random.nextIntBetweenInclusive(-TWILIGHT_LANTERN_RANGE, TWILIGHT_LANTERN_RANGE);
+            // 保留模板内的定位锚点，与旧存档和梦笔记一致。
+            int minX = x - 22;
+            int minZ = z - 21;
+            int y = findRoofPlacementY(serverLevel, minX, minZ, size);
+            if (y < serverLevel.getMinBuildHeight() || y + size.getY() > serverLevel.getMaxBuildHeight()) continue;
 
-        int chunkX = x >> 4;
-        int chunkZ = z >> 4;
-        serverLevel.getChunkSource().getChunk(chunkX, chunkZ, true);
+            BlockPos origin = new BlockPos(minX, y, minZ);
+            if (template.placeInWorld(serverLevel, origin, origin, new StructurePlaceSettings(), random, 3)) {
+                data.setPlaced(x, z, origin, size);
+                serverLevel.getDataStorage().save();
+                return;
+            }
+        }
+        com.mojang.logging.LogUtils.getLogger().warn(
+                "Could not place Twilight Lantern after {} attempts (required height {}). Will retry on next load.",
+                TWILIGHT_LANTERN_ATTEMPTS, size.getY());
+    }
 
-        BlockPos origin = new BlockPos(x - 22, TWILIGHT_LANTERN_Y, z - 21);
-        StructurePlaceSettings settings = new StructurePlaceSettings();
-        template.placeInWorld(serverLevel, origin, origin, settings, random, 3);
-
-        data.setPlaced(x, z, origin, template.getSize());
-        serverLevel.getDataStorage().save(); // 立即落盘，防止维度重载导致重复放置
+    private static int findRoofPlacementY(ServerLevel level, int minX, int minZ, Vec3i size) {
+        // 未加载区块的 Level.getHeight 返回世界最低高度，先加载模板覆盖的全部区块。
+        for (int cx = minX >> 4; cx <= (minX + size.getX() - 1) >> 4; cx++) {
+            for (int cz = minZ >> 4; cz <= (minZ + size.getZ() - 1) >> 4; cz++) {
+                level.getChunk(cx, cz);
+            }
+        }
+        // 无可用基岩顶层或上方空间不足时，沿用原版下界的放置高度。
+        int highest = level.getMinBuildHeight() - 1;
+        BlockPos.MutableBlockPos surface = new BlockPos.MutableBlockPos();
+        for (int x = minX; x < minX + size.getX(); x++) {
+            for (int z = minZ; z < minZ + size.getZ(); z++) {
+                // WORLD_SURFACE 返回最高非空气方块上方一格，包含流体和已有建筑。
+                int y = level.getHeight(Heightmap.Types.WORLD_SURFACE, x, z);
+                if (y + size.getY() > level.getMaxBuildHeight()) return TWILIGHT_LANTERN_FALLBACK_Y;
+                if (y > highest) highest = y;
+            }
+        }
+        // 最高点必须是顶层基岩，避免把已有建筑或下界底板当作屋顶。
+        if (highest <= level.getSeaLevel()) return TWILIGHT_LANTERN_FALLBACK_Y;
+        for (int x = minX; x < minX + size.getX(); x++) {
+            for (int z = minZ; z < minZ + size.getZ(); z++) {
+                if (level.getBlockState(surface.set(x, highest - 1, z)).is(Blocks.BEDROCK)) return highest;
+            }
+        }
+        return TWILIGHT_LANTERN_FALLBACK_Y;
     }
 
     private static void placeShadowWorldSpawn(ServerLevel serverLevel, LampShadowSpawnPlacedData data) {
@@ -164,7 +201,7 @@ public class ModWorldGenEvents {
             data.posX = tag.getInt("posX");
             data.posZ = tag.getInt("posZ");
             data.boundMinX = tag.getInt("boundMinX");
-            data.boundMinY = tag.getInt("boundMinY");
+            data.boundMinY = tag.contains("boundMinY") ? tag.getInt("boundMinY") : TWILIGHT_LANTERN_FALLBACK_Y;
             data.boundMinZ = tag.getInt("boundMinZ");
             data.boundMaxX = tag.getInt("boundMaxX");
             data.boundMaxY = tag.getInt("boundMaxY");
@@ -196,6 +233,10 @@ public class ModWorldGenEvents {
 
         public int getPosX() {
             return posX;
+        }
+
+        public int getPosY() {
+            return boundMinY;
         }
 
         public int getPosZ() {

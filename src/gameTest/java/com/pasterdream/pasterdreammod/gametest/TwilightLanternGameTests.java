@@ -1,15 +1,18 @@
 package com.pasterdream.pasterdreammod.gametest;
 
 import com.pasterdream.pasterdreammod.PasterDreamMod;
+import com.pasterdream.pasterdreammod.event.ModWorldGenEvents.TwilightLanternPlacedData;
 import com.pasterdream.pasterdreammod.init.ModBlockEntities;
 import com.pasterdream.pasterdreammod.init.ModBlocks;
 import com.pasterdream.pasterdreammod.init.ModItems;
 import com.pasterdream.pasterdreammod.world.block.shadowbed.ShadowBedBlockEntity;
 import com.pasterdream.pasterdreammod.world.block.twilightlantern.TwilightLanternBlockEntity;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.Vec3i;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.gametest.framework.GameTest;
 import net.minecraft.gametest.framework.GameTestHelper;
+import net.minecraft.nbt.CompoundTag;
 import net.minecraft.resources.ResourceLocation;
 import net.neoforged.neoforge.gametest.GameTestHolder;
 import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
@@ -19,6 +22,23 @@ import java.util.List;
 @GameTestHolder(PasterDreamMod.MOD_ID)
 @PrefixGameTestTemplate(false)
 public class TwilightLanternGameTests {
+
+    @GameTest(template = "empty")
+    public static void twilightLanternRetainsRoofHeight(GameTestHelper helper) {
+        var registries = helper.getLevel().registryAccess();
+        var data = new TwilightLanternPlacedData();
+        data.setPlaced(10, -30, new BlockPos(-12, 192, -51), new Vec3i(45, 20, 43));
+        CompoundTag saved = data.save(new CompoundTag(), registries);
+        var restored = TwilightLanternPlacedData.load(saved, registries);
+        helper.assertTrue(restored.isPlaced() && restored.getPosX() == 10 && restored.getPosY() == 192
+                && restored.getPosZ() == -30, "重载后定位应保留模板锚点及实际顶层高度");
+        helper.assertTrue(restored.isInBounds(10, 192, -30) && !restored.isInBounds(10, 128, -30),
+                "禁刷范围应随结构高度移动");
+        saved.remove("boundMinY");
+        helper.assertTrue(TwilightLanternPlacedData.load(saved, registries).getPosY() == 128,
+                "旧存档缺失高度时应沿用 Y=128");
+        helper.succeed();
+    }
 
     @GameTest(template = "empty")
     public static void twilightLanternRegistries(GameTestHelper helper) {

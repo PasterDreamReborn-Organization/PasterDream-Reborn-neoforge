@@ -7,8 +7,7 @@ import com.pasterdream.pasterdreammod.init.ModBlocks;
 import com.pasterdream.pasterdreammod.init.ModEffects;
 import com.pasterdream.pasterdreammod.init.ModEntities;
 import com.pasterdream.pasterdreammod.world.effect.ShadowSpyonEffect;
-import com.pasterdream.pasterdreammod.world.entity.aaroncos.AaroncosLeftHandEntity;
-import com.pasterdream.pasterdreammod.world.entity.aaroncos.AaroncosRightHandEntity;
+import com.pasterdream.pasterdreammod.world.entity.aaroncos.AbstractAaroncosEntity;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Vec3i;
 import net.minecraft.core.registries.Registries;
@@ -158,11 +157,10 @@ public final class AaroncosArenaWorldDimension {
             if (elapsed >= BATTLE_CYCLE_TICKS) {
                 elapsed = 0;
             }
-            // 双手死亡（9 格范围内空）→ 放奖励箱 + 授予进度 + 移除暗影窥视（传送逻辑移至开箱后）
+            // 双手死亡（99 格范围内空）→ 放奖励箱 + 授予进度 + 移除暗影窥视（传送逻辑移至开箱后）
             AABB box = AABB.ofSize(Vec3.atCenterOf(battle.eyePos()), 99, 99, 99);
-            boolean leftAlive = !arena.getEntitiesOfClass(AaroncosLeftHandEntity.class, box, e -> true).isEmpty();
-            boolean rightAlive = !arena.getEntitiesOfClass(AaroncosRightHandEntity.class, box, e -> true).isEmpty();
-            if (!leftAlive && !rightAlive) {
+            var hands = arena.getEntitiesOfClass(AbstractAaroncosEntity.class, box, e -> true);
+            if (hands.isEmpty()) {
                 BATTLES.remove(arena);
                 arena.setBlock(battle.eyePos().offset(0, -1, 0), ModBlocks.AARONCOS_HAND_CHEST.get().defaultBlockState(), 3);
                 for (Player p : arena.players()) {
@@ -176,6 +174,10 @@ public final class AaroncosArenaWorldDimension {
                 BATTLES.remove(arena);
                 clearArenaCombatants(arena);
             } else {
+                // 将低血量阶段同步到双手，先触发的手消失后另一只仍保持黑雨。
+                if (hands.stream().anyMatch(hand -> hand.bloodLock || hand.hasBlackRain())) {
+                    hands.forEach(AbstractAaroncosEntity::enableBlackRain);
+                }
                 BATTLES.put(arena, new BattleSession(battle.eyePos(), elapsed));
             }
         }

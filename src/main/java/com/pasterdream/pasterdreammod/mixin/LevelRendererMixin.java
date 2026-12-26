@@ -3,6 +3,7 @@ package com.pasterdream.pasterdreammod.mixin;
 import com.llamalad7.mixinextras.injector.ModifyExpressionValue;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.pasterdream.pasterdreammod.PasterDreamMod;
+import com.pasterdream.pasterdreammod.world.dimension.AaroncosArenaWorldDimension;
 import com.pasterdream.pasterdreammod.world.dimension.LampShadowDimension;
 import com.pasterdream.pasterdreammod.world.dimension.WindJourneyDimension;
 import net.minecraft.client.Camera;
@@ -50,6 +51,14 @@ public class LevelRendererMixin
                                              Camera camera, boolean isFoggy, Runnable setupFog, CallbackInfo ci)
     {
         ClientLevel level = Minecraft.getInstance().level;
+        // 保留竞技场雾色清屏背景，避免回退到主世界天空。
+        if (level != null && level.dimension().equals(AaroncosArenaWorldDimension.AARONCOS_ARENA_WORLD))
+        {
+            setupFog.run();
+            ci.cancel();
+            return;
+        }
+
         if (level != null && (level.dimension().equals(LampShadowDimension.LAMP_SHADOW_WORLD)
                 || level.dimension().equals(WindJourneyDimension.WIND_JOURNEY_WORLD)))
         {
@@ -58,11 +67,12 @@ public class LevelRendererMixin
     }
 
     @Inject(method = "renderClouds", at = @At("HEAD"), cancellable = true)
-    private void pasterdream$cancelWindJourneyClouds(PoseStack poseStack, Matrix4f frustumMatrix, Matrix4f projectionMatrix,
+    private void pasterdream$cancelDimensionClouds(PoseStack poseStack, Matrix4f frustumMatrix, Matrix4f projectionMatrix,
                                                      float partialTick, double camX, double camY, double camZ, CallbackInfo ci)
     {
         ClientLevel level = Minecraft.getInstance().level;
-        if (level != null && level.dimension().equals(WindJourneyDimension.WIND_JOURNEY_WORLD))
+        if (level != null && (level.dimension().equals(AaroncosArenaWorldDimension.AARONCOS_ARENA_WORLD)
+                || level.dimension().equals(WindJourneyDimension.WIND_JOURNEY_WORLD)))
         {
             ci.cancel();
         }

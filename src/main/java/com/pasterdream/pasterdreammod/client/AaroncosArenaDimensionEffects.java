@@ -30,6 +30,20 @@ public final class AaroncosArenaDimensionEffects {
             }
 
             @Override
+            public boolean renderSnowAndRain(net.minecraft.client.multiplayer.ClientLevel level, int ticks,
+                                             float partialTick, net.minecraft.client.renderer.LightTexture light,
+                                             double x, double y, double z) {
+                return true;
+            }
+
+            @Override
+            public boolean tickRain(net.minecraft.client.multiplayer.ClientLevel level, int ticks,
+                                    net.minecraft.client.Camera camera) {
+                // 竞技场仅绘制黑雨，跳过原版落地水花和雨声。
+                return true;
+            }
+
+            @Override
             public boolean isFoggyAt(int x, int y) {
                 return true;
             }
