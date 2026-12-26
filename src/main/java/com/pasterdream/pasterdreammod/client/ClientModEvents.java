@@ -45,6 +45,7 @@ public final class ClientModEvents {
     @SubscribeEvent
     public static void clientSetup(FMLClientSetupEvent event) {
         event.enqueueWork(() -> {
+            com.pasterdream.pasterdreammod.capability.san.SanSync.addListener(SanTank::onSanSync);
             // 星者祈愿钓竿出杆切换模型（原版 cast predicate 仅注册在 Items.FISHING_ROD 上）
             ItemProperties.register(ModItems.STAR_WISH_ROD.get(),
                     ResourceLocation.withDefaultNamespace("cast"),

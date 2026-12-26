@@ -3,13 +3,19 @@ package com.pasterdream.pasterdreammod.init;
 import com.pasterdream.pasterdreammod.capability.san.San;
 import com.pasterdream.pasterdreammod.PasterDreamMod;
 import com.pasterdream.pasterdreammod.capability.meltdreamenergy.MeltDreamEnergy;
+import com.pasterdream.pasterdreammod.capability.san.SanSync;
 import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.network.codec.StreamCodec;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.entity.player.Player;
 import net.neoforged.bus.api.IEventBus;
+import net.neoforged.neoforge.attachment.AttachmentSyncHandler;
 import net.neoforged.neoforge.attachment.AttachmentType;
+import net.neoforged.neoforge.attachment.IAttachmentHolder;
 import net.neoforged.neoforge.registries.DeferredRegister;
 import net.neoforged.neoforge.registries.NeoForgeRegistries;
 import net.neoforged.neoforge.registries.DeferredHolder;
+import org.jetbrains.annotations.Nullable;
 
 /**
  * AttachmentType 注册中心（取代 Forge Capability）。
@@ -47,23 +53,31 @@ public class ModAttachments {
     public static final DeferredHolder<AttachmentType<?>, AttachmentType<San>> SAN =
             ATTACHMENTS.register("san", () -> AttachmentType.serializable(San::new)
                     .copyOnDeath()
-                    .sync((holder, to) -> holder == to, new StreamCodec<RegistryFriendlyByteBuf, San>() {
+                    .sync(new AttachmentSyncHandler<>() {
                         @Override
-                        public San decode(RegistryFriendlyByteBuf buffer) {
+                        public boolean sendToPlayer(IAttachmentHolder holder, ServerPlayer to) {
+                            return holder == to;
+                        }
+
+                        @Override
+                        public void write(RegistryFriendlyByteBuf buffer, San san, boolean initialSync) {
+                            buffer.writeDouble(san.getSanValue());
+                            buffer.writeBoolean(san.getIsSanEnabled());
+                            buffer.writeDouble(san.getSanRate());
+                            buffer.writeDouble(san.getMaxSanValue());
+                        }
+
+                        @Override
+                        public San read(IAttachmentHolder holder, RegistryFriendlyByteBuf buffer, @Nullable San previousValue) {
                             San san = new San();
                             san.setSanValue(buffer.readDouble());
                             san.setIsSanEnable(buffer.readBoolean());
                             san.setSanRate(buffer.readDouble());
                             san.setMaxSanValue(buffer.readDouble());
+                            if (holder instanceof Player player) {
+                                SanSync.notifySync(player, previousValue, san);
+                            }
                             return san;
-                        }
-
-                        @Override
-                        public void encode(RegistryFriendlyByteBuf buffer, San san) {
-                            buffer.writeDouble(san.getSanValue());
-                            buffer.writeBoolean(san.getIsSanEnabled());
-                            buffer.writeDouble(san.getSanRate());
-                            buffer.writeDouble(san.getMaxSanValue());
                         }
                     }).build());
 
