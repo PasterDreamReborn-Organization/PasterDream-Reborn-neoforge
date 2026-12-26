@@ -49,6 +49,8 @@ public final class ModItemTags {
      */
     public static final TagKey<Item> PIGLIN_BARTERING_CURRENCY = TagKey.create(Registries.ITEM,
             ResourceLocation.fromNamespaceAndPath("pasterdream", "piglin_bartering_currency"));
+    public static final TagKey<Item> DREAM_NOTES = TagKey.create(Registries.ITEM,
+            ResourceLocation.fromNamespaceAndPath("pasterdream", "dream_notes"));
     public static final TagKey<Item> INGOTS_TITANIUM = common("ingots/titanium");
     public static final TagKey<Item> NUGGETS_TITANIUM = common("nuggets/titanium");
     public static final TagKey<Item> RAW_MATERIALS_TITANIUM = common("raw_materials/titanium");

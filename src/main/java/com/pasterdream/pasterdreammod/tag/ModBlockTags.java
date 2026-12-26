@@ -67,11 +67,14 @@ public final class ModBlockTags {
     public static final TagKey<Block> DYEDREAM_CONTAMINATION_BLACKLIST = create("dyedream_contamination_blacklist");
     public static final TagKey<Block> FLUID_CAN_NOT_BRUSH_NOCOLLISSION_BLOCK = create("fluid_can_not_brush_nocollission_block");
 
-    private static TagKey<Block> create(String pName) {
+    /** 跨模组作物标签，NeoForge 使用 c 命名空间。 */
+    public static final TagKey<Block> FORGE_CROPS = common("crops");
+
+    public static TagKey<Block> create(String pName) {
         return TagKey.create(Registries.BLOCK, ResourceLocation.fromNamespaceAndPath(PasterDreamMod.MOD_ID, pName));
     }
 
-    private static TagKey<Block> common(String path) {
+    public static TagKey<Block> common(String path) {
         return TagKey.create(Registries.BLOCK, ResourceLocation.fromNamespaceAndPath("c", path));
     }
 

@@ -5,6 +5,7 @@ import com.pasterdream.pasterdreammod.helper.AdvancementHelper;
 import com.pasterdream.pasterdreammod.init.ModBlockEntities;
 import com.pasterdream.pasterdreammod.init.ModShadowDungeonStructureSet;
 import com.pasterdream.pasterdreammod.network.animationstatechange.AnimationStateChangePacket;
+import com.pasterdream.pasterdreammod.tag.ModEntityTypeTags;
 import com.pasterdream.pasterdreammod.world.block.geckolibblock.AnimatableSync;
 import net.minecraft.advancements.AdvancementHolder;
 import net.minecraft.core.BlockPos;
@@ -212,7 +213,7 @@ public class ShadowDungeonPortalTileEntity extends BlockEntity implements GeoBlo
 
                                 for(LivingEntity livingEntity : livingEntities)
                                 {
-                                    if(livingEntity.getType().is(TagKey.create(Registries.ENTITY_TYPE, ResourceLocation.fromNamespaceAndPath(PasterDreamMod.MOD_ID, "shadow_dungeon_mob"))))
+                                    if(livingEntity.getType().is(ModEntityTypeTags.SHADOW_DUNGEON_MOB))
                                     {
                                         livingEntity.discard();
                                     }

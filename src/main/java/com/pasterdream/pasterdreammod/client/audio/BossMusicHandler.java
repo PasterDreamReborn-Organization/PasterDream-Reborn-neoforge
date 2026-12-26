@@ -2,8 +2,8 @@ package com.pasterdream.pasterdreammod.client.audio;
 
 import com.pasterdream.pasterdreammod.PasterDreamMod;
 import com.pasterdream.pasterdreammod.init.ModSounds;
-import com.pasterdream.pasterdreammod.world.entity.AaroncosLeftHandEntity;
-import com.pasterdream.pasterdreammod.world.entity.AaroncosRightHandEntity;
+import com.pasterdream.pasterdreammod.world.entity.aaroncos.AaroncosLeftHandEntity;
+import com.pasterdream.pasterdreammod.world.entity.aaroncos.AaroncosRightHandEntity;
 import net.minecraft.client.Minecraft;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.entity.Mob;

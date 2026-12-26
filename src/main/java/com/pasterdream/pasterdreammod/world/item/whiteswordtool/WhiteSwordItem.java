@@ -8,6 +8,7 @@ import com.pasterdream.pasterdreammod.helper.cooldown.SkillLockHelper;
 import com.pasterdream.pasterdreammod.init.ModEntities;
 import com.pasterdream.pasterdreammod.init.ModItems;
 import com.pasterdream.pasterdreammod.init.ModSounds;
+import com.pasterdream.pasterdreammod.tag.ModEntityTypeTags;
 import com.pasterdream.pasterdreammod.world.entity.WhiteSwordRainProjectileEntity;
 import net.minecraft.core.Holder;
 import net.minecraft.core.registries.Registries;
@@ -295,8 +296,6 @@ public class WhiteSwordItem extends SwordItem {
 
     @EventBusSubscriber(modid = PasterDreamMod.MOD_ID)
     public static class ShadowDamageHandler {
-        private static final TagKey<EntityType<?>> SHADOW_MOB = TagKey.create(Registries.ENTITY_TYPE,
-                ResourceLocation.fromNamespaceAndPath("pasterdream", "shadow_mob"));
 
         @SubscribeEvent
         public static void onLivingHurt(LivingIncomingDamageEvent event) {
@@ -310,7 +309,7 @@ public class WhiteSwordItem extends SwordItem {
                         .map(inv -> inv.findFirstCurio(ModItems.BROOCH_OF_WHITE_ORCHID.get()).isPresent())
                         .orElse(false);
                 float multiplier = 1.0f;
-                if (event.getEntity().getType().is(SHADOW_MOB)) {
+                if (event.getEntity().getType().is(ModEntityTypeTags.SHADOW_MOB)) {
                     multiplier += 0.5f;
                 }
                 if (hasBrooch) {

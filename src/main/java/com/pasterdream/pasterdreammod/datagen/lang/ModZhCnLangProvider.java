@@ -876,8 +876,12 @@ public class ModZhCnLangProvider extends LanguageProvider {
         add("tooltip.pasterdream.dream_harp_of_wanderer.line4", "§7▪ §9冷却时间：30秒");
         add("tooltip.pasterdream.dream_harp_of_wanderer.line5", "§7▪ §4融梦能量消耗：3");
         add(ModItems.LIGHT_BUTTERFLY_CURIO.get(), "夜明蝶");
-        add("tooltip.pasterdream.light_butterfly_curio.effect", "§7▪ §9自身处于低亮度环境下获得夜视");
+        add("tooltip.pasterdream.light_butterfly_curio.mode.auto", "夜视模式：自动");
+        add("tooltip.pasterdream.light_butterfly_curio.mode.always_on", "夜视模式：常亮");
+        add("tooltip.pasterdream.light_butterfly_curio.effect", "▪ 佩戴时仅在低亮度环境下获得夜视");
+        add("tooltip.pasterdream.light_butterfly_curio.effect.always_on", "▪ 佩戴时持续获得夜视");
         add("tooltip.pasterdream.light_butterfly_curio.energy", "§7▪ §4融梦能量消耗：0.24/min");
+        add("tooltip.pasterdream.light_butterfly_curio.switch", "手持右键切换模式");
         add(ModItems.BRIGHT_BUTTERFLY_CURIO.get(), "光明飞蝶");
         add("tooltip.pasterdream.bright_butterfly_curio.effect.gamma", "§7▪ §9获得夜视效果");
         add("tooltip.pasterdream.bright_butterfly_curio.effect.brightness", "§7▪ §9大幅提升画面亮度");
