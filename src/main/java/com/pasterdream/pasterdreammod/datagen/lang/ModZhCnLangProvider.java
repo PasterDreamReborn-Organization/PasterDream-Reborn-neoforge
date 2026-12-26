@@ -2058,7 +2058,7 @@ public class ModZhCnLangProvider extends LanguageProvider {
         add("message.pasterdream.sleep.dream_of_crack.1", "§5你在睡梦中惊醒，背后冒出了些许冷汗，你回忆起自己梦见了往日探索中遇见的奇怪裂隙，在慢慢靠近并凝视着你。");
         add("message.pasterdream.sleep.dream_of_crack.2", "§5那裂隙很可能有古怪，或许应该返回那里去调查一下。");
         add("message.pasterdream.sleep.dream_of_crack.3", "§5我必须知道发生了什么……");
-        add("message.pasterdream.sleep.dream_of_crack.4", "一张寻梦者笔记出现在了你的口袋里");
+        add("message.pasterdream.sleep.dream_of_crack.4", "一本寻梦者笔记出现在了你的口袋里");
         add("advancements.pasterdream.story.dyedream_biomes.title", "山河入梦");
         add("advancements.pasterdream.story.dyedream_biomes.description", "踏遍染梦世界的每一处群系。");
         add("advancements.pasterdream.story.misty_dreaming_lotus.title", "冶梦花莲");
@@ -3095,7 +3095,7 @@ public class ModZhCnLangProvider extends LanguageProvider {
         add("tip.pasterdream.bat_command", "/kill @e[type=minecraft:bat]");
         add("tip.pasterdream.white_fox_pesticide", "白狐牌杀虫剂，专业消杀小精灵，海鸥和各种出生1000年！");
         add("tip.pasterdream.pink_slime", "你看这个粉红史莱姆……欸你有看见它吗？我看不见。");
-        add("tip.pasterdream.pink_sheep", "方块人可以梦到粉红羊吗？");
+        add("tip.pasterdream.pink_sheep", "方块人会梦见粉红羊吗？");
 
         // 梦境短句
         add("tip.pasterdream.fall_into_dreams", "人类坠入梦境。");

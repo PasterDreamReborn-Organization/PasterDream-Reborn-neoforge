@@ -3,8 +3,14 @@ package com.pasterdream.pasterdreammod.compat.kubejs;
 import com.pasterdream.pasterdreammod.PasterDreamTipsManager;
 import com.pasterdream.pasterdreammod.compat.kubejs.food.PasterDreamFoodEvents;
 import com.pasterdream.pasterdreammod.compat.kubejs.food.PasterDreamFoodRegistry;
+import com.pasterdream.pasterdreammod.helper.DreamDimensionHelper;
+import com.pasterdream.pasterdreammod.helper.cooldown.SkillCooldownHelper;
+import com.pasterdream.pasterdreammod.world.item.ModRarities;
 import dev.latvian.mods.kubejs.plugin.KubeJSPlugin;
 import dev.latvian.mods.kubejs.script.BindingRegistry;
+import net.minecraft.network.chat.Component;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.item.Rarity;
 import net.neoforged.neoforge.common.NeoForge;
 
 import java.util.List;
@@ -20,7 +26,10 @@ public class PasterDreamKubeJSPlugin implements KubeJSPlugin {
     @Override
     public void registerBindings(BindingRegistry event) {
         event.add("PasterDreamTips", new TipsBinding());
+        event.add("PasterDreamRarities", new RaritiesBinding());
+        event.add("PasterDreamSkills", new SkillsBinding());
         event.add("PasterDreamFoods", new PasterDreamFoodsBinding());
+        event.add("PasterDreamDimensions", new DreamDimensionsBinding());
     }
 
     public static class TipsBinding {
@@ -51,6 +60,53 @@ public class PasterDreamKubeJSPlugin implements KubeJSPlugin {
 
         public void reset() {
             PasterDreamTipsManager.INSTANCE.resetToDefaults();
+        }
+    }
+
+    public static class RaritiesBinding {
+
+        public List<String> getNames() {
+            return ModRarities.names();
+        }
+
+        public int getTier(String name) {
+            Rarity rarity = ModRarities.byName(name);
+            Integer tier = rarity == null ? null : ModRarities.tierOf(rarity);
+            return tier == null ? 0 : tier;
+        }
+
+        public Rarity getRarity(String name) {
+            return ModRarities.byName(name);
+        }
+
+        public Component getQualityTooltip(String name) {
+            Rarity rarity = ModRarities.byName(name);
+            return rarity == null ? Component.empty() : ModRarities.qualityTooltip(rarity);
+        }
+
+        public String getQualityTooltipString(String name) {
+            return getQualityTooltip(name).getString();
+        }
+    }
+
+    public static class SkillsBinding {
+
+        /**
+         * 对所有 pasterdream:skill_cooldown 物品施加共享冷却，
+         * 时长自动按玩家的 SKILL_COOLDOWN_REDUCTION 属性缩放。
+         */
+        public void startSharedCooldown(Player player, int baseTicks) {
+            SkillCooldownHelper.applySharedCooldown(player, baseTicks);
+        }
+
+        /** 玩家当前技能冷却缩减（SKILL_COOLDOWN_REDUCTION，默认 0.0，+0.2 = 20% 缩减）。 */
+        public float getSkillCooldownReduction(Player player) {
+            return SkillCooldownHelper.getSkillCooldownReduction(player);
+        }
+
+        /** 玩家当前技能伤害倍率（SKILL_DAMAGE_RATE，默认 1.0）。 */
+        public float getSkillDamageRate(Player player) {
+            return SkillCooldownHelper.getSkillDamageMultiplier(player);
         }
     }
 
@@ -109,6 +165,27 @@ public class PasterDreamKubeJSPlugin implements KubeJSPlugin {
         /** 返回全部注册项（键为物品 id）。 */
         public Map<?, ?> getAll() {
             return PasterDreamFoodRegistry.getAll();
+        }
+    }
+
+    /**
+     * 梦境维度绑定：让整合包/KubeJS 脚本在启动阶段把额外维度登记为「梦境维度」，
+     * 使其享受苍白骨针、琴雨梦套装、融梦能量戒指等梦境专属效果。
+     *
+     * <p>用法示例（startup_scripts）：
+     * <pre>{@code
+     * PasterDreamDimensions.register('modid:xxx');
+     * PasterDreamDimensions.unregister('modid:xxx');
+     * }</pre>
+     */
+    public static class DreamDimensionsBinding {
+
+        public boolean register(String dimensionId) {
+            return DreamDimensionHelper.register(dimensionId);
+        }
+
+        public boolean unregister(String dimensionId) {
+            return DreamDimensionHelper.unregister(dimensionId);
         }
     }
 }
