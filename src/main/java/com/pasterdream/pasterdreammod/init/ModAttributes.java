@@ -2,6 +2,7 @@ package com.pasterdream.pasterdreammod.init;
 
 import com.pasterdream.pasterdreammod.PasterDreamMod;
 import net.minecraft.core.registries.Registries;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.ai.attributes.Attribute;
 import net.minecraft.world.entity.ai.attributes.RangedAttribute;
@@ -19,6 +20,8 @@ import net.neoforged.neoforge.registries.DeferredHolder;
 public class ModAttributes {
     public static final DeferredRegister<Attribute> ATTRIBUTES =
             DeferredRegister.create(Registries.ATTRIBUTE, PasterDreamMod.MOD_ID);
+    public static final ResourceLocation SKILL_CD_ID = ResourceLocation.fromNamespaceAndPath(PasterDreamMod.MOD_ID, "elixir_bottle_of_rage_elixir_skill_cd_reduction");
+    public static final ResourceLocation ATTACK_DAMAGE_ID = ResourceLocation.fromNamespaceAndPath(PasterDreamMod.MOD_ID, "elixir_bottle_of_rage_elixir_attack_damage");
 
     public static final DeferredHolder<Attribute, Attribute> SKILL_COOLDOWN_REDUCTION =
             ATTRIBUTES.register("skill_cooldown_reduction", () -> new RangedAttribute(

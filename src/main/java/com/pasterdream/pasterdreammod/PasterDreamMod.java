@@ -37,7 +37,6 @@ import com.pasterdream.pasterdreammod.init.ModEnhanceStoneAttributeRelation;
 import com.pasterdream.pasterdreammod.init.ModEntities;
 import com.pasterdream.pasterdreammod.init.ModFeatures;
 import com.pasterdream.pasterdreammod.init.ModFluidContainerRelation;
-import com.pasterdream.pasterdreammod.init.ModFluidPropertiesRelation;
 import com.pasterdream.pasterdreammod.init.ModFluids;
 import com.pasterdream.pasterdreammod.init.ModFoliagePlacerTypes;
 import com.pasterdream.pasterdreammod.init.ModGameRules;
@@ -188,7 +187,6 @@ public class PasterDreamMod {
     private void commonSetup(FMLCommonSetupEvent event) {
         event.enqueueWork(() -> {
             ModFluidContainerRelation.registerFluidContainerRelation();
-            ModFluidPropertiesRelation.register();
             ModDreamNotesContentRelation.registerDreamNotesContentRelation();
             ModDreamNotesBookContentRelation.registerDreamNotesBookContentRelation();
             ModDreamNotesBookProgressRelation.registerDreamNotesBookProgressRelation();
