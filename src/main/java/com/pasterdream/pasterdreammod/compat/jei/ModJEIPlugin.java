@@ -28,12 +28,14 @@ import com.pasterdream.pasterdreammod.world.block.dreamaccumulator.DreamAccumula
 import com.pasterdream.pasterdreammod.world.block.portal.DyedreamContaminationRecipe;
 import com.pasterdream.pasterdreammod.compat.jei.dreamcauldronrecipe.ElixirBottleSubtypeInterpreter;
 import com.pasterdream.pasterdreammod.compat.jei.dreamcauldronrecipe.CauldronBrewRecipeCatalog;
+import com.pasterdream.pasterdreammod.compat.jei.brewingrecipe.FortuneJellyJeiBrewingRecipe;
 import com.pasterdream.pasterdreammod.compat.jei.weaponworkshopcraftingtablerecipe.WeaponWorkshopCraftingTableRecipeCategory;
 import com.pasterdream.pasterdreammod.compat.jei.shadowblastfurnacerecipe.ShadowBlastFurnaceJEIRecipe;
 import com.pasterdream.pasterdreammod.compat.jei.shadowblastfurnacerecipe.ShadowBlastFurnaceRecipeCategory;
 import com.pasterdream.pasterdreammod.init.ModBlocks;
 import com.pasterdream.pasterdreammod.init.ModFluids;
 import com.pasterdream.pasterdreammod.init.ModItems;
+import com.pasterdream.pasterdreammod.init.ModPotions;
 import com.pasterdream.pasterdreammod.init.ModRecipes;
 import com.pasterdream.pasterdreammod.world.block.researchtable.ResearchTableCopyRecipe;
 import com.pasterdream.pasterdreammod.world.block.researchtable.ResearchTableResearchRecipe;
@@ -56,11 +58,13 @@ import mezz.jei.api.registration.IRecipeCatalystRegistration;
 import mezz.jei.api.registration.IRecipeCategoryRegistration;
 import mezz.jei.api.registration.IGuiHandlerRegistration;
 import mezz.jei.api.registration.IRecipeRegistration;
+import mezz.jei.api.constants.RecipeTypes;
 import mezz.jei.api.constants.VanillaTypes;
 import mezz.jei.api.ingredients.subtypes.IIngredientSubtypeInterpreter;
 import mezz.jei.api.neoforge.NeoForgeTypes;
 import mezz.jei.api.registration.IExtraIngredientRegistration;
 import mezz.jei.api.registration.ISubtypeRegistration;
+import mezz.jei.api.recipe.vanilla.IJeiBrewingRecipe;
 import mezz.jei.api.runtime.IEditModeConfig;
 import mezz.jei.api.runtime.IJeiRuntime;
 import mezz.jei.api.runtime.IIngredientManager;
@@ -76,6 +80,9 @@ import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.effect.MobEffect;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
+import net.minecraft.world.item.alchemy.PotionContents;
+import net.minecraft.world.item.alchemy.Potions;
 import net.minecraft.world.item.component.CustomData;
 import net.minecraft.world.item.crafting.RecipeHolder;
 import net.neoforged.neoforge.fluids.FluidStack;
@@ -187,6 +194,34 @@ public class ModJEIPlugin implements IModPlugin
             registration.addRecipes(ResearchTableCopyRecipeCategory.RESEARCH_TABLE_COPY_RECIPE_TYPE, researchTableCopyJEIRecipes.stream().map(holder -> new ResearchTableCopyJEIRecipe(holder.id(), holder.value())).toList());
             List<RecipeHolder<ResearchTableResearchRecipe>> researchTableResearchJEIRecipes = level.getRecipeManager().getAllRecipesFor(ModRecipes.RESEARCH_TABLE_RESEARCH.get());
             registration.addRecipes(ResearchTableResearchRecipeCategory.RESEARCH_TABLE_RESEARCH_RECIPE_TYPE, researchTableResearchJEIRecipes.stream().map(holder -> new ResearchTableResearchJEIRecipe(holder.id(), holder.value())).toList());
+
+            // ===== 幸运药水酿造配方（原版样式，每步独立注册）=====
+            Item[] potionTypes = {Items.POTION, Items.SPLASH_POTION, Items.LINGERING_POTION};
+            List<IJeiBrewingRecipe> brewingRecipes = new ArrayList<>();
+            for (Item type : potionTypes) {
+                // 福灵果冻：粗制药水 → 幸运药水
+                brewingRecipes.add(new FortuneJellyJeiBrewingRecipe(
+                        List.of(PotionContents.createItemStack(type, Potions.AWKWARD)),
+                        List.of(new ItemStack(ModItems.FORTUNE_JELLY.get())),
+                        PotionContents.createItemStack(type, ModPotions.LUCK),
+                        1
+                ));
+                // 荧石粉：幸运药水 → 幸运药水 II
+                brewingRecipes.add(new FortuneJellyJeiBrewingRecipe(
+                        List.of(PotionContents.createItemStack(type, ModPotions.LUCK)),
+                        List.of(new ItemStack(Items.GLOWSTONE_DUST)),
+                        PotionContents.createItemStack(type, ModPotions.STRONG_LUCK),
+                        1
+                ));
+                // 红石粉：幸运药水 → 长效幸运药水
+                brewingRecipes.add(new FortuneJellyJeiBrewingRecipe(
+                        List.of(PotionContents.createItemStack(type, ModPotions.LUCK)),
+                        List.of(new ItemStack(Items.REDSTONE)),
+                        PotionContents.createItemStack(type, ModPotions.LONG_LUCK),
+                        1
+                ));
+            }
+            registration.addRecipes(RecipeTypes.BREWING, brewingRecipes);
         }
 
         // ===== 物品信息页（JEI 中按 R/U 查看）=====
