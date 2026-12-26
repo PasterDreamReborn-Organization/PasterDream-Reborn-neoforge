@@ -21,7 +21,7 @@ import org.lwjgl.glfw.GLFW;
  * 按键绑定注册中心（客户端）。
  *
  * <p>对应 Forge 1.20.1 源仓库的 {@code init/ModKeyMappings.java}。
- * 按键 → 网络包 → 技能核心 → 特效 链路见 {@code .claude/skills/skill-system/SKILL.md}。
+ * 按键 → 网络包 → 技能核心 → 特效 链路见 {@code .agents/skills/skill-system/SKILL.md}。
  */
 @EventBusSubscriber(modid = PasterDreamMod.MOD_ID, value = Dist.CLIENT)
 public final class ModKeyMappings {

@@ -54,9 +54,25 @@ public class EntityStateGameTests {
 
         foxFire.tick();
         MobEffectInstance regeneration = owner.getEffect(MobEffects.REGENERATION);
-        helper.assertTrue(regeneration != null && regeneration.getDuration() == 15 * 20
-                        && regeneration.getAmplifier() == 1,
-                "狐火力场应为玩家提供 15 秒生命恢复 II");
+        helper.assertTrue(regeneration != null && regeneration.getDuration() == 300
+                        && regeneration.getAmplifier() == 2,
+                "狐火力场应为玩家提供 15 秒生命恢复 III");
+
+        owner.removeEffect(MobEffects.REGENERATION);
+        owner.addEffect(new MobEffectInstance(MobEffects.REGENERATION, 100, 0, false, false, true));
+        foxFire.tick();
+        regeneration = owner.getEffect(MobEffects.REGENERATION);
+        helper.assertTrue(regeneration != null && regeneration.getDuration() <= 100
+                        && regeneration.getAmplifier() == 0,
+                "生命恢复剩余时间大于刷新阈值时狐火不应续期");
+
+        owner.removeEffect(MobEffects.REGENERATION);
+        owner.addEffect(new MobEffectInstance(MobEffects.REGENERATION, 1, 0, false, false, true));
+        foxFire.tick();
+        regeneration = owner.getEffect(MobEffects.REGENERATION);
+        helper.assertTrue(regeneration != null && regeneration.getDuration() == 300
+                        && regeneration.getAmplifier() == 2,
+                "生命恢复剩余时间不大于刷新阈值时狐火应续期为 15 秒生命恢复 III");
         helper.succeed();
     }
 
