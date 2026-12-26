@@ -1531,6 +1531,9 @@ public class ModItems {
     public static final DeferredItem<Item> DYEDREAM_LILY_OF_THE_VALLEY = ITEMS.register("dyedream_lily_of_the_valley",
             () -> new BlockItem(ModBlocks.DYEDREAM_LILY_OF_THE_VALLEY.get(), new Item.Properties()));
 
+    public static final DeferredItem<Item> GOLDEN_LEAF_LILY_OF_THE_VALLEY = ITEMS.register("golden_leaf_lily_of_the_valley",
+            () -> new BlockItem(ModBlocks.GOLDEN_LEAF_LILY_OF_THE_VALLEY.get(), new Item.Properties().rarity(Rarity.UNCOMMON)));
+
     public static final DeferredItem<Item> SINGULARITY_FERN = ITEMS.register("singularity_fern",
             () -> new BlockItem(ModBlocks.SINGULARITY_FERN.get(), new Item.Properties()));
 

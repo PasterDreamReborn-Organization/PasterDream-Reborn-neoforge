@@ -95,6 +95,11 @@ public class AddToolTip
             tooltip.add(Component.translatable("tooltip.pasterdream.dyedream_world_leapstone_0_2_0_test"));
         }
 
+        if(stack.is(ModItems.GOLDEN_LEAF_LILY_OF_THE_VALLEY.get())){
+            tooltip.add(Component.translatable("tooltip.pasterdream.golden_leaf_lily_of_the_valley.1"));
+            tooltip.add(Component.translatable("tooltip.pasterdream.golden_leaf_lily_of_the_valley.2"));
+        }
+
         if(stack.is(ModItems.PURE_HORROR.get())){
             tooltip.add(Component.translatable("tooltip.pasterdream.pure_horror"));
         }

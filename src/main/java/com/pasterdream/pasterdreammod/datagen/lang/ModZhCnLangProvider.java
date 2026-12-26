@@ -350,7 +350,7 @@ public class ModZhCnLangProvider extends LanguageProvider {
         add("tooltip.pasterdreammod.fluffy_wind_bow.6", "§7▪ §9可附魔引雷，会使融梦能量消耗+0.1");
         add(ModItems.WIND_RUNNER_CLOAK.get(), "风行者披风");
         add("effect.pasterdream.wind_thunder_boon", "风雷之佑");
-        add("effect.pasterdream.wind_thunder_boon.description", "穿戴全套萦风合金套装时获得，提高拉弓和弩装填的速度，免疫雷电伤害，在雨天降低10%所受伤害并在雷雨天降低20%所受伤害，概率免疫弹射物伤害，坠落时按住空格消耗饥饿值提供缓降，在雨天时还会提供额外属性加成。");
+        add("effect.pasterdream.wind_thunder_boon.description", "穿戴全套萦风合金套装时获得，提高拉弓和弩装填的速度，免疫雷电伤害，在雨天降低10%所受伤害并在雷雨天降低20%所受伤害，概率免疫弹射物伤害，坠落时按住空格消耗饥饿值提供缓降，非晴朗天气时移动速度与战技冷却缩减增益翻倍。");
         add("attribute.pasterdream.ranged_charge_time_reduction", "拉弓与装填时间缩减");
         add("tooltip.pasterdream.wind_runner_cloak.flight", "§7▪ §9可进行鞘翅飞行");
         add("tooltip.pasterdream.wind_runner_cloak.boost", "§7▪ §9飞行时按住[空格]进行助力");
@@ -359,7 +359,7 @@ public class ModZhCnLangProvider extends LanguageProvider {
         add("tooltip.pasterdreammod.fluffy_wind_alloy_armor.2", "§7套装效果：§b风雷之佑");
         add("tooltip.pasterdreammod.fluffy_wind_alloy_armor.3", "§7▪ §9拉弓与弩装填时间-25%");
         add("tooltip.pasterdreammod.fluffy_wind_alloy_armor.4", "§7▪ §9免疫雷电伤害");
-        add("tooltip.pasterdreammod.fluffy_wind_alloy_armor.5", "§7▪ §9非晴朗天气时单件增益翻倍");
+        add("tooltip.pasterdreammod.fluffy_wind_alloy_armor.5", "§7▪ §9非晴朗天气时移动速度与战技冷却缩减增益翻倍");
         add("tooltip.pasterdreammod.fluffy_wind_alloy_armor.6", "§7▪ §9雨天受到伤害-10%，雷雨天-20%");
         add("tooltip.pasterdreammod.fluffy_wind_alloy_armor.7", "§7▪ §950%概率弹开命中你的弹射物");
         add("tooltip.pasterdreammod.fluffy_wind_alloy_armor.8", "§7▪ §9下落时按住空格可缓降（消耗饥饿度）");
@@ -1186,6 +1186,9 @@ public class ModZhCnLangProvider extends LanguageProvider {
         add("effect.pasterdream.cloud_mist", "云雾");
         add("effect.pasterdream.windproof", "防风");
         add("effect.pasterdream.windproof.description", "效果期间免疫顺风和逆风效果。");
+        add("stat.pasterdream.wind_flight_tailwind", "顺风飞行距离");
+        add("stat.pasterdream.wind_flight_deadwind", "逆风飞行距离");
+        add("stat.pasterdream.break_wind_curtain_passes", "穿过破风幕帐次数");
         add("message.pasterdream.wind_direction.announce.0", "§7§o朝阳升起……呼啸的风正吹往 §a南方");
         add("message.pasterdream.wind_direction.announce.1", "§7§o朝阳升起……呼啸的风正吹往 §a西南方");
         add("message.pasterdream.wind_direction.announce.2", "§7§o朝阳升起……呼啸的风正吹往 §a西方");
@@ -1301,6 +1304,7 @@ public class ModZhCnLangProvider extends LanguageProvider {
         add(ModBlocks.DREAMING_LOTUS.get(), "冶梦莲");
         add(ModBlocks.MISTY_DREAMING_LOTUS.get(), "迷梦冶梦莲");
         add(ModBlocks.DYEDREAM_LILY_OF_THE_VALLEY.get(), "染梦铃兰");
+        add(ModBlocks.GOLDEN_LEAF_LILY_OF_THE_VALLEY.get(), "金叶铃兰");
         add(ModBlocks.BLAZE_FLOWER.get(), "烈焰花");
         add(ModBlocks.WHITE_ORCHID_FLOWER.get(), "白厄花");
         add(ModBlocks.EDELWEISS.get(), "雪绒花");
@@ -1562,6 +1566,7 @@ public class ModZhCnLangProvider extends LanguageProvider {
         add(ModBlocks.POTTED_DYEDREAM_MOSS.get(), "盆栽染梦苔藓");
         add(ModBlocks.POTTED_LINHT_FLOWER.get(), "盆栽苓灯花");
         add(ModBlocks.POTTED_DYEDREAM_LILY_OF_THE_VALLEY.get(), "盆栽染梦铃兰");
+        add(ModBlocks.POTTED_GOLDEN_LEAF_LILY_OF_THE_VALLEY.get(), "盆栽金叶铃兰");
         add(ModBlocks.POTTED_SINGULARITY_FERN.get(), "盆栽奇异蕨");
         add(ModBlocks.POTTED_FERRARIA_CRISPA.get(), "盆栽魔星兰");
         add(ModBlocks.POTTED_EUSTOMA.get(), "盆栽洋桔梗");
@@ -1636,6 +1641,8 @@ public class ModZhCnLangProvider extends LanguageProvider {
         add("tooltip.pasterdream.empty_vessel.2", "§7▪ §999%+20%SAN §c1%-100%SAN");
         add("tooltip.pasterdream.empty_vessel.3", "§7GQ2529的专属遗物");
         add("tooltip.pasterdream.empty_vessel.4", "§6PasterDream开发者");
+        add("tooltip.pasterdream.golden_leaf_lily_of_the_valley.1", "§7Alirea的专属遗物");
+        add("tooltip.pasterdream.golden_leaf_lily_of_the_valley.2", "§e赞助支持者");
         add(ModItems.MAGNIFYING_GLASS_OF_SHERRY.get(), "大侦探的放大镜");
         add("tooltip.pasterdream.magnifying_glass_of_sherry.1", "§7\"我的超级智慧告诉我该使用我的超级力量了！\"");
         add("tooltip.pasterdream.magnifying_glass_of_sherry.2", "§7其实北旭当时也不知道做什么遗物，不过他当时很喜欢橘雪莉，所以就这样了。");

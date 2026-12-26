@@ -28,6 +28,7 @@ import com.pasterdream.pasterdreammod.init.ModBluePrintsContentRelation;
 import com.pasterdream.pasterdreammod.init.ModCreativeModeTabs;
 import com.pasterdream.pasterdreammod.init.ModCommands;
 import com.pasterdream.pasterdreammod.init.ModCriteriaTriggers;
+import com.pasterdream.pasterdreammod.init.ModStats;
 import com.pasterdream.pasterdreammod.init.ModCropRelation;
 import com.pasterdream.pasterdreammod.init.ModDataComponents;
 import com.pasterdream.pasterdreammod.init.ModDreamNotesBookContentRelation;
@@ -120,6 +121,7 @@ public class PasterDreamMod {
         ModDataComponents.register(modEventBus);   // DataComponents
         ModAttachments.register(modEventBus);      // AttachmentType（取代 Forge Capability）
         ModCriteriaTriggers.register(modEventBus); // 自定义进度触发器
+        ModStats.register(modEventBus);            // 自定义统计
         com.pasterdream.pasterdreammod.world.conditions.DyedreamWorldLeapstoneEnabledCondition.register(modEventBus); // 配方条件
 
         // ---- 启动阶段监听 ----
@@ -196,6 +198,7 @@ public class PasterDreamMod {
             ModCropRelation.registerCropRelation();
             ModEnhanceStoneAttributeRelation.registerModEnhanceStoneAttributeRelation();
             ModShadowDungeonStructureSet.register();
+            ModStats.init();
             PotionBottleRegistry.registerDispenserBehavior();
             PotionBottleRegistry.registerAllEffects();
             com.pasterdream.pasterdreammod.world.item.arrows.ArrowDispenserBehaviors.register();
