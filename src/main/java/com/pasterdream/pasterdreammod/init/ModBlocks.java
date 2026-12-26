@@ -34,6 +34,7 @@ import com.pasterdream.pasterdreammod.world.block.shadowdungeonportal.broken.Bro
 import com.pasterdream.pasterdreammod.world.block.shadowdungeonportal.repaired.ShadowDungeonPortalBlock;
 import com.pasterdream.pasterdreammod.world.block.aaroncoseye.AaroncosEyeBlock;
 import com.pasterdream.pasterdreammod.world.block.aaroncoshandchest.AaroncosHandChestBlock;
+import com.pasterdream.pasterdreammod.world.block.DyedreamChestBlock;
 import com.pasterdream.pasterdreammod.world.block.portal.DyedreamCrackBlock;
 import com.pasterdream.pasterdreammod.world.block.portal.DyedreamWorldPortalBlock;
 import com.pasterdream.pasterdreammod.world.block.lifecrystal.LifeCrystalBlock;
@@ -230,6 +231,21 @@ public class ModBlocks {
     public static final DeferredBlock<Block> DYEDREAM_PANE = BLOCKS.register("dyedream_pane", () -> new IronBarsBlock(BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_PINK).ignitedByLava().instrument(NoteBlockInstrument.BASS).sound(SoundType.WOOD).strength(2f, 3f).noOcclusion().dynamicShape()));
     public static final DeferredBlock<Block> DYEDREAM_DOOR = BLOCKS.register("dyedream_door", () -> new DoorBlock(BlockSetType.OAK, BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_PINK).ignitedByLava().instrument(NoteBlockInstrument.BASS).sound(SoundType.WOOD).strength(2f, 3f).noOcclusion().dynamicShape()));
     public static final DeferredBlock<Block> DYEDREAM_TRAPDOOR = BLOCKS.register("dyedream_trapdoor", () -> new TrapDoorBlock(BlockSetType.OAK, BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_PINK).ignitedByLava().instrument(NoteBlockInstrument.BASS).sound(SoundType.WOOD).strength(2f, 3f).noOcclusion().dynamicShape()));
+    public static final WoodType DYEDREAM_WOOD_TYPE = WoodType.register(new WoodType(PasterDreamMod.MOD_ID + ":dyedream", BlockSetType.OAK));
+    public static final DeferredBlock<Block> DYEDREAM_SIGN = BLOCKS.register("dyedream_sign",
+            () -> new StandingSignBlock(DYEDREAM_WOOD_TYPE, BlockBehaviour.Properties.ofFullCopy(Blocks.OAK_SIGN).mapColor(MapColor.COLOR_PINK)));
+    public static final DeferredBlock<Block> DYEDREAM_WALL_SIGN = BLOCKS.register("dyedream_wall_sign",
+            () -> new WallSignBlock(DYEDREAM_WOOD_TYPE, BlockBehaviour.Properties.ofFullCopy(Blocks.OAK_WALL_SIGN).mapColor(MapColor.COLOR_PINK).lootFrom(DYEDREAM_SIGN)));
+    public static final DeferredBlock<Block> DYEDREAM_HANGING_SIGN = BLOCKS.register("dyedream_hanging_sign",
+            () -> new CeilingHangingSignBlock(DYEDREAM_WOOD_TYPE, BlockBehaviour.Properties.ofFullCopy(Blocks.OAK_HANGING_SIGN).mapColor(MapColor.COLOR_PINK)));
+    public static final DeferredBlock<Block> DYEDREAM_WALL_HANGING_SIGN = BLOCKS.register("dyedream_wall_hanging_sign",
+            () -> new WallHangingSignBlock(DYEDREAM_WOOD_TYPE, BlockBehaviour.Properties.ofFullCopy(Blocks.OAK_WALL_HANGING_SIGN).mapColor(MapColor.COLOR_PINK).lootFrom(DYEDREAM_HANGING_SIGN)));
+    public static final DeferredBlock<Block> DYEDREAM_BOOKSHELF = BLOCKS.register("dyedream_bookshelf",
+            () -> new Block(BlockBehaviour.Properties.ofFullCopy(Blocks.BOOKSHELF).mapColor(MapColor.COLOR_PINK)));
+    public static final DeferredBlock<Block> DYEDREAM_CHISELED_BOOKSHELF = BLOCKS.register("dyedream_chiseled_bookshelf",
+            () -> new ChiseledBookShelfBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.CHISELED_BOOKSHELF).mapColor(MapColor.COLOR_PINK)));
+    public static final DeferredBlock<Block> DYEDREAM_CHEST = BLOCKS.register("dyedream_chest",
+            () -> new DyedreamChestBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.CHEST).mapColor(MapColor.COLOR_PINK)));
     public static final DeferredBlock<Block> DYEDREAM_PRESSURE_PLATE = BLOCKS.register("dyedream_pressure_plate", () -> new PressurePlateBlock(BlockSetType.OAK, BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_PINK).ignitedByLava().instrument(NoteBlockInstrument.BASS).sound(SoundType.WOOD).strength(2f, 3f).noCollission().dynamicShape().forceSolidOn()));
     public static final DeferredBlock<Block> DYEDREAM_BUTTON = BLOCKS.register("dyedream_button", () -> new ButtonBlock(BlockSetType.OAK, 30, BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_PINK).ignitedByLava().instrument(NoteBlockInstrument.BASS).sound(SoundType.WOOD).strength(2f, 3f).noCollission().dynamicShape()));
 

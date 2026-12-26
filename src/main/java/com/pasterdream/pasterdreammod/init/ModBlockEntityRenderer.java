@@ -1,6 +1,7 @@
 package com.pasterdream.pasterdreammod.init;
 
 import com.pasterdream.pasterdreammod.world.block.doll.qymdoll.QYMDollBlockEntityRenderer;
+import com.pasterdream.pasterdreammod.client.renderer.DyedreamChestRenderer;
 import com.pasterdream.pasterdreammod.world.block.doll.uuzdoll.UUZDollBlockEntityRenderer;
 import com.pasterdream.pasterdreammod.world.block.desertherotomb.DesertHeroTombBlockEntityRenderer;
 import com.pasterdream.pasterdreammod.world.block.shadowhandtrap.ShadowHandTrapTileRenderer;
@@ -64,6 +65,7 @@ public final class ModBlockEntityRenderer {
         event.registerBlockEntityRenderer(ModBlockEntities.AARONCOS_EYE.get(), AaroncosEyeTileRenderer::new);
         event.registerBlockEntityRenderer(ModBlockEntities.AARONCOS_HAND_CHEST.get(), AaroncosHandChestTileRenderer::new);
         event.registerBlockEntityRenderer(ModBlockEntities.SLUMBER_PALM.get(), SlumberPalmBlockEntityRenderer::new);
+        event.registerBlockEntityRenderer(ModBlockEntities.DYEDREAM_CHEST.get(), DyedreamChestRenderer::new);
         event.registerBlockEntityRenderer(ModBlockEntities.BREAK_WIND_KNIGHT_ALTAR.get(), WindKnightAltarBlockEntityRenderer::new);
     }
 }

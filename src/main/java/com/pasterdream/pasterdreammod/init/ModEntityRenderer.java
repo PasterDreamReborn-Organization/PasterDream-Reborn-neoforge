@@ -1,6 +1,7 @@
 package com.pasterdream.pasterdreammod.init;
 
 import com.pasterdream.pasterdreammod.client.renderer.TerrorbeakRenderer;
+import com.pasterdream.pasterdreammod.client.renderer.DyedreamBoatRenderer;
 import com.pasterdream.pasterdreammod.client.renderer.AaroncosLeftHandRenderer;
 import com.pasterdream.pasterdreammod.client.renderer.AaroncosRightHandRenderer;
 import com.pasterdream.pasterdreammod.client.renderer.ShadowMagicballRenderer;
@@ -58,6 +59,8 @@ public final class ModEntityRenderer {
     }
 
     public static void registerRenderers(EntityRenderersEvent.RegisterRenderers event) {
+        event.registerEntityRenderer(ModEntities.DYEDREAM_BOAT.get(), context -> new DyedreamBoatRenderer(context, false));
+        event.registerEntityRenderer(ModEntities.DYEDREAM_CHEST_BOAT.get(), context -> new DyedreamBoatRenderer(context, true));
         event.registerEntityRenderer(ModEntities.TERRORBEAK.get(), TerrorbeakRenderer::new);
         event.registerEntityRenderer(ModEntities.CRAZY_TERRORBEAK.get(), TerrorbeakRenderer::new);
         event.registerEntityRenderer(ModEntities.WEAKNESS_TERRORBEAK.get(), TerrorbeakRenderer::new);

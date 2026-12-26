@@ -147,7 +147,10 @@ public class ModBlockTagsProvider extends BlockTagsProvider {
                 .add(ModBlocks.DYEDREAM_LOG.get())
                 .add(ModBlocks.DYEDREAM_WOOD.get())
                 .add(ModBlocks.DYEDREAM_PLANKS.get())
-                .add(ModBlocks.DYEDREAM_STAIRS.get())
+                .add(ModBlocks.DYEDREAM_SIGN.get(), ModBlocks.DYEDREAM_WALL_SIGN.get())
+                .add(ModBlocks.DYEDREAM_HANGING_SIGN.get(), ModBlocks.DYEDREAM_WALL_HANGING_SIGN.get())
+                .add(ModBlocks.DYEDREAM_BOOKSHELF.get(), ModBlocks.DYEDREAM_CHISELED_BOOKSHELF.get())
+                .add(ModBlocks.DYEDREAM_CHEST.get())                .add(ModBlocks.DYEDREAM_STAIRS.get())
                 .add(ModBlocks.DYEDREAM_SLAB.get())
                 .add(ModBlocks.DYEDREAM_FENCE.get())
                 .add(ModBlocks.DYEDREAM_FENCE_GATE.get())
@@ -837,12 +840,20 @@ public class ModBlockTagsProvider extends BlockTagsProvider {
         tag(ModBlockTags.STORAGE_BLOCKS_BLACK_METAL)
                 .add(ModBlocks.BLACK_METAL_BLOCK.get());
 
+        tag(BlockTags.STANDING_SIGNS).add(ModBlocks.DYEDREAM_SIGN.get());
+        tag(BlockTags.WALL_SIGNS).add(ModBlocks.DYEDREAM_WALL_SIGN.get());
+        tag(BlockTags.CEILING_HANGING_SIGNS).add(ModBlocks.DYEDREAM_HANGING_SIGN.get());
+        tag(BlockTags.WALL_HANGING_SIGNS).add(ModBlocks.DYEDREAM_WALL_HANGING_SIGN.get());
+        tag(Tags.Blocks.CHESTS_WOODEN).add(ModBlocks.DYEDREAM_CHEST.get());
+
         tag(Tags.Blocks.BOOKSHELVES)
-                .add(ModBlocks.SHADOW_BOOKSHELF.get())
-                .add(ModBlocks.WORN_SHADOW_BOOKSHELF.get())
+                .add(ModBlocks.DYEDREAM_BOOKSHELF.get())
+                .add(ModBlocks.SHADOW_BOOKSHELF.get())                .add(ModBlocks.WORN_SHADOW_BOOKSHELF.get())
                 .add(ModBlocks.COBWEB_SHADOW_BOOKSHELF.get())
                 .add(ModBlocks.KEY_SHADOW_BOOKSHELF.get());
-        tag(BlockTags.ENCHANTMENT_POWER_PROVIDER).add(ModBlocks.SHADOW_BOOKSHELF.get());
+        tag(BlockTags.ENCHANTMENT_POWER_PROVIDER)
+                .add(ModBlocks.DYEDREAM_BOOKSHELF.get())
+                .add(ModBlocks.SHADOW_BOOKSHELF.get());
 
         tag(BlockTags.VALID_SPAWN)
                 .add(ModBlocks.SHADOW_NYLIUM.get())

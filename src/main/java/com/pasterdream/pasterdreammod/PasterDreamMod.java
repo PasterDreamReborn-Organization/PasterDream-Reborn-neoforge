@@ -19,6 +19,7 @@ import com.pasterdream.pasterdreammod.event.RecipeUnlockHandler;
 import com.pasterdream.pasterdreammod.event.NetherChestLootInjection;
 import com.pasterdream.pasterdreammod.event.ModMobDrops;
 import com.pasterdream.pasterdreammod.helper.tooltipadder.AddToolTip;
+import com.pasterdream.pasterdreammod.world.item.DyedreamBoatItem;
 import com.pasterdream.pasterdreammod.init.ModAttachments;
 import com.pasterdream.pasterdreammod.init.ModAttributes;
 import com.pasterdream.pasterdreammod.init.ModBlockEntities;
@@ -186,6 +187,7 @@ public class PasterDreamMod {
 
     private void commonSetup(FMLCommonSetupEvent event) {
         event.enqueueWork(() -> {
+            DyedreamBoatItem.registerDispenserBehaviors();
             ModFluidContainerRelation.registerFluidContainerRelation();
             ModDreamNotesContentRelation.registerDreamNotesContentRelation();
             ModDreamNotesBookContentRelation.registerDreamNotesBookContentRelation();
