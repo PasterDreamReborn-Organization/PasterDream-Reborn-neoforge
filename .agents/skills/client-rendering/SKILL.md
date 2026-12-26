@@ -1,6 +1,6 @@
 ---
 name: client-rendering
-description: 客户端渲染（RenderType、HUD、粒子、音效、GeckoLib 动画模型）。覆盖渲染层注册、粒子行为类、音效注册、Geo 模型/动画文件。当用户要加粒子/音效/渲染层、做 GeckoLib 动画方块或实体、改 HUD 时使用。
+description: 实现或排查客户端渲染层、渲染器、GeckoLib 模型和动画、HUD 布局、粒子、音效字幕或加载提示。仅改数值同步或生成普通物品模型时无需使用。
 ---
 
 # 客户端渲染
@@ -49,13 +49,15 @@ description: 客户端渲染（RenderType、HUD、粒子、音效、GeckoLib 动
 
 ## 加载界面提示
 
-- `client/LoadingTipRenderer.java` 通过 `ScreenEvent.Render.Post` 绘制 Tips。世界读取、保存和接收地形的界面识别见 `document/rule/program/程序规范文档.md`「原版世界过渡界面的 Tips 绘制」。
+- `client/LoadingTipRenderer.java` 通过 `ScreenEvent.Render.Post` 绘制 Tips。世界读取、保存和接收地形的界面识别见 [易犯错误记录](../../../document/rule/program/易犯错误记录.md)「原版世界过渡界面的 Tips 绘制」。
 - `PasterDreamTipsManager.java` 维护默认提示的 `tip.pasterdream.*` 键。正文和标题通过两个语言 Provider 生成，由 `client/LoadingTipRenderer.java` 按客户端语言解析。
 - `PasterDreamTips.add(String)` 接受翻译键或纯文本。未找到对应翻译时显示传入的字符串。`getDefaultTips()` 返回默认提示的翻译键。
 
 ---
 
 ## HUD
+
+仅调整位置、比例或显示条件时从绘制代码入手。若 SAN 或融梦能量与服务端数值不一致，查 [capability](../capability/SKILL.md)。跨维度后状态效果图标丢失，先查 [worldgen](../worldgen/SKILL.md) 的传送补发流程。
 
 - `client/MeltDreamEnergyTank.java`、`client/SanTank.java`、`client/LoseMind.java`
 
@@ -88,4 +90,4 @@ description: 客户端渲染（RenderType、HUD、粒子、音效、GeckoLib 动
 ## 引用文档
 
 - `document/rule/program/架构规范.md` — 客户端分离、粒子系统、GeckoLib 集成
-- `document/rule/program/程序规范文档.md`「服务端粒子的发送距离与客户端粒子设置」— 远端战技粒子的发送与客户端设置
+- [易犯错误记录](../../../document/rule/program/易犯错误记录.md)「服务端粒子的发送距离与客户端粒子设置」— 远端战技粒子的发送与客户端设置

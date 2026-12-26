@@ -1,6 +1,6 @@
 ---
 name: worldgen
-description: 新增/修改世界生成（群系、维度类型、噪声设置、LevelStem、地物 ConfiguredFeature/PlacedFeature、结构、自定义 Feature）。覆盖 bootstrap 数据生成模式。当用户要加群系/维度/结构/地物或改世界生成时使用。
+description: 新增、调整或排查维度、群系、噪声、结构、地物与世界生成注册，处理跨维度传送及传送后客户端效果丢失。仅改生物自然生成用 entity。
 ---
 
 # 世界生成（Worldgen）
@@ -37,6 +37,8 @@ description: 新增/修改世界生成（群系、维度类型、噪声设置、
 
 ## 维度/群系搬运流程
 
+从旧模组迁入时先按 [port-content](../port-content/SKILL.md) 核对映射。仅调整已有群系的生物生成权重时查 [entity](../entity/SKILL.md)。
+
 1. 维度类型 → `ModDimensionTypes.java`（`DimensionType`，含 MonsterSettings）
 2. 噪声设置 → `ModNoiseSettings.java`（`NoiseGeneratorSettings`，含 NoiseRouter + SurfaceRules）
 3. 维度注册 → `ModLevelStems.java`（`LevelStem`，关联 BiomeSource + ChunkGenerator）
@@ -62,6 +64,23 @@ python scripts/convert_structure_item_nbt.py --check src/main/resources/data/pas
 
 ---
 
+## 运行时维度传送
+
+跨维度把玩家送往自定义维度/主世界，统一用 `ServerPlayer.teleportTo(ServerLevel, x, y, z, yRot, xRot)`。
+
+**关键坑**：该重载只发送 `ClientboundRespawnPacket`，客户端会重建一个不带任何效果实例的 `LocalPlayer`，而原版 `changeDimension` 会在重生包后逐条补发效果包。若不处理，会出现「效果还在服务端身上、但客户端图标/HUD 不显示」。
+
+**规范**：任何跨维度 `ServerPlayer.teleportTo(ServerLevel, ...)` 之后，必须紧跟一行：
+
+```java
+TeleportHelper.resendActiveEffects(player); // helper/TeleportHelper.java
+```
+
+- 同维度传送（`teleportTo` 目标 `ServerLevel == player.level()`）不触发重生包，无需补发
+- 已是跨维度调用点的参考：`event/PlayerEvents.java`（睡觉）、`world/wind/WindDirectionHandler.java`、`world/item/PaleBoneneedleItem.java`、`world/item/curio/CurioPassiveHandler.java`、`world/block/portal/DyedreamWorldPortalTeleporter.java`、`world/block/portal/DyedreamCrackBlock.java`、`world/block/twilightlantern/LampShadowWorldTeleporter.java`、`world/dimension/AaroncosArenaTeleporter.java`
+
+---
+
 ## 文件速查
 
 | 用途 | 路径 |
@@ -76,6 +95,7 @@ python scripts/convert_structure_item_nbt.py --check src/main/resources/data/pas
 | 世界生成 datagen | `datagen/common/ModWorldGenProvider.java` |
 | 结构生成辅助 | `helper/structuregenerate/` |
 | 结构生成事件 | `event/ModWorldGenEvents.java` |
+| 跨维度传送补发效果 | `helper/TeleportHelper.java` |
 | 结构物品 NBT 转换 | `scripts/convert_structure_item_nbt.py` |
 
 ---
@@ -83,7 +103,7 @@ python scripts/convert_structure_item_nbt.py --check src/main/resources/data/pas
 ## 引用文档
 
 - `document/rule/program/架构规范.md` — 世界生成数据流、子包划分
-- `document/rule/program/程序规范文档.md`「易犯错误记录」— 骨粉催生与世界生成共用 Feature 时避免重复放置装饰方块
+- [易犯错误记录](../../../document/rule/program/易犯错误记录.md) — 骨粉催生与世界生成共用 Feature 时避免重复放置装饰方块
 
 ## 当前已实现
 

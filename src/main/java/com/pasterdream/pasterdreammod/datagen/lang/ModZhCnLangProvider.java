@@ -524,7 +524,7 @@ public class ModZhCnLangProvider extends LanguageProvider {
         add(ModItems.EMBRYO_NECKLACE.get(), "项链原胚");
         add(ModItems.EMBRYO_RING.get(), "戒指原胚");
         add(ModItems.EMBRYO_BELT.get(), "腰带原胚");
-        add("tooltip.pasterdream.introduction.tooltip", "§f▪ §7简介");
+        add("tooltip.pasterdream.introduction.tooltip", "§7▪ §7简介");
         add("tooltip.pasterdream.embryo.tooltip1", "§7钛金属和灵魂精华而制作的饰品原胚");
         add("tooltip.pasterdream.embryo.tooltip2", "§7利用钛的生命亲和性和灵魂精华的精神连携作用");
         add("tooltip.pasterdream.embryo.tooltip3", "§7使得可以通过用物质实体制作成的饰品来强化自身");
@@ -3111,6 +3111,8 @@ public class ModZhCnLangProvider extends LanguageProvider {
         add("tip.pasterdream.one_of_a_kind_life", "就算有来世转生，属于你的人生依旧是独一无二的。");
         add("tip.pasterdream.happiness_will_come", "在这世上虽然有着各种各样的不幸，但一定会有迎来幸福的时刻。");
         add("tip.pasterdream.glad_you_are_here", "你能来到这个世界，真是太好了。");
+        add("tip.pasterdream.frog_in_the_well", "井底之蛙不知大海之宽广，却知晓天空之蓝。");
+        add("tip.pasterdream.quiet_beauty", "不是所有美好的事物，都需要发生什么。");
 
     }
 }
