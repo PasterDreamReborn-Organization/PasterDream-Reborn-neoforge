@@ -32,6 +32,7 @@ import com.pasterdream.pasterdreammod.world.item.curio.PaleBoneNeedleTalismanIte
 import com.pasterdream.pasterdreammod.world.block.machine.doll.qymdoll.QYMDollItem;
 import com.pasterdream.pasterdreammod.world.block.machine.doll.uuzdoll.UUZDollItem;
 import com.pasterdream.pasterdreammod.PasterDreamMod;
+import com.pasterdream.pasterdreammod.compat.LegacyElixirBottleCompat;
 import com.pasterdream.pasterdreammod.world.item.ModToolTiers;
 import com.pasterdream.pasterdreammod.world.item.ModArmorMaterials;
 import com.pasterdream.pasterdreammod.world.item.BlueDewItem;
@@ -1945,6 +1946,7 @@ public class ModItems {
             () -> new SeniorsDreamBookItem(new Item.Properties().stacksTo(1)));
 
     public static void register(IEventBus eventBus) {
+        LegacyElixirBottleCompat.forEachLegacyId(id -> ITEMS.addAlias(id, ELIXIR_BOTTLE.getId()));
         ITEMS.register(eventBus);
     }
 
