@@ -18,10 +18,12 @@ import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.item.component.CustomData;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.Items;
+import net.minecraft.world.level.material.Fluid;
 import net.minecraft.world.level.storage.loot.LootPool;
 import net.minecraft.world.level.storage.loot.LootTable;
 import net.minecraft.world.level.storage.loot.entries.EmptyLootItem;
 import net.minecraft.world.level.storage.loot.entries.LootItem;
+import net.minecraft.world.level.storage.loot.entries.LootPoolSingletonContainer;
 import net.minecraft.world.level.storage.loot.functions.EnchantWithLevelsFunction;
 import net.minecraft.world.level.storage.loot.functions.SetItemCountFunction;
 import net.minecraft.world.level.storage.loot.functions.SetComponentsFunction;
@@ -36,6 +38,14 @@ public class ModMeltDreamCrystalChestLootTablesProvider implements LootTableSubP
     public ModMeltDreamCrystalChestLootTablesProvider(HolderLookup.Provider registries) {
         this.registries = registries;
     }
+
+    private static LootPoolSingletonContainer.Builder<?> filledElixirBottle(Fluid fluid) {
+        return LootItem.lootTableItem(ModItems.ELIXIR_BOTTLE.get())
+                .apply(SetItemCountFunction.setCount(ConstantValue.exactly(1.0F)))
+                .apply(SetComponentsFunction.setComponent(ModDataComponents.ELIXIR_BOTTLE_FLUID.get(),
+                        SimpleFluidContent.copyOf(new FluidStack(fluid, 1000))));
+    }
+
     @Override
     public void generate(BiConsumer<ResourceKey<LootTable>, LootTable.Builder> consumer) {
         consumer.accept(
@@ -416,14 +426,8 @@ public class ModMeltDreamCrystalChestLootTablesProvider implements LootTableSubP
                                         .setWeight(1)
                                         .apply(SetItemCountFunction.setCount(
                                                 ConstantValue.exactly(1.0F))))
-                                .add(LootItem.lootTableItem(ModItems.MELT_DREAM_LIQUID_BUCKET.get())
-                                        .setWeight(1)
-                                        .apply(SetItemCountFunction.setCount(
-                                                ConstantValue.exactly(1.0F))))
-                                .add(LootItem.lootTableItem(ModItems.ELIXIR_BOTTLE.get()).apply(SetComponentsFunction.setComponent(ModDataComponents.ELIXIR_BOTTLE_FLUID.get(), SimpleFluidContent.copyOf(new FluidStack(ModFluids.RAGE_ELIXIR.get(), 1000))))
-                                        .setWeight(1)
-                                        .apply(SetItemCountFunction.setCount(
-                                                ConstantValue.exactly(1.0F))))
+                                .add(filledElixirBottle(ModFluids.MELT_DREAM_LIQUID.get()).setWeight(1))
+                                .add(filledElixirBottle(ModFluids.RAGE_ELIXIR.get()).setWeight(1))
                                 .add(LootItem.lootTableItem(ModItems.DUKE_COIN_CURIO.get())
                                         .setWeight(1)
                                         .apply(SetItemCountFunction.setCount(
@@ -550,10 +554,7 @@ public class ModMeltDreamCrystalChestLootTablesProvider implements LootTableSubP
                                         .setWeight(2)
                                         .apply(SetItemCountFunction.setCount(
                                                 ConstantValue.exactly(1.0F))))
-                                .add(LootItem.lootTableItem(ModItems.MELT_DREAM_LIQUID_BUCKET.get())
-                                        .setWeight(2)
-                                        .apply(SetItemCountFunction.setCount(
-                                                ConstantValue.exactly(1.0F))))
+                                .add(filledElixirBottle(ModFluids.MELT_DREAM_LIQUID.get()).setWeight(2))
                                 .add(LootItem.lootTableItem(ModItems.YINHUL_COTTON_CANDY.get())
                                         .setWeight(1)
                                         .apply(SetItemCountFunction.setCount(
@@ -562,10 +563,7 @@ public class ModMeltDreamCrystalChestLootTablesProvider implements LootTableSubP
                                         .setWeight(1)
                                         .apply(SetItemCountFunction.setCount(
                                                 ConstantValue.exactly(1.0F))))
-                                .add(LootItem.lootTableItem(ModItems.ELIXIR_BOTTLE.get()).apply(SetComponentsFunction.setComponent(ModDataComponents.ELIXIR_BOTTLE_FLUID.get(), SimpleFluidContent.copyOf(new FluidStack(ModFluids.RAGE_ELIXIR.get(), 1000))))
-                                        .setWeight(1)
-                                        .apply(SetItemCountFunction.setCount(
-                                                ConstantValue.exactly(1.0F))))
+                                .add(filledElixirBottle(ModFluids.RAGE_ELIXIR.get()).setWeight(1))
                         )
                         // ===== 饰品，固定1次抽取 =====
                         .withPool(LootPool.lootPool()
@@ -1118,14 +1116,8 @@ public class ModMeltDreamCrystalChestLootTablesProvider implements LootTableSubP
                                         .setWeight(1)
                                         .apply(SetItemCountFunction.setCount(
                                                 ConstantValue.exactly(1.0F))))
-                                .add(LootItem.lootTableItem(ModItems.MELT_DREAM_LIQUID_BUCKET.get())
-                                        .setWeight(1)
-                                        .apply(SetItemCountFunction.setCount(
-                                                ConstantValue.exactly(1.0F))))
-                                .add(LootItem.lootTableItem(ModItems.ELIXIR_BOTTLE.get()).apply(SetComponentsFunction.setComponent(ModDataComponents.ELIXIR_BOTTLE_FLUID.get(), SimpleFluidContent.copyOf(new FluidStack(ModFluids.RAGE_ELIXIR.get(), 1000))))
-                                        .setWeight(1)
-                                        .apply(SetItemCountFunction.setCount(
-                                                ConstantValue.exactly(1.0F))))
+                                .add(filledElixirBottle(ModFluids.MELT_DREAM_LIQUID.get()).setWeight(1))
+                                .add(filledElixirBottle(ModFluids.RAGE_ELIXIR.get()).setWeight(1))
                                 .add(LootItem.lootTableItem(ModItems.DUKE_COIN_CURIO.get())
                                         .setWeight(1)
                                         .apply(SetItemCountFunction.setCount(
@@ -1376,10 +1368,7 @@ public class ModMeltDreamCrystalChestLootTablesProvider implements LootTableSubP
                                         .setWeight(1)
                                         .apply(SetItemCountFunction.setCount(
                                                 ConstantValue.exactly(1.0F))))
-                                .add(LootItem.lootTableItem(ModItems.ELIXIR_BOTTLE.get()).apply(SetComponentsFunction.setComponent(ModDataComponents.ELIXIR_BOTTLE_FLUID.get(), SimpleFluidContent.copyOf(new FluidStack(ModFluids.RAGE_ELIXIR.get(), 1000))))
-                                        .setWeight(1)
-                                        .apply(SetItemCountFunction.setCount(
-                                                ConstantValue.exactly(1.0F))))
+                                .add(filledElixirBottle(ModFluids.RAGE_ELIXIR.get()).setWeight(1))
                                 .add(LootItem.lootTableItem(ModItems.LEGENDARY_DRAGON_HORN_ICE_CREAM.get())
                                         .setWeight(1)
                                         .apply(SetItemCountFunction.setCount(

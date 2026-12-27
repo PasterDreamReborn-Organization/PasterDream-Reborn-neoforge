@@ -8,10 +8,12 @@ import com.pasterdream.pasterdreammod.helper.pasterdreamingredient.ItemIngredien
 import com.pasterdream.pasterdreammod.init.ModBlocks;
 import com.pasterdream.pasterdreammod.init.ModFluids;
 import com.pasterdream.pasterdreammod.init.ModItems;
+import com.pasterdream.pasterdreammod.recipe.EmptyElixirBottleIngredient;
 import com.pasterdream.pasterdreammod.recipe.NbtPreservingShapedRecipe;
 import com.pasterdream.pasterdreammod.recipe.NbtPreservingShapelessRecipe;
 import com.pasterdream.pasterdreammod.recipe.GoldenFoxTradeRecipe;
 import com.pasterdream.pasterdreammod.world.item.DeepTreasureItem;
+import com.pasterdream.pasterdreammod.world.item.fluidcontainer.elixirbottle.ElixirBottleWithFluidNBTBuilder;
 import com.pasterdream.pasterdreammod.world.item.mortar.MortarCraftingRecipe;
 import com.pasterdream.pasterdreammod.world.item.mortar.MortarRecipe;
 import com.pasterdream.pasterdreammod.world.block.functionblock.portal.dyedreamcrack.DyedreamContaminationRecipe;
@@ -44,6 +46,7 @@ import net.minecraft.world.level.material.Fluids;
 import net.neoforged.neoforge.common.Tags;
 import net.neoforged.neoforge.common.conditions.ICondition;
 import net.neoforged.neoforge.common.crafting.DataComponentIngredient;
+import net.neoforged.neoforge.fluids.FluidStack;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.component.CustomData;
@@ -2380,11 +2383,13 @@ public class ModRecipesProvider extends RecipeProvider {
                 .unlockedBy(getHasName(ModItems.GLASS_JAR.get()), has(ModItems.GLASS_JAR.get()))
                 .save(pWriter);
 
-//        ShapelessRecipeBuilder.shapeless(RecipeCategory.MISC, ModItems.ELIXIR_BOTTLE_OF_MELT_DREAM.get(), 1)
-//                .requires(ModItems.ELIXIR_BOTTLE.get(), 1)
-//                .requires(ModItems.MELT_DREAM_LIQUID_BUCKET.get(), 1)
-//                .unlockedBy(getHasName(ModItems.MELT_DREAM_LIQUID_BUCKET.get()), has(ModItems.MELT_DREAM_LIQUID_BUCKET.get()))
-//                .save(pWriter);
+        // 空瓶与装液瓶共用 ID，排除带流体的瓶子。融梦涌泉桶通过 craftRemainder 返还空桶。
+        ItemStack filledBottle = ElixirBottleWithFluidNBTBuilder.builder(new FluidStack(ModFluids.MELT_DREAM_LIQUID.get(), 1000));
+        ShapelessRecipeBuilder.shapeless(RecipeCategory.MISC, filledBottle)
+                .requires(ModItems.MELT_DREAM_LIQUID_BUCKET.get())
+                .requires(EmptyElixirBottleIngredient.INSTANCE.toVanilla())
+                .unlockedBy(getHasName(ModItems.MELT_DREAM_LIQUID_BUCKET.get()), has(ModItems.MELT_DREAM_LIQUID_BUCKET.get()))
+                .save(pWriter, ResourceLocation.fromNamespaceAndPath(PasterDreamMod.MOD_ID, "fill_elixir_bottle_with_melt_dream_liquid"));
     }
 
     private void glassJarRecipes(RecipeOutput pWriter) {
