@@ -15,8 +15,7 @@ public class ProtectedEffectApplicableMixin {
     private void pasterdream$forceCanBeAffected(CallbackInfoReturnable<Boolean> cir) {
         MobEffectEvent.Applicable self = (MobEffectEvent.Applicable) (Object) this;
         if (self.getEffectInstance() != null
-                && self.getEffectInstance().getEffect().value() instanceof ProtectedRemovalEffect protectedEffect
-                && protectedEffect.forceApplicableWhenAffected()) {
+                && self.getEffectInstance().getEffect().value() instanceof ProtectedRemovalEffect) {
             cir.setReturnValue(true);
         }
     }

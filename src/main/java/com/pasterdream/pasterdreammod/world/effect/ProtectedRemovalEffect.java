@@ -1,28 +1,37 @@
 package com.pasterdream.pasterdreammod.world.effect;
 
-import net.minecraft.world.entity.LivingEntity;
+import com.pasterdream.pasterdreammod.PasterDreamMod;
+import net.minecraft.world.effect.MobEffect;
+import net.minecraft.world.effect.MobEffectCategory;
+import net.minecraft.world.effect.MobEffectInstance;
+import net.neoforged.neoforge.common.EffectCure;
+import net.neoforged.neoforge.event.entity.living.MobEffectEvent;
+import net.neoforged.bus.api.EventPriority;
+import net.neoforged.bus.api.SubscribeEvent;
+import net.neoforged.fml.common.EventBusSubscriber;
 
-/**
- * 「不可被外部清除」的状态效果标记接口（如暗影窥视、回避）。
- * <p>
- * 实现该接口的效果无法被外部清除逻辑移除（牛奶、totem、/effect clear、其它 mod 的清除），
- * 由 {@code ProtectedEffectRemovalMixin} 拦截。仅当通过效果自身的授权方法
- * （如 {@code allowRemoval(LivingEntity)}）显式授权后，正当的移除才能生效；
- * 效果自身计时到期走 {@code iterator.remove()} 路径，不受影响。
- */
-public interface ProtectedRemovalEffect {
+import java.util.Set;
 
-    /** 是否已授权本次移除（只读，不消费授权）。 */
-    boolean hasRemovalAllowance(LivingEntity entity);
+/** 强制施加、免疫外部清除，保留原版计时和隐藏效果。 */
+public abstract class ProtectedRemovalEffect extends MobEffect {
+    protected ProtectedRemovalEffect(MobEffectCategory category, int color) {
+        super(category, color);
+    }
 
-    /** 消费一次授权：已授权返回 true（允许移除），否则返回 false（阻止移除）。 */
-    boolean consumeRemovalAllowance(LivingEntity entity);
+    @Override
+    public final void fillEffectCures(Set<EffectCure> cures, MobEffectInstance instance) {
+        // 不添加牛奶和不死图腾等默认治愈方式。
+    }
 
-    /**
-     * 是否强制可被施加：为 true 时跳过 NeoForge 的 {@code MobEffectEvent.Applicable}
-     * 拒绝结果，避免被其它模组阻止。
-     */
-    default boolean forceApplicableWhenAffected() {
-        return false;
+    // NeoForge 不允许订阅事件的子类继承带 @SubscribeEvent 的父类。
+    @EventBusSubscriber(modid = PasterDreamMod.MOD_ID)
+    public static final class Events {
+        // 旧存档或其他模组可能直接给实例设置治愈方式，NeoForge 会通过迭代器移除。
+        @SubscribeEvent(priority = EventPriority.HIGHEST)
+        public static void onRemove(MobEffectEvent.Remove event) {
+            if (event.getEffect().value() instanceof ProtectedRemovalEffect && !event.getEntity().level().isClientSide()) {
+                event.setCanceled(true);
+            }
+        }
     }
 }

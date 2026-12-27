@@ -44,6 +44,7 @@ description: 实现或排查玩家能力数据（AttachmentType），处理 SAN�
 | SAN 视听覆盖网络（数值与速率由 Attachment 仅同步本人） | `network/san/` |
 | 融梦能量 HUD | `client/MeltDreamEnergyTank.java` |
 | SAN HUD | `client/SanTank.java` |
+| 关闭 SAN 时的修补代价与加护免扣 | `capability/san/SanDisabledHealthCost.java` → `helper/PlayerHealthCost.java`，见[塞西莉亚的加护](../../../document/rule/program/架构规范.md#塞西莉亚的加护) |
 | 低 SAN 失智视觉 | `client/LoseMind.java` |
 | 命令 | `command/meltdreamenergy/MeltDreamEnergy.java`、`command/san/San.java` |
 | SAN 群系倍率 | `helper/sanbiomeratemanager/` |

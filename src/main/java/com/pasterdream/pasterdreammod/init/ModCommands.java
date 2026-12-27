@@ -1,5 +1,6 @@
 package com.pasterdream.pasterdreammod.init;
 
+import com.pasterdream.pasterdreammod.command.effect.EffectDebug;
 import com.pasterdream.pasterdreammod.command.san.IsSanEnabled;
 import com.pasterdream.pasterdreammod.command.san.LowSanEffect;
 import com.pasterdream.pasterdreammod.command.san.MaxSan;
@@ -26,6 +27,7 @@ import net.minecraft.commands.arguments.EntityArgument;
 public final class ModCommands {
     public static void register(CommandDispatcher<CommandSourceStack> dispatcher) {
         dispatcher.register(Commands.literal("pasterdreamdebug").requires(source -> source.hasPermission(2))
+                .then(EffectDebug.command())
                 .then(Commands.literal("meltdreamenergy")
                         .then(Commands.literal("energyvalue")
                                 .then(Commands.argument("player", EntityArgument.player())

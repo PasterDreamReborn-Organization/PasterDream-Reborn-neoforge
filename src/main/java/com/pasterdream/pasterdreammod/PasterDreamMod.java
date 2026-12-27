@@ -1,5 +1,6 @@
 package com.pasterdream.pasterdreammod;
 
+import com.pasterdream.pasterdreammod.world.effect.ProtectedEffects;
 import com.pasterdream.pasterdreammod.event.PlayerEvents;
 import com.pasterdream.pasterdreammod.init.ModLootTables;
 import com.pasterdream.pasterdreammod.event.ModMobSpawnEvents;
@@ -216,7 +217,7 @@ public class PasterDreamMod {
     // 染梦工具增强：穿戴染梦(染梦合金或融梦水晶)套装时伤害 +50%
     public static void onLivingHurt(LivingIncomingDamageEvent event) {
         if (event.getSource().getEntity() instanceof Player player
-                && player.hasEffect(ModEffects.DYEDREAM_UP)) {
+                && ProtectedEffects.get(player, ModEffects.DYEDREAM_UP) != null) {
             ItemStack weapon = player.getMainHandItem();
             if (weapon.getItem() instanceof TieredItem tiered
                     && (tiered.getTier() == ModToolTiers.DYEDREAM
