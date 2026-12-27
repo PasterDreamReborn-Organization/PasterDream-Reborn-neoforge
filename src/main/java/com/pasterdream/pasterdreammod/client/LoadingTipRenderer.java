@@ -13,6 +13,7 @@ import net.minecraft.client.gui.screens.LevelLoadingScreen;
 import net.minecraft.client.gui.screens.ProgressScreen;
 import net.minecraft.client.gui.screens.ReceivingLevelScreen;
 import net.minecraft.client.gui.screens.Screen;
+import net.minecraft.client.multiplayer.ClientLevel;
 import net.minecraft.client.server.IntegratedServer;
 import net.minecraft.locale.Language;
 import net.minecraft.network.chat.Component;
@@ -22,6 +23,7 @@ import net.neoforged.api.distmarker.Dist;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.client.event.ScreenEvent;
+import net.neoforged.neoforge.event.level.LevelEvent;
 
 import java.util.List;
 import java.util.Random;
@@ -34,7 +36,8 @@ public class LoadingTipRenderer {
     private static final int LINE_HEIGHT = 10;
     private static String currentTip = "";
     private static DimensionLoadingRenderer dimensionRenderer;
-    private static boolean joiningSingleplayerWorld;
+    private static boolean loadingNewLevel;
+    private static boolean replacingTerrainScreen;
     private static final Random RANDOM = new Random();
 
     private static final Set<Class<? extends Screen>> LOADING_SCREENS = Set.of(
@@ -62,19 +65,30 @@ public class LoadingTipRenderer {
     }
 
     @SubscribeEvent
-    public static void onScreenInit(ScreenEvent.Init.Post event) {
-        if (event.getScreen().getClass() != ProgressScreen.class) return;
-        // 在旧界面关闭后、首帧之前识别回程，即使首帧被覆盖也不会丢失来源维度。
+    public static void onLevelLoad(LevelEvent.Load event) {
+        if (!(event.getLevel() instanceof ClientLevel target)) return;
+        // setLevel 强制绘制第一帧时，Minecraft.level 仍是旧世界，首次加入时甚至没有玩家连接。
         Minecraft minecraft = Minecraft.getInstance();
-        // 首次加入时还没有旧世界，记到接收地形结束，避免按实际维度重新启用已关闭的读档主题。
-        joiningSingleplayerWorld = minecraft.level == null && minecraft.hasSingleplayerServer();
-        if (minecraft.level != null) {
-            dimensionRenderer = DimensionLoadingRenderer.forTransition(minecraft.level, minecraft.getConnection());
-        }
+        loadingNewLevel = true;
+        boolean worldLoad = minecraft.level == null && minecraft.hasSingleplayerServer();
+        dimensionRenderer = worldLoad && !useSavedWorldTheme() ? null
+                : DimensionLoadingRenderer.forTransition(minecraft.level, target, dimensionRenderer);
     }
 
     @SubscribeEvent
     public static void onScreenOpening(ScreenEvent.Opening event) {
+        // Opening 先于旧屏幕的 Closing。setLevel 的首帧和随后等待地形的页面共用一次过渡。
+        if (event.getNewScreen() instanceof ReceivingLevelScreen) {
+            replacingTerrainScreen = event.getCurrentScreen() instanceof ReceivingLevelScreen;
+            // 同维度重生不创建 ClientLevel，沿用当前世界的主题。
+            ClientLevel level = Minecraft.getInstance().level;
+            if (!loadingNewLevel && level != null) {
+                dimensionRenderer = DimensionLoadingRenderer.forTransition(null, level, dimensionRenderer);
+            }
+            return;
+        }
+        replacingTerrainScreen = false;
+        loadingNewLevel = false;
         if (!(event.getNewScreen() instanceof LevelLoadingScreen)) return;
         // 此时原版已读取并升级存档。重新核对实际玩家数据，也覆盖快速启动、备份恢复等入口。
         IntegratedServer server = Minecraft.getInstance().getSingleplayerServer();
@@ -89,8 +103,7 @@ public class LoadingTipRenderer {
     @SubscribeEvent
     public static void onScreenRenderPre(ScreenEvent.Render.Pre event) {
         Screen screen = event.getScreen();
-        dimensionRenderer = joiningSingleplayerWorld && !useSavedWorldTheme()
-                ? null : DimensionLoadingRenderer.forScreen(screen, dimensionRenderer);
+        dimensionRenderer = DimensionLoadingRenderer.forScreen(screen, dimensionRenderer);
         if (dimensionRenderer != null) {
             event.setCanceled(true);
             List<FormattedCharSequence> tips = PasterDreamClientConfig.DIMENSION_LOADING_TIPS.get()
@@ -102,7 +115,11 @@ public class LoadingTipRenderer {
     @SubscribeEvent
     public static void onScreenClosing(ScreenEvent.Closing event) {
         if (event.getScreen() instanceof ReceivingLevelScreen) {
-            joiningSingleplayerWorld = false;
+            if (replacingTerrainScreen) {
+                replacingTerrainScreen = false;
+                return;
+            }
+            loadingNewLevel = false;
             dimensionRenderer = null;
             currentTip = "";
         }
