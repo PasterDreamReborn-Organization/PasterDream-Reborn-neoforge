@@ -21,7 +21,6 @@ import net.minecraft.client.gui.screens.ProgressScreen;
 import net.minecraft.client.gui.screens.ReceivingLevelScreen;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.client.multiplayer.ClientLevel;
-import net.minecraft.client.multiplayer.ClientPacketListener;
 import net.minecraft.client.renderer.GameRenderer;
 import net.minecraft.client.renderer.texture.MissingTextureAtlasSprite;
 import net.minecraft.client.renderer.texture.TextureAtlasSprite;
@@ -89,32 +88,27 @@ final class DimensionLoadingRenderer {
     }
 
     @Nullable
-    static DimensionLoadingRenderer forTransition(ClientLevel source, @Nullable ClientPacketListener connection) {
-        // setLevel 打开进度页时尚未替换 Minecraft.level，连接已指向新世界。
-        ClientLevel target = connection == null ? null : connection.getLevel();
-        if (target == null || target == source || !PasterDreamClientConfig.DIMENSION_LOADING_SCREEN.get()) return null;
-        if (target.dimension() == Level.OVERWORLD && DreamDimensionHelper.isDreamDimension(source)) {
+    static DimensionLoadingRenderer forTransition(@Nullable ClientLevel source, ClientLevel target,
+                                                  @Nullable DimensionLoadingRenderer current) {
+        if (!PasterDreamClientConfig.DIMENSION_LOADING_SCREEN.get()) return null;
+        if (source != null && target.dimension() == Level.OVERWORLD && DreamDimensionHelper.isDreamDimension(source)) {
             return new DimensionLoadingRenderer(REALITY);
         }
-        return forDimension(target.dimension().location(), null);
+        return forDimension(target.dimension().location(), current);
     }
 
     @Nullable
     static DimensionLoadingRenderer forScreen(Screen screen, @Nullable DimensionLoadingRenderer current) {
-        ClientLevel level = Minecraft.getInstance().level;
-        if (screen.getClass() == ReceivingLevelScreen.class && level != null) {
-            if (!PasterDreamClientConfig.DIMENSION_LOADING_SCREEN.get()) return null;
-            if (level.dimension() == Level.OVERWORLD && current != null && current.theme == REALITY) return current;
-            return forDimension(level.dimension().location(), current);
-        }
         if (current == null || !PasterDreamClientConfig.DIMENSION_LOADING_SCREEN.get()) return null;
-        if (screen.getClass() == ProgressScreen.class) return current;
-        if (level != null) return null;
-        // 单人读档期间尚无本地玩家，保留存档预读的主题。
-        if (screen.getClass() == LevelLoadingScreen.class) return current;
+        if (screen.getClass() == ReceivingLevelScreen.class) return current;
+        if (Minecraft.getInstance().level != null) return null;
+        // 单人读档时 doWorldLoad 会在启动内置服务器前强制绘制一次 ProgressScreen。
+        if (screen.getClass() == ProgressScreen.class || screen.getClass() == LevelLoadingScreen.class) return current;
         if (screen instanceof GenericMessageScreen
                 && screen.getTitle().getContents() instanceof TranslatableContents title
-                && "selectWorld.data_read".equals(title.getKey())) return current;
+                && ("selectWorld.data_read".equals(title.getKey()) || "selectWorld.resource_load".equals(title.getKey()))) {
+            return current;
+        }
         return null;
     }
 
@@ -145,7 +139,7 @@ final class DimensionLoadingRenderer {
                     : Component.translatable("menu.loadingLevel");
         }
         if (screen instanceof ReceivingLevelScreen) return Component.translatable("multiplayer.downloadingTerrain");
-        // setLevel 的过渡页将标题存在私有 header 中，getTitle() 为空。
+        // ProgressScreen 将标题存在私有 header 中，getTitle() 为空。
         if (screen instanceof ProgressScreen) return Component.translatable("connect.joining");
         return screen.getTitle();
     }
