@@ -30,6 +30,7 @@ import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.tags.DamageTypeTags;
+import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.effect.MobEffect;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
@@ -62,7 +63,6 @@ import net.neoforged.neoforge.event.entity.living.LivingDeathEvent;
 import net.neoforged.neoforge.event.entity.living.LivingDamageEvent;
 import net.neoforged.neoforge.event.entity.living.LivingEntityUseItemEvent;
 import net.neoforged.neoforge.event.entity.living.LivingIncomingDamageEvent;
-import net.neoforged.neoforge.event.entity.living.MobEffectEvent;
 import net.neoforged.neoforge.event.entity.player.ArrowLooseEvent;
 import net.neoforged.neoforge.event.tick.PlayerTickEvent;
 import top.theillusivec4.curios.api.CuriosApi;
@@ -153,17 +153,11 @@ public class CurioPassiveHandler {
         projectile.getPersistentData().putBoolean("pasterdream_arrow_velocity_applied", true);
     }
 
-    /** 塞西莉亚的加护：常驻减伤、致命伤害拦截、效果不可移除。 */
+    /** 塞西莉亚的加护：常驻强制20%减伤。 */
     @SubscribeEvent
     public static void onLivingIncomingDamage(LivingIncomingDamageEvent event) {
         if (!(event.getEntity() instanceof Player player)) return;
         if (player.level().isClientSide()) return;
-
-        // 加护生效期间：取消所有伤害
-        if (player.hasEffect(ModEffects.CECILIA_BLESSING)) {
-            event.setCanceled(true);
-            return;
-        }
 
         boolean hasCharm = CuriosApi.getCuriosInventory(player)
                 .map(h -> h.findFirstCurio(ModItems.BLESSING_OF_CECILIA.get()).isPresent())
@@ -171,18 +165,24 @@ public class CurioPassiveHandler {
         if (hasCharm) {
             event.setAmount(event.getAmount() * 0.8F);
         }
+    }
 
-        // 致死于伤害判定（event.getAmount() 已计算抗性）
-        if (player.getHealth() + player.getAbsorptionAmount() - event.getAmount() > 0.0F) return;
+    // 等护甲、抗性、伤害吸收和其他最终伤害修正结算后，再判断是否致死。
+    public static boolean onLivingDamage(Player player, DamageSource source, float amount) {
+        if (player.level().isClientSide() || !player.isAlive() || amount < player.getHealth()) return false;
 
-        if (!event.getSource().is(DamageTypeTags.BYPASSES_INVULNERABILITY)
+        // 不死图腾优先级最高：手持图腾时交给原版结算，避免抢先消耗加护/护符
+        if (!source.is(DamageTypeTags.BYPASSES_INVULNERABILITY)
                 && (player.getMainHandItem().is(Items.TOTEM_OF_UNDYING)
                     || player.getOffhandItem().is(Items.TOTEM_OF_UNDYING))) {
-            return;
+            return false;
         }
 
+        // 塞西莉亚的加护（未失色）：拦截致命伤害
+        boolean hasCharm = CuriosApi.getCuriosInventory(player)
+                .map(h -> h.findFirstCurio(ModItems.BLESSING_OF_CECILIA.get()).isPresent())
+                .orElse(false);
         if (hasCharm) {
-            event.setCanceled(true);
             player.setHealth(1.0F);
 
             CuriosApi.getCuriosInventory(player).ifPresent(handler ->
@@ -211,7 +211,7 @@ public class CurioPassiveHandler {
             player.addEffect(new MobEffectInstance(MobEffects.REGENERATION, 200, 9, false, false));
             player.addEffect(new MobEffectInstance(MobEffects.ABSORPTION, 200, 4, false, false));
             player.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SPEED, 200, 1, false, false));
-            return;
+            return true;
         }
 
         // 苍白骨针护符：梦境维度中拦截致命伤害
@@ -220,7 +220,6 @@ public class CurioPassiveHandler {
                     .map(h -> h.findFirstCurio(ModItems.PALE_BONE_NEEDLE_TALISMAN.get()).isPresent())
                     .orElse(false);
             if (hasTalisman) {
-                event.setCanceled(true);
                 player.setHealth(1.0F);
 
                 // 销毁护符
@@ -255,8 +254,10 @@ public class CurioPassiveHandler {
 
                 // 记录传送延迟（1秒 = 20 tick）
                 player.getPersistentData().putInt("pasterdream_talisman_teleport_delay", 20);
+                return true;
             }
         }
+        return false;
     }
 
     /** QYM套装：常驻强烈 80% 减伤（护甲/附魔结算之后）。 */
@@ -789,20 +790,5 @@ public class CurioPassiveHandler {
         TeleportHelper.resendActiveEffects(sp);
         // 离开梦境维度后恢复进入前的游戏模式（防止卡在冒险模式）
         GameModeHelper.restorePreDreamGameMode(sp);
-    }
-
-    /** 佩戴塞西莉亚的加护时，加护效果不可被移除。 */
-    @SubscribeEvent
-    public static void onMobEffectRemove(MobEffectEvent.Remove event) {
-        var instance = event.getEffectInstance();
-        if (instance == null || instance.getEffect() != ModEffects.CECILIA_BLESSING) return;
-        if (event.getEntity() instanceof Player player
-                && (CuriosApi.getCuriosInventory(player).map(h ->
-                    h.findFirstCurio(ModItems.BLESSING_OF_CECILIA.get()).isPresent()
-                    || h.findFirstCurio(ModItems.FADED_BLESSING_OF_CECILIA.get()).isPresent()
-                ).orElse(false)
-                || QymCatEarsItem.hasFullSet(player))) {
-            event.setCanceled(true);
-        }
     }
 }

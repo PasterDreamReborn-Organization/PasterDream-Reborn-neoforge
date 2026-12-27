@@ -36,6 +36,9 @@ public class ModZhCnLangProvider extends LanguageProvider {
         add("subtitles.pasterdream.melt_dream_crystal_chest_open_rare", "融梦水晶箱：稀有宝藏开启");
         add("subtitles.pasterdream.melt_dream_crystal_chest_open_legend", "融梦水晶箱：传奇宝藏开启");
         add("subtitles.pasterdream.cloak", "衣装展开");
+
+        add("command.pasterdream.effect.cleared", "已清除 %s 的以下无限时长保护效果：%s");
+        add("command.pasterdream.effect.none", "%s 没有符合条件的无限时长保护效果");
         add("tooltip.pasterdream.sand_of_time.6", "§7若融梦水晶箱重置冷却中，使用时会直接跳过该冷却");
         add("message.pasterdream.dream_train.train_pass", "一辆逐梦列车呼啸而过……");
         add("message.pasterdream.dream_train.location_info", "列车向我们暴露了一个位置信息…… §aX：%s §aZ：%s");

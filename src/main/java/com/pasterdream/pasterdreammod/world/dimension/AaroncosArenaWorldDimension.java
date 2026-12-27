@@ -4,9 +4,8 @@ import com.pasterdream.pasterdreammod.PasterDreamMod;
 import com.pasterdream.pasterdreammod.helper.AdvancementHelper;
 import com.pasterdream.pasterdreammod.helper.GameModeHelper;
 import com.pasterdream.pasterdreammod.init.ModBlocks;
-import com.pasterdream.pasterdreammod.init.ModEffects;
 import com.pasterdream.pasterdreammod.init.ModEntities;
-import com.pasterdream.pasterdreammod.world.effect.ShadowSpyonEffect;
+import com.pasterdream.pasterdreammod.world.effect.ProtectedEffects;
 import com.pasterdream.pasterdreammod.world.entity.aaroncos.AbstractAaroncosEntity;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Vec3i;
@@ -166,8 +165,7 @@ public final class AaroncosArenaWorldDimension {
                 for (Player p : arena.players()) {
                     if (p instanceof ServerPlayer sp)
                         AdvancementHelper.grant(sp, DEFEAT_AARONCOS_ADV, "defeat_aaroncos");
-                    ShadowSpyonEffect.allowRemoval(p);
-                    p.removeEffect(ModEffects.SHADOW_SPYON);
+                    ProtectedEffects.endShadowSpyon(p);
                 }
             } else if (isChallengeAbandoned(arena)) {
                 // 清场逻辑：挑战过程中所有玩家均死亡或全部离开竞技场维度 → 清除场内 BOSS（保留物品掉落）

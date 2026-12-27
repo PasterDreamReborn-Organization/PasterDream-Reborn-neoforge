@@ -36,6 +36,9 @@ public class ModEnUsLangProvider extends LanguageProvider {
         add("subtitles.pasterdream.melt_dream_crystal_chest_open_rare", "Melt Dream Crystal Chest opens with rare treasure");
         add("subtitles.pasterdream.melt_dream_crystal_chest_open_legend", "Melt Dream Crystal Chest opens with legendary treasure");
         add("subtitles.pasterdream.cloak", "Cloak unfurls");
+
+        add("command.pasterdream.effect.cleared", "Removed permanent protected effects from %s: %s");
+        add("command.pasterdream.effect.none", "%s has no matching permanent protected effects");
         add("tooltip.pasterdream.sand_of_time.6", "§7If Melt Dream Crystal Chest reset is cooling down, use to skip the cooldown");
         add("message.pasterdream.dream_train.train_pass", "A Dream Train rumbles past...");
         add("message.pasterdream.dream_train.location_info", "The train revealed a location... §aX：%s §aZ：%s");

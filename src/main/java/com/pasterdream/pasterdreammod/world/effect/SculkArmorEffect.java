@@ -2,7 +2,6 @@ package com.pasterdream.pasterdreammod.world.effect;
 
 import com.pasterdream.pasterdreammod.PasterDreamMod;
 import net.minecraft.resources.ResourceLocation;
-import net.minecraft.world.effect.MobEffect;
 import net.minecraft.world.effect.MobEffectCategory;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
@@ -12,28 +11,13 @@ import net.minecraft.world.entity.ai.attributes.AttributeMap;
 import net.minecraft.world.entity.ai.attributes.AttributeModifier;
 import net.minecraft.world.entity.ai.attributes.Attributes;
 
-public class SculkArmorEffect extends MobEffect implements ProtectedRemovalEffect {
+public class SculkArmorEffect extends ProtectedRemovalEffect {
 
     private static final ResourceLocation HP_ID =
             ResourceLocation.fromNamespaceAndPath(PasterDreamMod.MOD_ID, "sculk_armor_health");
 
     public SculkArmorEffect() {
         super(MobEffectCategory.BENEFICIAL, 0x1A4D5E);
-    }
-
-    @Override
-    public boolean hasRemovalAllowance(LivingEntity entity) {
-        return false;
-    }
-
-    @Override
-    public boolean consumeRemovalAllowance(LivingEntity entity) {
-        return false;
-    }
-
-    @Override
-    public boolean forceApplicableWhenAffected() {
-        return true;
     }
 
     @Override

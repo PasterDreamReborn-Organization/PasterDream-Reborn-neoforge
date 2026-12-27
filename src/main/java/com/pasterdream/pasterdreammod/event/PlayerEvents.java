@@ -5,7 +5,7 @@ import com.pasterdream.pasterdreammod.init.ModCriteriaTriggers;
 import com.pasterdream.pasterdreammod.init.ModEffects;
 import com.pasterdream.pasterdreammod.init.ModItems;
 import com.pasterdream.pasterdreammod.helper.TeleportHelper;
-import com.pasterdream.pasterdreammod.world.effect.EvasionEffect;
+import com.pasterdream.pasterdreammod.world.effect.ProtectedEffects;
 import com.pasterdream.pasterdreammod.world.item.dreamnotesbook.DreamNotesBookWithNBTToCreativeModeTab;
 import com.pasterdream.pasterdreammod.world.skill.EvasionEffectHandler;
 import net.minecraft.advancements.AdvancementHolder;
@@ -323,23 +323,12 @@ public class PlayerEvents {
 
     public static void onLivingHurt(LivingIncomingDamageEvent event) {
         if (!(event.getEntity() instanceof Player player)) return;
-        if (!player.hasEffect(ModEffects.EVASION)) return;
         if (player.invulnerableTime > 10 && !event.getSource().is(DamageTypeTags.BYPASSES_COOLDOWN)
                 && event.getAmount() <= player.lastHurt) return;
 
-        var effect = player.getEffect(ModEffects.EVASION);
-        if (effect == null) return;
-
-        int amplifier = effect.getAmplifier();
-        int duration = effect.getDuration();
-        EvasionEffect.allowRemoval(player);
-        player.removeEffect(ModEffects.EVASION);
-
-        // multi-level evasion: consume one level, keep remainder
-        if (amplifier > 0) {
-            player.addEffect(new MobEffectInstance(ModEffects.EVASION,
-                    duration, amplifier - 1, false, false));
-        } else {
+        int layers = ProtectedEffects.consumeEvasion(player);
+        if (layers == 0) return;
+        if (layers == 1) {
             // 回避次数用完：转身衣装状态效果自动取消
             player.removeEffect(ModEffects.TURNBACK_CLOAK);
         }

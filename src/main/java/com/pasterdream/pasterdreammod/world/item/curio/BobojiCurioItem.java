@@ -1,5 +1,6 @@
 package com.pasterdream.pasterdreammod.world.item.curio;
 
+import com.pasterdream.pasterdreammod.world.effect.ProtectedEffects;
 import com.pasterdream.pasterdreammod.PasterDreamMod;
 import com.pasterdream.pasterdreammod.init.ModAttributes;
 import com.pasterdream.pasterdreammod.init.ModEffects;
@@ -86,7 +87,7 @@ public class BobojiCurioItem extends Item implements ICurioItem {
         if (level.isClientSide()) return;
 
         var entity = slotContext.entity();
-        var evasion = entity.getEffect(ModEffects.EVASION);
+        var evasion = ProtectedEffects.get(entity, ModEffects.EVASION);
 
         // 识别刚触发的瞬身术：BlinkSkill 记录了施法时间，回避时长是否被十字章项链延长不影响判断
         if (evasion != null && level instanceof ServerLevel sl) {

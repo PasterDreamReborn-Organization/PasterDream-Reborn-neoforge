@@ -37,7 +37,7 @@ description: 新增或排查 Curios 饰品、ICurioItem、槽位标签、重复�
 
 ## 被动效果
 
-- 跨物品的被动分支放 `world/item/curio/CurioPassiveHandler.java`，按来源事件类型订阅 NeoForge 事件；目前只迁入蝴蝶星发卡的 `LivingChangeTargetEvent`
+- 跨物品的被动分支放 `world/item/curio/CurioPassiveHandler.java`，按来源事件类型订阅 NeoForge 事件。免死判定在 `Player#actuallyHurt` 扣除伤害吸收后执行
 - 事件驱动型也可在 `event/PlayerEvents.java` 注册 handler，用 `CuriosApi.getCuriosInventory()` 检测是否装备
 - 需临时属性修改时，创建自定义 `MobEffect`（`world/effect/`），构造中 `addAttributeModifier()`，注册到 `init/ModEffects.java`
 
@@ -59,6 +59,9 @@ description: 新增或排查 Curios 饰品、ICurioItem、槽位标签、重复�
 | 饰品实现 | `world/item/curio/` |
 | 夜明蝶手持切换模式与佩戴夜视 | `world/item/curio/LightButterflyCurioItem.java`（`use`、`curioTick`） |
 | 被动处理器 | `world/item/curio/CurioPassiveHandler.java` |
+| 免死饰品判定 | `CeciliaPlayerMixin` → `CurioPassiveHandler#onLivingDamage`，见 [Curios 集成规范](../../../document/rule/program/架构规范.md#curios-集成规范) |
+| 回避扣层与加护状态读取 | `ProtectedEffects.consumeEvasion`、`ProtectedEffects.get`，见[受保护状态效果](../../../document/rule/program/架构规范.md#受保护状态效果) |
+| 加护期间的无敌、生命快照与生命代价免除 | `world/effect/CeciliaBlessingEffect.java`、`helper/CeciliaHealthSnapshot.java`，见[塞西莉亚的加护](../../../document/rule/program/架构规范.md#塞西莉亚的加护) |
 | 品质系统 | `world/item/ModRarities.java` |
 | 玩家槽位分配 | `src/main/resources/data/pasterdream/curios/entities/player.json`（手动维护） |
 | 戒指槽数量 | `src/main/resources/data/pasterdream/curios/slots/ring.json`（手动维护） |
