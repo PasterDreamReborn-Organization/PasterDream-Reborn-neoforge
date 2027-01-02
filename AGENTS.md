@@ -7,6 +7,7 @@
 - 迁移期文档（2026-11-24 归档，仅作历史查证，不再按批次更新）：[迁移批次记录](document/reference/archive/迁移批次记录.md)、[迁移任务线](document/reference/迁移任务线.md)、[迁移现状盘点](document/reference/迁移现状盘点.md)。
 - 玩家更新日志：[CHANGELOG.md](CHANGELOG.md)，只保留书写规则与未发布段；已归档版本与迁移期日志在 `changelog/`，归档件只作历史查证。
 - 权威程序规范：`document/rule/program/`。架构约定与“已迁入内容”必须区分。
+- [minecraft-art](.agents/skills/minecraft-art/SKILL.md) 用于原版风格建模与像素美术，涵盖物品、方块和实体纹理的绘制与评审。
 - 领域工作流：`.agents/skills/`，数据生成用 `datagen`，世界生成用 `worldgen`；API 以锁定的 NeoForge 21.1.249 源码与实际编译为准。
 
 ## 来源与持续同步

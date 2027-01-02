@@ -63,6 +63,8 @@ import com.pasterdream.pasterdreammod.world.item.SnowballPebbleItem;
 import com.pasterdream.pasterdreammod.world.item.prophecycard.ProphecyCardItem;
 import com.pasterdream.pasterdreammod.world.item.armoritem.MeltDreamCrystalArmorHandler;
 import com.pasterdream.pasterdreammod.capability.meltdreamenergy.MeltDreamAuraHandler;
+import net.minecraft.world.effect.MobEffectInstance;
+import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.entity.Mob;
 import net.minecraft.world.entity.ai.attributes.Attributes;
@@ -288,6 +290,29 @@ public class PasterDreamMod {
                 && event.getEntity() instanceof Mob mob
                 && !event.getEntity().level().isClientSide) {
             mob.setNoAi(false);
+        }
+    }
+
+    // 纷争标记被移除（到期/死亡/清除）时，清空所有被强制指定的仇恨，
+    // 让怪物立即停止追击与射击，而不是继续朝消失目标的方向攻击。
+    @SubscribeEvent
+    public void onConflictMarkRemoved(MobEffectEvent.Remove event) {
+        clearConflictTargets(event.getEntity(), event.getEffectInstance());
+    }
+    @SubscribeEvent
+    public void onConflictMarkExpired(MobEffectEvent.Expired event) {
+        clearConflictTargets(event.getEntity(), event.getEffectInstance());
+    }
+
+    private void clearConflictTargets(LivingEntity marked, MobEffectInstance effect) {
+        if (effect == null || effect.getEffect().value() != ModEffects.CONFLICT_MARK.get()) return;
+        if (marked.level().isClientSide()) return;
+
+        double range = Config.CONFLICT_MARK_RANGE.get() + 32.0;
+        for (Mob mob : marked.level().getEntitiesOfClass(Mob.class, marked.getBoundingBox().inflate(range))) {
+            if (mob.getTarget() == marked) {
+                mob.setTarget(null);
+            }
         }
     }
 

@@ -455,7 +455,8 @@ public class ProphecyCardItem extends Item {
                     continue;
                 }
                 // 硬编码禁止
-                if (entity.getType() == ModEntities.MELT_DREAM_CRYSTAL_ENTITY.get()) {
+                if (entity.getType() == ModEntities.MELT_DREAM_CRYSTAL_ENTITY.get()
+                        || entity.getType() == ModEntities.NAMELESS.get()) {
                     continue;
                 }
                 Optional<Vec3> clip = entity.getBoundingBox().inflate(0.3).clip(eyePos, endPos);

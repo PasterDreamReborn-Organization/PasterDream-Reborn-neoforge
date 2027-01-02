@@ -1123,6 +1123,7 @@ public class ModEnUsLangProvider extends LanguageProvider {
         add(ModItems.JELLYFISH_MUD.get(), "Jellyfish Mud");
         add(ModItems.JELLYFISH_JELLO.get(), "Jellfish Jello");
         add(ModItems.PINEAPPLE_LOVE_SEA.get(), "Pineapple Love Sea");
+        add("tooltip.pasterdream.pineapple_love_sea", "——only need a sip, Make pineapple wolf drunk");
         add(ModItems.ELIXIR_BOTTLE.get(), "Elixir Bottle");
         add("tooltip.pasterdreammod.elixir_bottle_of_rage_elixir.1", "§7Effects after drinking:");
         add("tooltip.pasterdreammod.elixir_bottle_of_rage_elixir.2", "§7▪ §9-15% Skill cooldown, +20% Attack damage (until death)");
