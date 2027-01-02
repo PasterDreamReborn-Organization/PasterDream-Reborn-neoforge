@@ -20,6 +20,7 @@ import net.minecraft.nbt.Tag;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.storage.loot.LootTable;
 import net.neoforged.neoforge.gametest.GameTestHolder;
 import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
@@ -54,6 +55,22 @@ public class ShadowDungeonGameTests {
             "shadow_dungeon_nameless_dyedream_world",
             "shadow_dungeon_nameless_overworld",
             "shadow_dungeon_repository");
+
+    @GameTest(template = "empty")
+    public static void shadowDungeonGateResistsWater(GameTestHelper helper) {
+        var gate = ModBlocks.SHADOW_DUNGEON_GATE.get();
+        for (var state : gate.getStateDefinition().getPossibleStates()) {
+            helper.assertTrue(state.blocksMotion(), "暗影地牢门的所有部件都应阻挡流体");
+        }
+        var source = new BlockPos(1, 2, 1);
+        helper.setBlock(source.below(), gate);
+        helper.setBlock(source, Blocks.WATER);
+        var level = helper.getLevel();
+        var pos = helper.absolutePos(source);
+        level.getFluidState(pos).tick(level, pos);
+        helper.assertBlockPresent(gate, source.below());
+        helper.succeed();
+    }
 
     @GameTest(template = "empty")
     public static void shadowDungeonRegistries(GameTestHelper helper) {

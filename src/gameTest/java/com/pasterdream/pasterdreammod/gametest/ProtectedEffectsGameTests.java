@@ -51,6 +51,8 @@ public class ProtectedEffectsGameTests {
     @GameTest(template = "empty")
     public static void protectedEffectsSurviveCuresAndRepairBeforeTick(GameTestHelper helper) {
         var player = helper.makeMockPlayer(GameType.SURVIVAL);
+        // baseTick 不推进 tickCount，避开染梦护甲每 600 tick 添加吸收效果的时点，单独验证快照恢复。
+        player.tickCount = 1;
         var evasion = new MobEffectInstance(ModEffects.EVASION, 3, 1);
         var event = new MobEffectEvent.Applicable(player, evasion, null);
         event.setResult(MobEffectEvent.Applicable.Result.DO_NOT_APPLY);

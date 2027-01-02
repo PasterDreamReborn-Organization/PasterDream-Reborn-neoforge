@@ -5,14 +5,13 @@ import com.pasterdream.pasterdreammod.capability.san.ISanModifier;
 import com.pasterdream.pasterdreammod.capability.san.SanHelper;
 import com.pasterdream.pasterdreammod.helper.DreamDimensionHelper;
 import com.pasterdream.pasterdreammod.init.ModAttributes;
-import com.pasterdream.pasterdreammod.init.ModEffects;
+import com.pasterdream.pasterdreammod.world.effect.CeciliaBlessingEffect;
 import com.pasterdream.pasterdreammod.world.item.IndestructibleItemEntity;
 import com.pasterdream.pasterdreammod.world.item.ModArmorMaterials;
 import net.minecraft.core.Holder;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerPlayer;
-import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.EquipmentSlotGroup;
@@ -68,7 +67,7 @@ public class QymCatEarsItem extends ArmorItem implements ISanModifier {
                 && sp.getItemBySlot(EquipmentSlot.HEAD) == stack) {
             SanHelper.setPlayerSanAndSync(sp, SanHelper.getPlayerMaxSan(sp));
             if (hasFullSet(sp) && DreamDimensionHelper.isDreamDimension(sp.level())) {
-                sp.addEffect(new MobEffectInstance(ModEffects.CECILIA_BLESSING, 20, 0, false, false));
+                CeciliaBlessingEffect.grant(sp, 20);
             }
         }
     }
