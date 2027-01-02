@@ -237,7 +237,7 @@ public class ModZhCnLangProvider extends LanguageProvider {
         add("effect.pasterdream.insane.description", "san低于20%的时候获得，获得极为严重的负面效果，视线会被特殊的视觉效果覆盖，san在1%~10%时会获得疯狂II，循环播放音效并视角抖动，san低于1%时获得疯狂III，前面所述负面会得到加强。（视觉效果，抖动和音效可以指令或配置关闭）");
         add("effect.pasterdream.cook", "料理");
         add("effect.pasterdream.rest", "休憩");
-        add("effect.pasterdream.rest.description", "触摸琴雨梦玩偶或睡觉后获得，效果持续期间获得理智光环。");
+        add("effect.pasterdream.rest.description", "在琴雨梦玩偶，营火附近或通过睡觉获得，效果持续期间获得理智光环。");
         add("attribute.pasterdream.blink_cooldown_reduction", "瞬身术冷却缩减");
         add("attribute.pasterdream.san_variability", "理智光环");
         add("attribute.pasterdream.max_san_extra", "理智上限加成");
@@ -1123,6 +1123,7 @@ public class ModZhCnLangProvider extends LanguageProvider {
         add(ModItems.JELLYFISH_MUD.get(), "水母泥");
         add(ModItems.JELLYFISH_JELLO.get(), "水母果冻");
         add(ModItems.PINEAPPLE_LOVE_SEA.get(), "凤梨爱琴海");
+        add("tooltip.pasterdream.pineapple_love_sea", "§7§o--仅需一口，就能让狼狼迷醉");
         add(ModItems.ELIXIR_BOTTLE.get(), "灵药瓶");
         add("tooltip.pasterdreammod.elixir_bottle_of_rage_elixir.1", "§7饮用后获得效果：");
         add("tooltip.pasterdreammod.elixir_bottle_of_rage_elixir.2", "§7▪ §9技能冷却时间-15%，攻击伤害+20%（直至死亡）");
@@ -3122,6 +3123,8 @@ public class ModZhCnLangProvider extends LanguageProvider {
         add("tip.pasterdream.null_tip", "java.lang.NullPointerException:Tooltip for the mod is Null");
         add("tip.pasterdream.repeated_title", "PasterDream Tip: PasterDream Tip: PasterDream Tip: PasterDream Tip:");
         add("tip.pasterdream.click_to_enter_text", "点击输入文本");
+        add("tip.pasterdream.f3_c_crash", "长按 F3 + C 会导致游戏崩溃。（这不是BUG）");
+        add("tip.pasterdream.alt_f4_close", "Alt + F4 会关闭选中的窗口，别被人骗着按了。");
 
         // 人生哲理
         add("tip.pasterdream.place_to_return", "有的事物依然不变，也有的却已经改变。即便如此——也有想要回到的地方。");

@@ -5,7 +5,7 @@ import com.pasterdream.pasterdreammod.PasterDreamMod;
 import com.pasterdream.pasterdreammod.capability.san.SanHelper;
 import com.pasterdream.pasterdreammod.helper.DreamDimensionHelper;
 import com.pasterdream.pasterdreammod.helper.GameModeHelper;
-import com.pasterdream.pasterdreammod.world.item.armoritem.qym.QymCatEarsItem;
+import com.pasterdream.pasterdreammod.world.item.itemhelper.armoritem.qym.QymCatEarsItem;
 import com.pasterdream.pasterdreammod.helper.TeleportHelper;
 import com.pasterdream.pasterdreammod.init.ModAttributes;
 import com.pasterdream.pasterdreammod.init.ModCriteriaTriggers;
@@ -15,9 +15,10 @@ import com.pasterdream.pasterdreammod.init.ModNetwork;
 import com.pasterdream.pasterdreammod.init.ModParticleTypes;
 import com.pasterdream.pasterdreammod.init.ModSounds;
 import com.pasterdream.pasterdreammod.network.curio.CurioActivationPacket;
+import com.pasterdream.pasterdreammod.world.effect.CeciliaBlessingEffect;
 import com.pasterdream.pasterdreammod.world.entity.ThrownPotionBottle;
 import com.pasterdream.pasterdreammod.world.entity.TrailArrowEntity;
-import com.pasterdream.pasterdreammod.world.item.PotionBottleItem;
+import com.pasterdream.pasterdreammod.world.item.functionitem.potionbottle.PotionBottleItem;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Holder;
 import net.minecraft.core.registries.BuiltInRegistries;
@@ -206,7 +207,7 @@ public class CurioPassiveHandler {
                         player.getX(), player.getY(), player.getZ(), 32, 1, 1, 1, 0.2);
             }
 
-            player.addEffect(new MobEffectInstance(ModEffects.CECILIA_BLESSING, 100, 0, false, false));
+            CeciliaBlessingEffect.grant(player, 100);
             player.addEffect(new MobEffectInstance(MobEffects.DAMAGE_RESISTANCE, 200, 4, false, false));
             player.addEffect(new MobEffectInstance(MobEffects.REGENERATION, 200, 9, false, false));
             player.addEffect(new MobEffectInstance(MobEffects.ABSORPTION, 200, 4, false, false));
@@ -243,7 +244,7 @@ public class CurioPassiveHandler {
                 }
 
                 // 施加效果：1.5秒塞西莉亚的加护 + 瞬间治疗
-                player.addEffect(new MobEffectInstance(ModEffects.CECILIA_BLESSING, 30, 0, false, false));
+                CeciliaBlessingEffect.grant(player, 30);
                 player.addEffect(new MobEffectInstance(MobEffects.HEAL, 1, 0, false, false));
 
                 // 触发骨针使用进度

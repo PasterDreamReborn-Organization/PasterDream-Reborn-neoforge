@@ -1,6 +1,6 @@
 package com.pasterdream.pasterdreammod.network.debugtool;
 
-import com.pasterdream.pasterdreammod.world.item.debugtool.menu.DebugToolBlockEditorMenu;
+import com.pasterdream.pasterdreammod.world.item.debugitem.debugtool.menu.DebugToolBlockEditorMenu;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.FriendlyByteBuf;
 import com.pasterdream.pasterdreammod.PasterDreamMod;

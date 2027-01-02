@@ -3,7 +3,7 @@ package com.pasterdream.pasterdreammod.world.entity;
 import com.pasterdream.pasterdreammod.helper.MinionFilterHelper;
 import com.pasterdream.pasterdreammod.init.ModEntities;
 import com.pasterdream.pasterdreammod.init.ModParticleTypes;
-import com.pasterdream.pasterdreammod.world.item.grasstool.KusanagiVenomHelper;
+import com.pasterdream.pasterdreammod.world.item.weaponandtoolitem.grasstool.KusanagiVenomHelper;
 import net.minecraft.core.Holder;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.nbt.CompoundTag;

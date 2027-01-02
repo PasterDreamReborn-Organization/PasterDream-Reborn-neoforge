@@ -3,7 +3,7 @@ package com.pasterdream.pasterdreammod.client;
 import com.pasterdream.pasterdreammod.PasterDreamMod;
 import com.pasterdream.pasterdreammod.init.ModNetwork;
 import com.pasterdream.pasterdreammod.network.skill.TerraBladeSwingPacket;
-import com.pasterdream.pasterdreammod.world.item.TerraBladeItem;
+import com.pasterdream.pasterdreammod.world.item.weaponandtoolitem.TerraBladeItem;
 import net.minecraft.client.Minecraft;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.entity.player.Player;

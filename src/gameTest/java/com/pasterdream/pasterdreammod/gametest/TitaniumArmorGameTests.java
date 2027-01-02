@@ -5,7 +5,7 @@ import com.pasterdream.pasterdreammod.init.ModEffects;
 import com.pasterdream.pasterdreammod.init.ModItems;
 import com.pasterdream.pasterdreammod.recipe.NbtPreservingShapelessRecipe;
 import com.pasterdream.pasterdreammod.world.effect.TitaniumArmorEffect;
-import com.pasterdream.pasterdreammod.world.item.armoritem.TitaniumArmorItem;
+import com.pasterdream.pasterdreammod.world.item.itemhelper.armoritem.TitaniumArmorItem;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.core.registries.BuiltInRegistries;

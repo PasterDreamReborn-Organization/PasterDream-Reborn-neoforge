@@ -5,7 +5,7 @@
       "name": "PASTERDREAM_COMMON",
       "constructor": "(ILjava/lang/String;Lnet/minecraft/ChatFormatting;)V",
       "parameters": {
-        "class": "com/pasterdream/pasterdreammod/world/item/ModRarities",
+        "class": "com/pasterdream/pasterdreammod/world/item/itemhelper/ModRarities",
         "field": "COMMON_PROXY"
       }
     },
@@ -14,7 +14,7 @@
       "name": "PASTERDREAM_EXCELLENT",
       "constructor": "(ILjava/lang/String;Lnet/minecraft/ChatFormatting;)V",
       "parameters": {
-        "class": "com/pasterdream/pasterdreammod/world/item/ModRarities",
+        "class": "com/pasterdream/pasterdreammod/world/item/itemhelper/ModRarities",
         "field": "EXCELLENT_PROXY"
       }
     },
@@ -23,7 +23,7 @@
       "name": "PASTERDREAM_SUPERIOR",
       "constructor": "(ILjava/lang/String;Lnet/minecraft/ChatFormatting;)V",
       "parameters": {
-        "class": "com/pasterdream/pasterdreammod/world/item/ModRarities",
+        "class": "com/pasterdream/pasterdreammod/world/item/itemhelper/ModRarities",
         "field": "SUPERIOR_PROXY"
       }
     },
@@ -32,7 +32,7 @@
       "name": "PASTERDREAM_MASTER",
       "constructor": "(ILjava/lang/String;Lnet/minecraft/ChatFormatting;)V",
       "parameters": {
-        "class": "com/pasterdream/pasterdreammod/world/item/ModRarities",
+        "class": "com/pasterdream/pasterdreammod/world/item/itemhelper/ModRarities",
         "field": "MASTER_PROXY"
       }
     },
@@ -41,7 +41,7 @@
       "name": "PASTERDREAM_ANCIENT",
       "constructor": "(ILjava/lang/String;Lnet/minecraft/ChatFormatting;)V",
       "parameters": {
-        "class": "com/pasterdream/pasterdreammod/world/item/ModRarities",
+        "class": "com/pasterdream/pasterdreammod/world/item/itemhelper/ModRarities",
         "field": "ANCIENT_PROXY"
       }
     },
@@ -50,7 +50,7 @@
       "name": "PASTERDREAM_EPIC",
       "constructor": "(ILjava/lang/String;Lnet/minecraft/ChatFormatting;)V",
       "parameters": {
-        "class": "com/pasterdream/pasterdreammod/world/item/ModRarities",
+        "class": "com/pasterdream/pasterdreammod/world/item/itemhelper/ModRarities",
         "field": "EPIC_PROXY"
       }
     },
@@ -59,7 +59,7 @@
       "name": "PASTERDREAM_LEGENDARY",
       "constructor": "(ILjava/lang/String;Lnet/minecraft/ChatFormatting;)V",
       "parameters": {
-        "class": "com/pasterdream/pasterdreammod/world/item/ModRarities",
+        "class": "com/pasterdream/pasterdreammod/world/item/itemhelper/ModRarities",
         "field": "LEGENDARY_PROXY"
       }
     },
@@ -68,7 +68,7 @@
       "name": "PASTERDREAM_MIRACLE",
       "constructor": "(ILjava/lang/String;Lnet/minecraft/ChatFormatting;)V",
       "parameters": {
-        "class": "com/pasterdream/pasterdreammod/world/item/ModRarities",
+        "class": "com/pasterdream/pasterdreammod/world/item/itemhelper/ModRarities",
         "field": "MIRACLE_PROXY"
       }
     },

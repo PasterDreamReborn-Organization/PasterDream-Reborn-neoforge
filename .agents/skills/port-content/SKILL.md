@@ -31,7 +31,7 @@ description: 将原版 PasterDream 已实装的方块、物品、装备、饰品
 
 ### 当前工具迁移实现（批次 004）
 
-- `world/item/ModToolTiers` 已迁入钛金，1.21 使用 `getIncorrectBlocksForDrops()`，不能复制旧 `getLevel()`；工具攻击属性通过 `Item.Properties.attributes(SwordItem/DiggerItem.createAttributes(...))` 设置。
+- `world/item/itemhelper/ModToolTiers` 已迁入钛金，1.21 使用 `getIncorrectBlocksForDrops()`，不能复制旧 `getLevel()`；工具攻击属性通过 `Item.Properties.attributes(SwordItem/DiggerItem.createAttributes(...))` 设置。
 - 钛金工作台升级使用 `recipe/NbtPreservingShapelessRecipe`，只复制组件 patch 并清零损伤；锻造升级保留损伤。不要复制完整默认组件或擅自统一两种升级行为。
 - 组件配方的数据生成与网络编解码已落地；钛金护甲与三种来源配方路径已迁入。棉花作物及首份棉花的生存获取、有序保留配方、流体容器配平仍待迁移。新增内容按依赖选择实现，不能将下文旧 API 示例当作现成代码。
 
@@ -87,8 +87,8 @@ description: 将原版 PasterDream 已实装的方块、物品、装备、饰品
 
 ### 工具
 
-- 先在 `world/item/ModToolTiers.java` 中定义 `Tier` 枚举值
-- 创建 `world/item/<material>tool/` 包，放客制化工具类
+- 先在 `world/item/itemhelper/ModToolTiers.java` 中定义 `Tier` 枚举值
+- 创建 `world/item/weaponandtoolitem/<material>tool/` 包，放客制化工具类
 - 共享逻辑提取到 `*ToolHelper` 包级工具类
 - `SwordItem(Tier, int damage, float speed, Properties)`
 - `PickaxeItem(Tier, int damage, float speed, Properties)`
@@ -98,8 +98,8 @@ description: 将原版 PasterDream 已实装的方块、物品、装备、饰品
 
 ### 护甲
 
-- 先在 `world/item/ModArmorMaterials.java` 中定义 `ArmorMaterial` 枚举值
-- 套装效果：创建 `world/item/armoritem/` 下的客制化头盔类，`inventoryTick` 检测全套施加 buff
+- 先在 `world/item/itemhelper/ModArmorMaterials.java` 中定义 `ArmorMaterial` 枚举值
+- 套装效果：创建 `world/item/itemhelper/armoritem/` 下的客制化头盔类，`inventoryTick` 检测全套施加 buff
 - 其余三件用原版 `ArmorItem`（仅头盔需要客制化类）
 - 纹理：物品图标 `textures/item/<id>.png`，穿戴模型 `textures/models/armor/<material>_layer_1/2.png`
 
@@ -311,8 +311,8 @@ description: 将原版 PasterDream 已实装的方块、物品、装备、饰品
 | 方块注册 | `init/ModBlocks.java` |
 | 物品注册 | `init/ModItems.java` |
 | 实体注册 | `init/ModEntities.java` |
-| 工具等级 | `world/item/ModToolTiers.java` |
-| 护甲材料 | `world/item/ModArmorMaterials.java` |
+| 工具等级 | `world/item/itemhelper/ModToolTiers.java` |
+| 护甲材料 | `world/item/itemhelper/ModArmorMaterials.java` |
 | 创造模式标签 | `init/ModCreativeModeTabs.java` |
 | 客制化方块 | `world/block/` |
 | 客制化物品 | `world/item/` |
@@ -323,7 +323,7 @@ description: 将原版 PasterDream 已实装的方块、物品、装备、饰品
 | 效果纹理 | `src/main/resources/assets/pasterdream/textures/mob_effect/` |
 | 玩家事件 | `event/PlayerEvents.java` |
 | 饰品槽位标签 | `src/main/resources/data/curios/tags/item/`（手动维护） |
-| 品质系统 | `world/item/ModRarities.java` |
+| 品质系统 | `world/item/itemhelper/ModRarities.java` |
 | 实体实现 | `world/entity/` |
 | 实体模型 | `client/model/`（GeckoLib `GeoModel`） |
 | 实体渲染器 | `client/renderer/`（GeckoLib `GeoEntityRenderer` 或标准渲染器） |

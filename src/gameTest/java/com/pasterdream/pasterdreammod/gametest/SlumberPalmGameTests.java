@@ -8,7 +8,7 @@ import com.pasterdream.pasterdreammod.init.ModFluids;
 import com.pasterdream.pasterdreammod.init.ModItems;
 import com.pasterdream.pasterdreammod.world.block.planet.windjourneyplanet.slumberpalm.SlumberPalmSaplingBlock;
 import com.pasterdream.pasterdreammod.world.block.planet.windjourneyplanet.slumberpalm.slumberpalmblock.SlumberPalmWallBlock;
-import com.pasterdream.pasterdreammod.world.item.mortar.MortarMenu;
+import com.pasterdream.pasterdreammod.world.item.functionitem.mortar.MortarMenu;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.gametest.framework.GameTest;

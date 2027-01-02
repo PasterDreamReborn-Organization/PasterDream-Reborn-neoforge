@@ -237,7 +237,7 @@ public class ModEnUsLangProvider extends LanguageProvider {
         add("effect.pasterdream.insane.description", "When sanity falls below 20%, you get it and experience extremely severe negative effects. Your vision will be covered with special visual effects. When san is between 1% and 10%, you get Insane II, with looping sound effects and camera shakes. When sanity drops below 1%, you get Insane III, and the aforementioned negative effects are intensified. (Visual effects, shaking, and sound effects can be turned off with commands or config)");
         add("effect.pasterdream.cook", "Cook");
         add("effect.pasterdream.rest", "Rest");
-        add("effect.pasterdream.rest.description", "Touch the QYM doll or get it after sleeping, and you'll get a san aura while the effect lasts.");
+        add("effect.pasterdream.rest.description", "Obtained near the QYM doll or campfire, or by sleeping. Gain a sanity aura while the effect lasts.");
         add("attribute.pasterdream.blink_cooldown_reduction", "Blink Cooldown Reduction");
         add("attribute.pasterdream.san_variability", "Sanity Variability");
         add("attribute.pasterdream.max_san_extra", "Max Sanity Bonus");
@@ -1123,6 +1123,7 @@ public class ModEnUsLangProvider extends LanguageProvider {
         add(ModItems.JELLYFISH_MUD.get(), "Jellyfish Mud");
         add(ModItems.JELLYFISH_JELLO.get(), "Jellfish Jello");
         add(ModItems.PINEAPPLE_LOVE_SEA.get(), "Pineapple Love Sea");
+        add("tooltip.pasterdream.pineapple_love_sea", "§7§o--only need a sip, Make pineapple wolf drunk");
         add(ModItems.ELIXIR_BOTTLE.get(), "Elixir Bottle");
         add("tooltip.pasterdreammod.elixir_bottle_of_rage_elixir.1", "§7Effects after drinking:");
         add("tooltip.pasterdreammod.elixir_bottle_of_rage_elixir.2", "§7▪ §9-15% Skill cooldown, +20% Attack damage (until death)");
@@ -2967,6 +2968,8 @@ public class ModEnUsLangProvider extends LanguageProvider {
         add("tip.pasterdream.null_tip", "java.lang.NullPointerException:Tooltip for the mod is Null");
         add("tip.pasterdream.repeated_title", "PasterDream Tip: PasterDream Tip: PasterDream Tip: PasterDream Tip:");
         add("tip.pasterdream.click_to_enter_text", "Click to enter text");
+        add("tip.pasterdream.f3_c_crash", "Holding down F3 + C will crash the game. (It's not a bug.)");
+        add("tip.pasterdream.alt_f4_close", "Alt + F4 closes the active window. Don't let anyone trick you into pressing it!");
 
         // 人生哲理
         add("tip.pasterdream.place_to_return", "Some things stay the same, and some change. Even so, there's still a place I want to return to.");

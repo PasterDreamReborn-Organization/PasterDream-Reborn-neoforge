@@ -1,9 +1,9 @@
 package com.pasterdream.pasterdreammod.network.menu;
 
-import com.pasterdream.pasterdreammod.world.item.debugtool.menu.DebugToolItemEditorMenu;
+import com.pasterdream.pasterdreammod.world.item.debugitem.debugtool.menu.DebugToolItemEditorMenu;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.FriendlyByteBuf;
-import com.pasterdream.pasterdreammod.world.item.debugtool.DebugToolItem;
+import com.pasterdream.pasterdreammod.world.item.debugitem.debugtool.DebugToolItem;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.inventory.Slot;
 import net.minecraft.world.item.ItemStack;

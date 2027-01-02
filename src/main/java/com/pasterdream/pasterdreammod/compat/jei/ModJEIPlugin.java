@@ -41,11 +41,11 @@ import com.pasterdream.pasterdreammod.world.block.machine.researchtable.Research
 import com.pasterdream.pasterdreammod.world.block.machine.researchtable.ResearchTableResearchRecipe;
 import com.pasterdream.pasterdreammod.world.item.curio.RedDewRingItem;
 import com.pasterdream.pasterdreammod.world.item.curio.StrikeRingItem;
-import com.pasterdream.pasterdreammod.world.item.PotionBottleItem;
-import com.pasterdream.pasterdreammod.world.item.fluidcontainer.elixirbottle.ElixirBottleItem;
-import com.pasterdream.pasterdreammod.world.item.prophecycard.ProphecyCardItem;
+import com.pasterdream.pasterdreammod.world.item.functionitem.potionbottle.PotionBottleItem;
+import com.pasterdream.pasterdreammod.world.item.containeritem.fluidcontainer.elixirbottle.ElixirBottleItem;
+import com.pasterdream.pasterdreammod.world.item.functionitem.prophecycard.ProphecyCardItem;
 import com.pasterdream.pasterdreammod.world.block.machine.weaponworkshop.craftingtable.WeaponWorkshopCraftingTableRecipe;
-import com.pasterdream.pasterdreammod.world.item.mortar.MortarRecipe;
+import com.pasterdream.pasterdreammod.world.item.functionitem.mortar.MortarRecipe;
 import com.pasterdream.pasterdreammod.world.block.machine.claypan.ClaypanRecipe;
 import com.pasterdream.pasterdreammod.world.block.machine.claypan.ClaypanScreen;
 import com.pasterdream.pasterdreammod.world.block.machine.dreamcauldron.DreamCauldronRecipe;

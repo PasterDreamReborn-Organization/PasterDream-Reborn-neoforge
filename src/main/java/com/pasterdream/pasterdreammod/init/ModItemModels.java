@@ -2,8 +2,8 @@ package com.pasterdream.pasterdreammod.init;
 
 import com.pasterdream.pasterdreammod.PasterDreamMod;
 import com.pasterdream.pasterdreammod.helper.renderhelper.CustomRendererBakedModel;
-import com.pasterdream.pasterdreammod.world.item.dreamnotesbook.DreamNotesBookModel;
-import com.pasterdream.pasterdreammod.world.item.dreamnotesbook.DreamNotesBookRegistry;
+import com.pasterdream.pasterdreammod.world.item.functionitem.dreamnotesbook.DreamNotesBookModel;
+import com.pasterdream.pasterdreammod.world.item.functionitem.dreamnotesbook.DreamNotesBookRegistry;
 import net.minecraft.client.resources.model.BakedModel;
 import net.minecraft.client.resources.model.ModelResourceLocation;
 import net.minecraft.resources.ResourceLocation;

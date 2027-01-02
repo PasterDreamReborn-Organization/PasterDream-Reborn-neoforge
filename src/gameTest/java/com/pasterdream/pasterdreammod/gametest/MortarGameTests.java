@@ -10,9 +10,9 @@ import com.pasterdream.pasterdreammod.helper.pasterdreamingredient.ItemIngredien
 import com.pasterdream.pasterdreammod.recipe.genericrecipe.recipematchandprocess.GenericRecipeInventory;
 import com.pasterdream.pasterdreammod.recipe.genericrecipe.recipematchandprocess.GenericRecipeMatcher;
 import com.pasterdream.pasterdreammod.recipe.genericrecipe.recipematchandprocess.GenericRecipeProcesser;
-import com.pasterdream.pasterdreammod.world.item.mortar.MortarRecipe;
-import com.pasterdream.pasterdreammod.world.item.mortar.MortarDataHandler;
-import com.pasterdream.pasterdreammod.world.item.mortar.MortarMenu;
+import com.pasterdream.pasterdreammod.world.item.functionitem.mortar.MortarRecipe;
+import com.pasterdream.pasterdreammod.world.item.functionitem.mortar.MortarDataHandler;
+import com.pasterdream.pasterdreammod.world.item.functionitem.mortar.MortarMenu;
 import net.minecraft.gametest.framework.GameTest;
 import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.core.NonNullList;

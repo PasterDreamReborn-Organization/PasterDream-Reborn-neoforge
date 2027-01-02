@@ -3,7 +3,7 @@ package com.pasterdream.pasterdreammod.gametest;
 import com.pasterdream.pasterdreammod.Config;
 import com.pasterdream.pasterdreammod.PasterDreamMod;
 import com.pasterdream.pasterdreammod.init.ModItems;
-import com.pasterdream.pasterdreammod.world.item.dreamtrainticket.DreamTrainTicketItem;
+import com.pasterdream.pasterdreammod.world.item.functionitem.dreamtrainticket.DreamTrainTicketItem;
 import net.minecraft.gametest.framework.GameTest;
 import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.resources.ResourceLocation;

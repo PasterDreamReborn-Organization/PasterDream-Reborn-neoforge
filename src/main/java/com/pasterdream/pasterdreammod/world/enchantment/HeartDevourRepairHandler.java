@@ -4,7 +4,7 @@ import com.pasterdream.pasterdreammod.PasterDreamMod;
 import com.pasterdream.pasterdreammod.init.ModAttachments;
 import com.pasterdream.pasterdreammod.capability.san.SanDisabledHealthCost;
 import com.pasterdream.pasterdreammod.init.ModEnchantment;
-import com.pasterdream.pasterdreammod.world.item.armoritem.MeltDreamCrystalArmorItem;
+import com.pasterdream.pasterdreammod.world.item.itemhelper.armoritem.MeltDreamCrystalArmorItem;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.item.ItemStack;
 import net.neoforged.neoforge.event.tick.PlayerTickEvent;

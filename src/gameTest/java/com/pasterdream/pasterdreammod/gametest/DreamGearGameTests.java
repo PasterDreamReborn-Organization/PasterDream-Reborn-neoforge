@@ -5,8 +5,8 @@ import com.pasterdream.pasterdreammod.init.ModAttributes;
 import com.pasterdream.pasterdreammod.init.ModEffects;
 import com.pasterdream.pasterdreammod.init.ModItems;
 import com.pasterdream.pasterdreammod.world.block.machine.weaponworkshop.craftingtable.WeaponWorkshopCraftingTableRecipe;
-import com.pasterdream.pasterdreammod.world.item.ModRarities;
-import com.pasterdream.pasterdreammod.world.item.armoritem.qym.QymCatEarsItem;
+import com.pasterdream.pasterdreammod.world.item.itemhelper.ModRarities;
+import com.pasterdream.pasterdreammod.world.item.itemhelper.armoritem.qym.QymCatEarsItem;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.core.registries.Registries;
@@ -68,7 +68,7 @@ public class DreamGearGameTests {
                     "暗影合金护甲应为史诗且防火");
             player.setItemSlot(slots.get(i), stack);
         }
-        helper.assertTrue(com.pasterdream.pasterdreammod.world.item.armoritem.ShadowAlloyArmorItem.hasFullSet(player),
+        helper.assertTrue(com.pasterdream.pasterdreammod.world.item.itemhelper.armoritem.ShadowAlloyArmorItem.hasFullSet(player),
                 "穿满四件应识别为整套");
         helper.succeed();
     }

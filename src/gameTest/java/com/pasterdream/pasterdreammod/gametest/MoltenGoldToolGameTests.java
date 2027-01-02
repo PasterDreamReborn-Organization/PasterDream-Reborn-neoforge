@@ -2,7 +2,7 @@ package com.pasterdream.pasterdreammod.gametest;
 
 import com.pasterdream.pasterdreammod.PasterDreamMod;
 import com.pasterdream.pasterdreammod.init.ModItems;
-import com.pasterdream.pasterdreammod.world.item.moltengoldtool.MoltenGoldSwordItem;
+import com.pasterdream.pasterdreammod.world.item.weaponandtoolitem.moltengoldtool.MoltenGoldSwordItem;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.core.registries.BuiltInRegistries;

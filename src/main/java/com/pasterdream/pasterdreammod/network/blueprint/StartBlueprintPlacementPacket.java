@@ -3,7 +3,7 @@ package com.pasterdream.pasterdreammod.network.blueprint;
 import com.pasterdream.pasterdreammod.PasterDreamMod;
 import com.pasterdream.pasterdreammod.helper.blueprint.BlueprintPlacementManager;
 import com.pasterdream.pasterdreammod.init.ModDataComponents;
-import com.pasterdream.pasterdreammod.world.item.blueprints.BluePrintItem;
+import com.pasterdream.pasterdreammod.world.item.functionitem.blueprints.BluePrintItem;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.network.codec.StreamCodec;

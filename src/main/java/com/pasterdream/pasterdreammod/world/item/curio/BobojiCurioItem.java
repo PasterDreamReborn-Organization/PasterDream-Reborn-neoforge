@@ -5,7 +5,7 @@ import com.pasterdream.pasterdreammod.PasterDreamMod;
 import com.pasterdream.pasterdreammod.init.ModAttributes;
 import com.pasterdream.pasterdreammod.init.ModEffects;
 import com.pasterdream.pasterdreammod.init.ModParticleTypes;
-import com.pasterdream.pasterdreammod.world.item.ModRarities;
+import com.pasterdream.pasterdreammod.world.item.itemhelper.ModRarities;
 import com.pasterdream.pasterdreammod.world.skill.BlinkSkill;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.network.chat.Component;

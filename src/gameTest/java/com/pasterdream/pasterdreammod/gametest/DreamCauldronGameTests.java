@@ -11,8 +11,8 @@ import com.pasterdream.pasterdreammod.world.block.machine.dreamcauldron.DreamCau
 import com.pasterdream.pasterdreammod.world.block.machine.dreamcauldron.DreamCauldronMenu;
 import com.pasterdream.pasterdreammod.world.block.machine.dreamcauldron.potion.CauldronPotionModule;
 import com.pasterdream.pasterdreammod.world.block.machine.dreamcauldron.potion.PotionEffectCodec;
-import com.pasterdream.pasterdreammod.world.item.fluidcontainer.elixirbottle.ElixirBottleItem;
-import com.pasterdream.pasterdreammod.world.item.PotionBottleItem;
+import com.pasterdream.pasterdreammod.world.item.containeritem.fluidcontainer.elixirbottle.ElixirBottleItem;
+import com.pasterdream.pasterdreammod.world.item.functionitem.potionbottle.PotionBottleItem;
 import net.minecraft.core.BlockPos;
 import net.minecraft.gametest.framework.GameTest;
 import net.minecraft.gametest.framework.GameTestHelper;

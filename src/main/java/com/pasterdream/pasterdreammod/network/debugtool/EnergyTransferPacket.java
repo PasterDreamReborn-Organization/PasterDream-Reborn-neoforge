@@ -1,10 +1,10 @@
 package com.pasterdream.pasterdreammod.network.debugtool;
 
 import com.pasterdream.pasterdreammod.helper.energycalculator.EnergyCalculator;
-import com.pasterdream.pasterdreammod.world.item.debugtool.generichandler.EnergyStorageLaunchData;
-import com.pasterdream.pasterdreammod.world.item.debugtool.generichandler.IDebugItemHandlerAndFluidHandlerAndEnergyStorageEditorMenu;
+import com.pasterdream.pasterdreammod.world.item.debugitem.debugtool.generichandler.EnergyStorageLaunchData;
+import com.pasterdream.pasterdreammod.world.item.debugitem.debugtool.generichandler.IDebugItemHandlerAndFluidHandlerAndEnergyStorageEditorMenu;
 import net.minecraft.network.FriendlyByteBuf;
-import com.pasterdream.pasterdreammod.world.item.debugtool.DebugToolItem;
+import com.pasterdream.pasterdreammod.world.item.debugitem.debugtool.DebugToolItem;
 import net.minecraft.server.level.ServerPlayer;
 import net.neoforged.neoforge.energy.IEnergyStorage;
 import com.pasterdream.pasterdreammod.PasterDreamMod;

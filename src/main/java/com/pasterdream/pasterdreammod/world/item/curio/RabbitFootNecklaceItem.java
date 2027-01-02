@@ -1,6 +1,6 @@
 package com.pasterdream.pasterdreammod.world.item.curio;
 
-import com.pasterdream.pasterdreammod.world.item.ModRarities;
+import com.pasterdream.pasterdreammod.world.item.itemhelper.ModRarities;
 import com.pasterdream.pasterdreammod.PasterDreamMod;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;

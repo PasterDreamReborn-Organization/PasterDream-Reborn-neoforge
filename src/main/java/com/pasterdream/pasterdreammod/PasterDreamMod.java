@@ -20,7 +20,7 @@ import com.pasterdream.pasterdreammod.event.RecipeUnlockHandler;
 import com.pasterdream.pasterdreammod.event.NetherChestLootInjection;
 import com.pasterdream.pasterdreammod.event.ModMobDrops;
 import com.pasterdream.pasterdreammod.helper.tooltipadder.AddToolTip;
-import com.pasterdream.pasterdreammod.world.item.DyedreamBoatItem;
+import com.pasterdream.pasterdreammod.world.item.functionitem.DyedreamBoatItem;
 import com.pasterdream.pasterdreammod.init.ModAttachments;
 import com.pasterdream.pasterdreammod.init.ModAttributes;
 import com.pasterdream.pasterdreammod.init.ModBlockEntities;
@@ -55,14 +55,16 @@ import com.pasterdream.pasterdreammod.init.ModTreeDecoratorTypes;
 import com.pasterdream.pasterdreammod.world.dimension.AaroncosArenaTeleporter;
 import com.pasterdream.pasterdreammod.world.dimension.AaroncosArenaWorldDimension;
 import com.pasterdream.pasterdreammod.world.wind.WindDirectionHandler;
-import com.pasterdream.pasterdreammod.world.item.ModArmorMaterials;
-import com.pasterdream.pasterdreammod.world.item.ModToolTiers;
-import com.pasterdream.pasterdreammod.world.item.PebbleItem;
-import com.pasterdream.pasterdreammod.world.item.PotionBottleRegistry;
-import com.pasterdream.pasterdreammod.world.item.SnowballPebbleItem;
-import com.pasterdream.pasterdreammod.world.item.prophecycard.ProphecyCardItem;
-import com.pasterdream.pasterdreammod.world.item.armoritem.MeltDreamCrystalArmorHandler;
+import com.pasterdream.pasterdreammod.world.item.itemhelper.ModArmorMaterials;
+import com.pasterdream.pasterdreammod.world.item.itemhelper.ModToolTiers;
+import com.pasterdream.pasterdreammod.world.item.functionitem.PebbleItem;
+import com.pasterdream.pasterdreammod.world.item.functionitem.potionbottle.PotionBottleRegistry;
+import com.pasterdream.pasterdreammod.world.item.functionitem.SnowballPebbleItem;
+import com.pasterdream.pasterdreammod.world.item.functionitem.prophecycard.ProphecyCardItem;
+import com.pasterdream.pasterdreammod.world.item.itemhelper.armoritem.MeltDreamCrystalArmorHandler;
 import com.pasterdream.pasterdreammod.capability.meltdreamenergy.MeltDreamAuraHandler;
+import net.minecraft.world.effect.MobEffectInstance;
+import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.entity.Mob;
 import net.minecraft.world.entity.ai.attributes.Attributes;
@@ -203,7 +205,7 @@ public class PasterDreamMod {
             ModStats.init();
             PotionBottleRegistry.registerDispenserBehavior();
             PotionBottleRegistry.registerAllEffects();
-            com.pasterdream.pasterdreammod.world.item.arrows.ArrowDispenserBehaviors.register();
+            com.pasterdream.pasterdreammod.world.item.weaponandtoolitem.arrows.ArrowDispenserBehaviors.register();
 
             // 雪球（塞了石头）：发射器行为
             SnowballPebbleItem.registerDispenserBehavior();
@@ -288,6 +290,29 @@ public class PasterDreamMod {
                 && event.getEntity() instanceof Mob mob
                 && !event.getEntity().level().isClientSide) {
             mob.setNoAi(false);
+        }
+    }
+
+    // 纷争标记被移除（到期/死亡/清除）时，清空所有被强制指定的仇恨，
+    // 让怪物立即停止追击与射击，而不是继续朝消失目标的方向攻击。
+    @SubscribeEvent
+    public void onConflictMarkRemoved(MobEffectEvent.Remove event) {
+        clearConflictTargets(event.getEntity(), event.getEffectInstance());
+    }
+    @SubscribeEvent
+    public void onConflictMarkExpired(MobEffectEvent.Expired event) {
+        clearConflictTargets(event.getEntity(), event.getEffectInstance());
+    }
+
+    private void clearConflictTargets(LivingEntity marked, MobEffectInstance effect) {
+        if (effect == null || effect.getEffect().value() != ModEffects.CONFLICT_MARK.get()) return;
+        if (marked.level().isClientSide()) return;
+
+        double range = Config.CONFLICT_MARK_RANGE.get() + 32.0;
+        for (Mob mob : marked.level().getEntitiesOfClass(Mob.class, marked.getBoundingBox().inflate(range))) {
+            if (mob.getTarget() == marked) {
+                mob.setTarget(null);
+            }
         }
     }
 

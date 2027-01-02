@@ -9,7 +9,7 @@ import com.pasterdream.pasterdreammod.world.block.machine.itemcontainer.openedme
 import com.pasterdream.pasterdreammod.world.block.functionblock.meltdreamcrystalchest.MeltDreamCrystalChestBlock;
 import com.pasterdream.pasterdreammod.world.block.functionblock.meltdreamcrystalchest.MeltDreamCrystalChestBlockEntity;
 import com.pasterdream.pasterdreammod.world.block.functionblock.meltdreamcrystalchest.MeltDreamCrystalChestLootTableNBT;
-import com.pasterdream.pasterdreammod.world.item.meltdreamcrystalchestresettool.MeltDreamCrystalChestResetCooldown;
+import com.pasterdream.pasterdreammod.world.item.debugitem.meltdreamcrystalchestresettool.MeltDreamCrystalChestResetCooldown;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.component.DataComponents;

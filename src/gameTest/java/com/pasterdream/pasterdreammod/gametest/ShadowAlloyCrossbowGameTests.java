@@ -6,7 +6,7 @@ import com.pasterdream.pasterdreammod.init.ModEffects;
 import com.pasterdream.pasterdreammod.init.ModEntities;
 import com.pasterdream.pasterdreammod.init.ModItems;
 import com.pasterdream.pasterdreammod.world.entity.ShadowAlloyArrowEntity;
-import com.pasterdream.pasterdreammod.world.item.shadowalloytool.ShadowAlloyCrossbowHandler;
+import com.pasterdream.pasterdreammod.world.item.weaponandtoolitem.shadowalloytool.ShadowAlloyCrossbowHandler;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.gametest.framework.GameTest;
 import net.minecraft.gametest.framework.GameTestHelper;
