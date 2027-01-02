@@ -1,12 +1,12 @@
 package com.pasterdream.pasterdreammod.network.debugtool;
 
-import com.pasterdream.pasterdreammod.world.item.debugtool.generichandler.IDebugItemHandlerAndFluidHandlerAndEnergyStorageEditorMenu;
-import com.pasterdream.pasterdreammod.world.item.debugtool.generichandler.FluidHandlerLaunchData;
-import com.pasterdream.pasterdreammod.world.item.debugtool.menu.FluidHandlerMenu;
+import com.pasterdream.pasterdreammod.world.item.debugitem.debugtool.generichandler.IDebugItemHandlerAndFluidHandlerAndEnergyStorageEditorMenu;
+import com.pasterdream.pasterdreammod.world.item.debugitem.debugtool.generichandler.FluidHandlerLaunchData;
+import com.pasterdream.pasterdreammod.world.item.debugitem.debugtool.menu.FluidHandlerMenu;
 import net.minecraft.network.FriendlyByteBuf;
 import net.minecraft.network.chat.Component;
-import com.pasterdream.pasterdreammod.world.item.debugtool.DebugToolItem;
-import com.pasterdream.pasterdreammod.world.item.debugtool.menu.DebugToolBlockEditorMenu;
+import com.pasterdream.pasterdreammod.world.item.debugitem.debugtool.DebugToolItem;
+import com.pasterdream.pasterdreammod.world.item.debugitem.debugtool.menu.DebugToolBlockEditorMenu;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.server.level.ServerPlayer;
 import java.util.function.BooleanSupplier;

@@ -1,7 +1,7 @@
 package com.pasterdream.pasterdreammod.compat.jei.dreamcauldronrecipe;
 
 import com.pasterdream.pasterdreammod.world.block.machine.dreamcauldron.potion.PotionEffectCodec;
-import com.pasterdream.pasterdreammod.world.item.fluidcontainer.elixirbottle.ElixirBottleItem;
+import com.pasterdream.pasterdreammod.world.item.containeritem.fluidcontainer.elixirbottle.ElixirBottleItem;
 import mezz.jei.api.ingredients.subtypes.IIngredientSubtypeInterpreter;
 import mezz.jei.api.ingredients.subtypes.UidContext;
 import net.minecraft.world.effect.MobEffectInstance;

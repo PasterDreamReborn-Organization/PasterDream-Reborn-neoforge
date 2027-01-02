@@ -1,11 +1,11 @@
 package com.pasterdream.pasterdreammod.network.debugtool;
 
-import com.pasterdream.pasterdreammod.world.item.debugtool.menu.DebugToolEntityEditorMenu;
+import com.pasterdream.pasterdreammod.world.item.debugitem.debugtool.menu.DebugToolEntityEditorMenu;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.FriendlyByteBuf;
 import net.minecraft.server.level.ServerLevel;
-import com.pasterdream.pasterdreammod.world.item.debugtool.DebugToolItem;
+import com.pasterdream.pasterdreammod.world.item.debugitem.debugtool.DebugToolItem;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.Entity;
 import com.pasterdream.pasterdreammod.PasterDreamMod;

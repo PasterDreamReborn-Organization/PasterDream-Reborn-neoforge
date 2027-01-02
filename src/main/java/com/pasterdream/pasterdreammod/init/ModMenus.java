@@ -1,11 +1,11 @@
 package com.pasterdream.pasterdreammod.init;
 
 import com.pasterdream.pasterdreammod.PasterDreamMod;
-import com.pasterdream.pasterdreammod.world.item.debugtool.menu.DebugToolItemEditorMenu;
-import com.pasterdream.pasterdreammod.world.item.debugtool.menu.DebugToolBlockEditorMenu;
-import com.pasterdream.pasterdreammod.world.item.debugtool.menu.DebugToolEntityEditorMenu;
-import com.pasterdream.pasterdreammod.world.item.debugtool.menu.ItemHandlerMenu;
-import com.pasterdream.pasterdreammod.world.item.debugtool.menu.FluidHandlerMenu;
+import com.pasterdream.pasterdreammod.world.item.debugitem.debugtool.menu.DebugToolItemEditorMenu;
+import com.pasterdream.pasterdreammod.world.item.debugitem.debugtool.menu.DebugToolBlockEditorMenu;
+import com.pasterdream.pasterdreammod.world.item.debugitem.debugtool.menu.DebugToolEntityEditorMenu;
+import com.pasterdream.pasterdreammod.world.item.debugitem.debugtool.menu.ItemHandlerMenu;
+import com.pasterdream.pasterdreammod.world.item.debugitem.debugtool.menu.FluidHandlerMenu;
 import com.pasterdream.pasterdreammod.world.block.machine.weaponworkshop.craftingtable.WeaponWorkshopCraftingTableBlockEntity;
 import com.pasterdream.pasterdreammod.world.block.machine.weaponworkshop.craftingtable.WeaponWorkshopCraftingTableMenu;
 import com.pasterdream.pasterdreammod.world.block.machine.weaponworkshop.anvil.WeaponWorkshopAnvilBlockEntity;
@@ -34,9 +34,9 @@ import com.pasterdream.pasterdreammod.world.block.machine.claypan.ClaypanBlockEn
 import com.pasterdream.pasterdreammod.world.block.machine.claypan.ClaypanMenu;
 import com.pasterdream.pasterdreammod.world.block.machine.researchtable.ResearchTableBlockEntity;
 import com.pasterdream.pasterdreammod.world.block.machine.researchtable.ResearchTableMenu;
-import com.pasterdream.pasterdreammod.world.item.storagebag.LargeStorageBagMenu;
-import com.pasterdream.pasterdreammod.world.item.storagebag.StorageBagMenu;
-import com.pasterdream.pasterdreammod.world.item.mortar.MortarMenu;
+import com.pasterdream.pasterdreammod.world.item.containeritem.storagebagitem.LargeStorageBagMenu;
+import com.pasterdream.pasterdreammod.world.item.containeritem.storagebagitem.StorageBagMenu;
+import com.pasterdream.pasterdreammod.world.item.functionitem.mortar.MortarMenu;
 import com.pasterdream.pasterdreammod.world.block.machine.dreamcauldron.DreamCauldronBlockEntity;
 import com.pasterdream.pasterdreammod.world.block.machine.dreamcauldron.DreamCauldronMenu;
 import com.pasterdream.pasterdreammod.world.block.machine.dreamaccumulator.DreamAccumulatorBlockEntity;

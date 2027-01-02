@@ -1123,7 +1123,7 @@ public class ModZhCnLangProvider extends LanguageProvider {
         add(ModItems.JELLYFISH_MUD.get(), "水母泥");
         add(ModItems.JELLYFISH_JELLO.get(), "水母果冻");
         add(ModItems.PINEAPPLE_LOVE_SEA.get(), "凤梨爱琴海");
-        add("tooltip.pasterdream.pineapple_love_sea", "——仅需一口，就能让狼狼迷醉");
+        add("tooltip.pasterdream.pineapple_love_sea", "§7§o--仅需一口，就能让狼狼迷醉");
         add(ModItems.ELIXIR_BOTTLE.get(), "灵药瓶");
         add("tooltip.pasterdreammod.elixir_bottle_of_rage_elixir.1", "§7饮用后获得效果：");
         add("tooltip.pasterdreammod.elixir_bottle_of_rage_elixir.2", "§7▪ §9技能冷却时间-15%，攻击伤害+20%（直至死亡）");

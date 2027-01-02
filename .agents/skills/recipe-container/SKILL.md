@@ -45,7 +45,7 @@ description: 新增、调整或排查合成与加工配方、工艺方块、容�
 | 梦之釜 | `world/block/machine/dreamcauldron/` | GeckoLib 渲染 |
 | 梦蓄器 | `world/block/machine/dreamaccumulator/` | 按群系条件产出 |
 | 研究台 | `world/block/machine/researchtable/` | Copy + Research 双模式 |
-| 研钵（物品容器） | `world/item/mortar/` | 物品/流体槽已用组件存储并接通共享框架。批次 136 由 `ModRecipesProvider.mortarRecipes` 生成全部 19 条来源 GUI 配方 |
+| 研钵（物品容器） | `world/item/functionitem/mortar/` | 物品/流体槽已用组件存储并接通共享框架。批次 136 由 `ModRecipesProvider.mortarRecipes` 生成全部 19 条来源 GUI 配方 |
 | 金狐交易 | `recipe/GoldenFoxTradeRecipe.java` | 交易配方 |
 | 精铸工坊工作台 | `world/block/machine/weaponworkshop/craftingtable/` | 数据驱动配方，强化石追加主手属性与附魔 |
 
@@ -76,10 +76,10 @@ description: 新增、调整或排查合成与加工配方、工艺方块、容�
 | 酿造台药水与混合配方 | `init/ModPotions.java`（`RegisterBrewingRecipesEvent`） |
 | 容器平衡核心 | `helper/ContainerBalanceHelper.java` |
 | NBT 保留配方 | `recipe/NbtPreservingShapelessRecipe.java` / `NbtPreservingShapedRecipe.java` |
-| 研钵配方 | `world/item/mortar/MortarRecipe.java`（研磨）/ `MortarCraftingRecipe.java`（工作台） |
+| 研钵配方 | `world/item/functionitem/mortar/MortarRecipe.java`（研磨）/ `MortarCraftingRecipe.java`（工作台） |
 | 自定义原料 | `helper/pasterdreamingredient/` |
 | 带流体槽容器基类 | `helper/abstractcontainermenuwithfluidslot/` |
-| 调试工具的物品和流体子菜单 | `world/item/debugtool/menu/`，复用共享流体槽同步 |
+| 调试工具的物品和流体子菜单 | `world/item/debugitem/debugtool/menu/`，复用共享流体槽同步 |
 | 流体容器能力 | `helper/fluidcontainercapability/` |
 | 配方 datagen | `datagen/common/ModRecipesProvider.java` |
 | 配方工具 | `datagen/util/RecipeHelpers.java` |

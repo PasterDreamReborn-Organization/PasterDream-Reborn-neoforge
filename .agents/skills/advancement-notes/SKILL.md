@@ -39,7 +39,7 @@ description: 新增或排查 Minecraft 进度（advancement）、自定义触发
 | 触发器注册 | `init/ModCriteriaTriggers.java` |
 | 触发器事件入口 | `advancement/ArmorSetAdvancementHandler.java` |
 | 语言文件 | `datagen/lang/ModZhCnLangProvider.java` / `ModEnUsLangProvider.java` |
-| 笔记书与剧情 | `world/item/dreamnotesbook/DreamNotesBookItem.java` / `world/item/StoryProgressItem.java` |
+| 笔记书与剧情 | `world/item/functionitem/dreamnotesbook/DreamNotesBookItem.java` / `world/item/itemhelper/StoryProgressItem.java` |
 
 ---
 

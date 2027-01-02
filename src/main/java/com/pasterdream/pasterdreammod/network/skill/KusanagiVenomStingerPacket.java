@@ -1,7 +1,7 @@
 package com.pasterdream.pasterdreammod.network.skill;
 
 import com.pasterdream.pasterdreammod.PasterDreamMod;
-import com.pasterdream.pasterdreammod.world.item.grasstool.MurakumoKusanagiItem;
+import com.pasterdream.pasterdreammod.world.item.weaponandtoolitem.grasstool.MurakumoKusanagiItem;
 import io.netty.buffer.ByteBuf;
 import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.network.protocol.common.custom.CustomPacketPayload;

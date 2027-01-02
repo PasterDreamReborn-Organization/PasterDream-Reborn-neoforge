@@ -4,7 +4,7 @@ import com.pasterdream.pasterdreammod.PasterDreamMod;
 import com.pasterdream.pasterdreammod.init.ModEffects;
 import com.pasterdream.pasterdreammod.init.ModItems;
 import com.pasterdream.pasterdreammod.world.effect.DyedreamArmorEffect;
-import com.pasterdream.pasterdreammod.world.item.armoritem.DyedreamArmorItem;
+import com.pasterdream.pasterdreammod.world.item.itemhelper.armoritem.DyedreamArmorItem;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.gametest.framework.GameTest;

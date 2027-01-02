@@ -5,7 +5,7 @@ import com.pasterdream.pasterdreammod.init.ModBlocks;
 import com.pasterdream.pasterdreammod.init.ModEffects;
 import com.pasterdream.pasterdreammod.init.ModEntities;
 import com.pasterdream.pasterdreammod.init.ModItems;
-import com.pasterdream.pasterdreammod.world.item.prophecycard.ProphecyCardItem;
+import com.pasterdream.pasterdreammod.world.item.functionitem.prophecycard.ProphecyCardItem;
 import net.minecraft.core.BlockPos;
 import net.minecraft.gametest.framework.GameTest;
 import net.minecraft.gametest.framework.GameTestHelper;

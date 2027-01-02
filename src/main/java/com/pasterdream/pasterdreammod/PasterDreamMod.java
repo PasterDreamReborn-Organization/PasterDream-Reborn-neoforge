@@ -20,7 +20,7 @@ import com.pasterdream.pasterdreammod.event.RecipeUnlockHandler;
 import com.pasterdream.pasterdreammod.event.NetherChestLootInjection;
 import com.pasterdream.pasterdreammod.event.ModMobDrops;
 import com.pasterdream.pasterdreammod.helper.tooltipadder.AddToolTip;
-import com.pasterdream.pasterdreammod.world.item.DyedreamBoatItem;
+import com.pasterdream.pasterdreammod.world.item.functionitem.DyedreamBoatItem;
 import com.pasterdream.pasterdreammod.init.ModAttachments;
 import com.pasterdream.pasterdreammod.init.ModAttributes;
 import com.pasterdream.pasterdreammod.init.ModBlockEntities;
@@ -55,13 +55,13 @@ import com.pasterdream.pasterdreammod.init.ModTreeDecoratorTypes;
 import com.pasterdream.pasterdreammod.world.dimension.AaroncosArenaTeleporter;
 import com.pasterdream.pasterdreammod.world.dimension.AaroncosArenaWorldDimension;
 import com.pasterdream.pasterdreammod.world.wind.WindDirectionHandler;
-import com.pasterdream.pasterdreammod.world.item.ModArmorMaterials;
-import com.pasterdream.pasterdreammod.world.item.ModToolTiers;
-import com.pasterdream.pasterdreammod.world.item.PebbleItem;
-import com.pasterdream.pasterdreammod.world.item.PotionBottleRegistry;
-import com.pasterdream.pasterdreammod.world.item.SnowballPebbleItem;
-import com.pasterdream.pasterdreammod.world.item.prophecycard.ProphecyCardItem;
-import com.pasterdream.pasterdreammod.world.item.armoritem.MeltDreamCrystalArmorHandler;
+import com.pasterdream.pasterdreammod.world.item.itemhelper.ModArmorMaterials;
+import com.pasterdream.pasterdreammod.world.item.itemhelper.ModToolTiers;
+import com.pasterdream.pasterdreammod.world.item.functionitem.PebbleItem;
+import com.pasterdream.pasterdreammod.world.item.functionitem.potionbottle.PotionBottleRegistry;
+import com.pasterdream.pasterdreammod.world.item.functionitem.SnowballPebbleItem;
+import com.pasterdream.pasterdreammod.world.item.functionitem.prophecycard.ProphecyCardItem;
+import com.pasterdream.pasterdreammod.world.item.itemhelper.armoritem.MeltDreamCrystalArmorHandler;
 import com.pasterdream.pasterdreammod.capability.meltdreamenergy.MeltDreamAuraHandler;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.entity.LivingEntity;
@@ -205,7 +205,7 @@ public class PasterDreamMod {
             ModStats.init();
             PotionBottleRegistry.registerDispenserBehavior();
             PotionBottleRegistry.registerAllEffects();
-            com.pasterdream.pasterdreammod.world.item.arrows.ArrowDispenserBehaviors.register();
+            com.pasterdream.pasterdreammod.world.item.weaponandtoolitem.arrows.ArrowDispenserBehaviors.register();
 
             // 雪球（塞了石头）：发射器行为
             SnowballPebbleItem.registerDispenserBehavior();

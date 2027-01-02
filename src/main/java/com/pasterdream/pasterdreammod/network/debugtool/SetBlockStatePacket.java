@@ -2,12 +2,12 @@ package com.pasterdream.pasterdreammod.network.debugtool;
 
 import com.mojang.brigadier.exceptions.CommandSyntaxException;
 import net.minecraft.commands.arguments.blocks.BlockStateParser;
-import com.pasterdream.pasterdreammod.world.item.debugtool.menu.DebugToolBlockEditorMenu;
+import com.pasterdream.pasterdreammod.world.item.debugitem.debugtool.menu.DebugToolBlockEditorMenu;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.network.FriendlyByteBuf;
 import net.minecraft.server.level.ServerLevel;
-import com.pasterdream.pasterdreammod.world.item.debugtool.DebugToolItem;
+import com.pasterdream.pasterdreammod.world.item.debugitem.debugtool.DebugToolItem;
 import net.minecraft.server.level.ServerPlayer;
 import com.pasterdream.pasterdreammod.PasterDreamMod;
 import net.minecraft.network.codec.StreamCodec;

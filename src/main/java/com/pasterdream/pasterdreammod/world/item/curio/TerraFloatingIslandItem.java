@@ -2,9 +2,9 @@ package com.pasterdream.pasterdreammod.world.item.curio;
 
 import com.pasterdream.pasterdreammod.PasterDreamMod;
 import com.pasterdream.pasterdreammod.init.ModItems;
-import com.pasterdream.pasterdreammod.world.item.IndestructibleItemEntity;
-import com.pasterdream.pasterdreammod.world.item.ModRarities;
-import com.pasterdream.pasterdreammod.world.item.TerraBladeItem;
+import com.pasterdream.pasterdreammod.world.item.itemhelper.IndestructibleItemEntity;
+import com.pasterdream.pasterdreammod.world.item.itemhelper.ModRarities;
+import com.pasterdream.pasterdreammod.world.item.weaponandtoolitem.TerraBladeItem;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.damagesource.DamageTypes;
 import net.minecraft.world.entity.Entity;

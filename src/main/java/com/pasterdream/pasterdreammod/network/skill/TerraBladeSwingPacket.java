@@ -1,7 +1,7 @@
 package com.pasterdream.pasterdreammod.network.skill;
 
 import com.pasterdream.pasterdreammod.PasterDreamMod;
-import com.pasterdream.pasterdreammod.world.item.TerraBladeItem;
+import com.pasterdream.pasterdreammod.world.item.weaponandtoolitem.TerraBladeItem;
 import io.netty.buffer.ByteBuf;
 import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.network.protocol.common.custom.CustomPacketPayload;

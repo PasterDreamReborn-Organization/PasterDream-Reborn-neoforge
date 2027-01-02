@@ -10,7 +10,7 @@ import com.pasterdream.pasterdreammod.world.block.machine.dreamcauldron.potion.C
 import com.pasterdream.pasterdreammod.world.block.machine.dreamcauldron.potion.CauldronPotionTags;
 import com.pasterdream.pasterdreammod.world.block.machine.dreamcauldron.potion.PotionEffectCodec;
 import com.pasterdream.pasterdreammod.world.block.machine.dreamcauldron.potion.VanillaBrewingAdapter;
-import com.pasterdream.pasterdreammod.world.item.fluidcontainer.elixirbottle.ElixirBottleWithFluidNBTBuilder;
+import com.pasterdream.pasterdreammod.world.item.containeritem.fluidcontainer.elixirbottle.ElixirBottleWithFluidNBTBuilder;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.ListTag;

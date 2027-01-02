@@ -20,7 +20,7 @@
   * pasterdream: 的物品 ID 取自 src/main/java 下的注册字面量：
       `ITEMS.register("...")`、`ITEMS.registerSimpleItem("...")`，
       以及 `ITEMS.registerSimpleBlockItem(ModBlocks.X)` 对应的 `BLOCKS.register("...")`。
-    物品注册不都在 ModItems.java 里（world/item/PotionBottleRegistry.java 等也注册），
+    物品注册不都在 ModItems.java 里（world/item/functionitem/potionbottle/PotionBottleRegistry.java 等也注册），
     所以扫整个源码目录。
   * minecraft: 的物品 ID 取自 tools/data/vanilla_1_21_1_ids.json（由 tools/gen_vanilla_ids.py
     从客户端 jar 生成，CI 上没有 Minecraft jar，所以清单必须随仓库提交）。

@@ -1,11 +1,11 @@
 package com.pasterdream.pasterdreammod.init;
 
 import com.pasterdream.pasterdreammod.PasterDreamMod;
-import com.pasterdream.pasterdreammod.world.item.debugtool.screen.DebugToolItemEditorScreen;
-import com.pasterdream.pasterdreammod.world.item.debugtool.screen.DebugToolBlockEditorScreen;
-import com.pasterdream.pasterdreammod.world.item.debugtool.screen.DebugToolEntityEditorScreen;
-import com.pasterdream.pasterdreammod.world.item.debugtool.screen.ItemHandlerScreen;
-import com.pasterdream.pasterdreammod.world.item.debugtool.screen.FluidHandlerScreen;
+import com.pasterdream.pasterdreammod.world.item.debugitem.debugtool.screen.DebugToolItemEditorScreen;
+import com.pasterdream.pasterdreammod.world.item.debugitem.debugtool.screen.DebugToolBlockEditorScreen;
+import com.pasterdream.pasterdreammod.world.item.debugitem.debugtool.screen.DebugToolEntityEditorScreen;
+import com.pasterdream.pasterdreammod.world.item.debugitem.debugtool.screen.ItemHandlerScreen;
+import com.pasterdream.pasterdreammod.world.item.debugitem.debugtool.screen.FluidHandlerScreen;
 import com.pasterdream.pasterdreammod.world.block.machine.weaponworkshop.craftingtable.WeaponWorkshopCraftingTableScreen;
 import com.pasterdream.pasterdreammod.world.block.machine.weaponworkshop.anvil.WeaponWorkshopAnvilScreen;
 import com.pasterdream.pasterdreammod.world.block.machine.weaponworkshop.coolerpot.WeaponWorkshopCoolerPotScreen;
@@ -18,9 +18,9 @@ import com.pasterdream.pasterdreammod.world.block.machine.itemcontainer.crate.pi
 import com.pasterdream.pasterdreammod.world.block.machine.itemcontainer.crate.shadowchest.ShadowChestScreen;
 import com.pasterdream.pasterdreammod.world.block.machine.itemcontainer.openedmeltdreamcrystalchest.OpenedMeltDreamCrystalChestScreen;
 import com.pasterdream.pasterdreammod.world.block.machine.itemcontainer.crate.windmoorcrate.WindMoorCrateScreen;
-import com.pasterdream.pasterdreammod.world.item.storagebag.LargeStorageBagScreen;
-import com.pasterdream.pasterdreammod.world.item.storagebag.StorageBagScreen;
-import com.pasterdream.pasterdreammod.world.item.mortar.MortarScreen;
+import com.pasterdream.pasterdreammod.world.item.containeritem.storagebagitem.LargeStorageBagScreen;
+import com.pasterdream.pasterdreammod.world.item.containeritem.storagebagitem.StorageBagScreen;
+import com.pasterdream.pasterdreammod.world.item.functionitem.mortar.MortarScreen;
 import com.pasterdream.pasterdreammod.world.block.machine.claypan.ClaypanScreen;
 import com.pasterdream.pasterdreammod.world.block.machine.researchtable.ResearchTableScreen;
 import com.pasterdream.pasterdreammod.world.block.machine.dreamcauldron.DreamCauldronScreen;

@@ -1,8 +1,8 @@
 package com.pasterdream.pasterdreammod.helper.blueprint;
 
 import com.pasterdream.pasterdreammod.init.ModDataComponents;
-import com.pasterdream.pasterdreammod.world.item.blueprints.BluePrintItem;
-import com.pasterdream.pasterdreammod.world.item.blueprints.BluePrintNBTSerializer;
+import com.pasterdream.pasterdreammod.world.item.functionitem.blueprints.BluePrintItem;
+import com.pasterdream.pasterdreammod.world.item.functionitem.blueprints.BluePrintNBTSerializer;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.network.chat.Component;

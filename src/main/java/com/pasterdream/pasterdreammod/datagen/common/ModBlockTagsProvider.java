@@ -214,7 +214,8 @@ public class ModBlockTagsProvider extends BlockTagsProvider {
                 .add(ModBlocks.WIND_MOOR_TRAPDOOR.get())
                 .add(ModBlocks.WIND_MOOR_PRESSURE_PLATE.get())
                 .add(ModBlocks.WIND_MOOR_BUTTON.get())
-                .add(ModBlocks.BIRDS_NEST.get());
+                .add(ModBlocks.BIRDS_NEST.get())
+                .add(ModBlocks.RESEARCH_TABLE.get());
 
         tag(BlockTags.PLANKS)
                 .add(ModBlocks.DYEDREAM_PLANKS.get())

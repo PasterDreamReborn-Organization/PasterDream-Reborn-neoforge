@@ -62,7 +62,7 @@ description: 新增或排查 Curios 饰品、ICurioItem、槽位标签、重复�
 | 免死饰品判定 | `CeciliaPlayerMixin` → `CurioPassiveHandler#onLivingDamage`，见 [Curios 集成规范](../../../document/rule/program/架构规范.md#curios-集成规范) |
 | 回避扣层与加护状态读取 | `ProtectedEffects.consumeEvasion`、`ProtectedEffects.get`，见[受保护状态效果](../../../document/rule/program/架构规范.md#受保护状态效果) |
 | 加护与折翼天使雕像共用的无敌、生命快照与生命代价免除 | `CeciliaBlessingEffect.grant`、`FracturedAngelStatueHandler.afterDamage`、`helper/CeciliaHealthSnapshot.java`，见[塞西莉亚的加护](../../../document/rule/program/架构规范.md#塞西莉亚的加护) |
-| 品质系统 | `world/item/ModRarities.java` |
+| 品质系统 | `world/item/itemhelper/ModRarities.java` |
 | 玩家槽位分配 | `src/main/resources/data/pasterdream/curios/entities/player.json`（手动维护） |
 | 戒指槽数量 | `src/main/resources/data/pasterdream/curios/slots/ring.json`（手动维护） |
 | 插槽标签 | `src/main/resources/data/curios/tags/item/`（手动维护） |

@@ -1,7 +1,7 @@
 package com.pasterdream.pasterdreammod.network.fluffywindalloy;
 
 import com.pasterdream.pasterdreammod.PasterDreamMod;
-import com.pasterdream.pasterdreammod.world.item.armoritem.FluffyWindAlloyArmorHandler;
+import com.pasterdream.pasterdreammod.world.item.itemhelper.armoritem.FluffyWindAlloyArmorHandler;
 import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.network.protocol.common.custom.CustomPacketPayload;

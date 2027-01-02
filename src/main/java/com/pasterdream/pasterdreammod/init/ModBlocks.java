@@ -47,7 +47,7 @@ import com.pasterdream.pasterdreammod.world.block.machine.doll.uuzdoll.UUZDollBl
 import com.pasterdream.pasterdreammod.PasterDreamMod;
 import com.pasterdream.pasterdreammod.world.block.natureblock.DyedreamBuddingBlock;
 import com.pasterdream.pasterdreammod.world.block.natureblock.DyedreamFarmlandBlock;
-import com.pasterdream.pasterdreammod.world.block.planet.dyedreamplanet.DyedreamGrassBlock;
+import com.pasterdream.pasterdreammod.world.block.natureblock.DyedreamGrassBlock;
 import com.pasterdream.pasterdreammod.world.block.natureblock.CalciteConeBlock;
 import com.pasterdream.pasterdreammod.world.block.natureblock.CalciteRedstoneOreBlock;
 import com.pasterdream.pasterdreammod.world.block.natureblock.SoulOreBlock;
